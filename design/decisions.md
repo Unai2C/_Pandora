@@ -378,3 +378,26 @@ No source code has been copied. New-game implementation and reuse validation hav
 2026-10-04 · Owner-approved scope · Include all three islands in the initial launch, with access from the start and progression-phase content/difficulty · This establishes the world scope; delivery staffing and schedule remain open.
 
 2026-10-04 · Owner instruction · Codex should decide routine remaining design and balance details using its judgment, label proposals clearly and leave them for owner review during development · No gameplay tests are to be run during this document-design phase.
+
+2026-11-16 — Owner request — Prepare a V1 scope draft for Pangea Agents using prior project material; no implementation requested.
+2026-11-16 — Agent working direction — General design; active scope document: v1-scope-draft.md, summarized in gdd.md. Prior document-phase no-playtest instruction remains in effect for this writing session.
+2026-11-16 — [agent-decided] — Recommend a complete public first chapter through village level 20, with bounded catalog, first two horde tiers, one defense and one boss. All cuts and quantities remain proposals; preserve the full 1–100 plan and 17-species collection intent. Review pending: scope table, progression boundary, source conflicts and unmeasured readiness targets. No approval, performance result, schedule or playtest verdict inferred.
+2026-11-16 — Owner clarification — The village keeps leveling in V1. A hypothetical V2 introduces more dynamics or variants, new items, zones and agents. Supersedes the agent-proposed level-20 cutoff; no final level or numeric continuation formula approved. Other scope selections remain proposals. Updated scope and GDD.
+2026-11-16 — Owner revision — Hordes/enemies must not use larvae or insect themes. Prior insectoid units and bosses are superseded as a visual direction; replacements remain open. Tree-defense mechanics unchanged by this instruction. Updated horde design, scope and GDD.
+2026-11-16 — Owner — Enemy race named Zeno: humanoid aliens with their own weapons and machines, larger/stronger variants and animal variants (panther, guard dog, flyer). Two supplied illustrations establish visual references. New concept art requested; individual designs and mechanics remain proposals.
+
+
+## 2026-11-18 - V1 delivery and delegated technical closure
+
+- Owner call: delegate technical detail; plausible V1 under supplied six-week frame, core solo/multiplayer loop by week 2, live own World/public repository by week 6.
+- Owner calls recovered from questionnaire: interval 3 min; protection 3 min then interval; warning 20 s included; reset timer without eligible players; cancel horde on empty preserving losses; quantity fixed at spawn; unrestricted joining, no rounds or gameplay transitions.
+- Agent call [agent-decided]: three capturable species, three passive runes, six recipes, one online worker, three Zeno roles and one playable Warlord. Other 14 species and two boss concepts retained for expansion. Explicit delegated reduction of previous delivery draft, not retroactive owner approval of every quantity.
+- Agent call [agent-decided]: bounded reusable requests and combat difficulty with uncapped village levels; common pieces sufficient for basic recipes; shared library with personal achievements; per-contributor loot; no forced reset cinematic; recovery/cancellation rules in v1-scope-delivery.md.
+- Risk: capacity and integrated runtime unverified. Week 2 integration gate; reduce online work and recipe/enemy variety first if necessary, not persistence/mobile/testing. No claim of playtest success or funding eligibility.
+- Originals archived; dependent notes marked superseded for conflicting delivery claims. Next useful step is week-2 slice implementation and testing when implementation is requested. This documentation task requires no further questionnaire and performs no deployment.
+
+
+## 2026-11-18 - Workbench and rune correction
+- Owner: runes are received, not manufactured. Workbench creates improved versions as new equipment and can introduce new tools. Supersedes crafted runes and same-item permanent upgrades.
+- Agent-decided: four recipes: improved sword, axe, pickaxe, technology detector. One tier; retain basic item; equip one version per family. Detector scans existing wild agents only, no excavation/new loot. Rune access through guaranteed introduction and personal milestones; exact balance pending.
+- Updated scope, GDD and dependent note headers; provisional JSON catalog and game code unchanged.

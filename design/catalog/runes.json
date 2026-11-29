@@ -1,0 +1,237 @@
+[
+  {
+    "id": "rune_fire",
+    "name": "Fire Rune",
+    "rarity": "common",
+    "equippedBy": "agent",
+    "maxRunesPerCompanion": 3,
+    "ability": {
+      "type": "active",
+      "effect": {
+        "description": "Deal 18 fire damage to one enemy within 10 m.",
+        "stat": "damage",
+        "amount": 18,
+        "damageType": "fire",
+        "target": "enemy",
+        "range": 10
+      },
+      "cooldown": 8,
+      "auraCost": 12,
+      "auraSource": "owner"
+    },
+    "provisional": true
+  },
+  {
+    "id": "rune_ice",
+    "name": "Ice Rune",
+    "rarity": "common",
+    "equippedBy": "agent",
+    "maxRunesPerCompanion": 3,
+    "ability": {
+      "type": "active",
+      "effect": {
+        "description": "Slow one enemy by 20% for 3 s within 10 m.",
+        "stat": "movement_speed",
+        "percent": -20,
+        "duration": 3,
+        "target": "enemy",
+        "range": 10
+      },
+      "cooldown": 10,
+      "auraCost": 12,
+      "auraSource": "owner"
+    },
+    "provisional": true
+  },
+  {
+    "id": "rune_lightning",
+    "name": "Lightning Rune",
+    "rarity": "rare",
+    "equippedBy": "agent",
+    "maxRunesPerCompanion": 3,
+    "ability": {
+      "type": "active",
+      "effect": {
+        "description": "Deal 24 lightning damage to one enemy within 12 m.",
+        "stat": "damage",
+        "amount": 24,
+        "damageType": "lightning",
+        "target": "enemy",
+        "range": 12
+      },
+      "cooldown": 10,
+      "auraCost": 16,
+      "auraSource": "owner"
+    },
+    "provisional": true
+  },
+  {
+    "id": "rune_healing",
+    "name": "Healing Rune",
+    "rarity": "common",
+    "equippedBy": "agent",
+    "maxRunesPerCompanion": 3,
+    "ability": {
+      "type": "active",
+      "effect": {
+        "description": "Restore 20 health to the owner within 8 m.",
+        "stat": "health",
+        "amount": 20,
+        "target": "owner",
+        "range": 8
+      },
+      "cooldown": 15,
+      "auraCost": 15,
+      "auraSource": "owner"
+    },
+    "provisional": true
+  },
+  {
+    "id": "rune_shield",
+    "name": "Shield Rune",
+    "rarity": "rare",
+    "equippedBy": "agent",
+    "maxRunesPerCompanion": 3,
+    "ability": {
+      "type": "trigger",
+      "effect": {
+        "description": "After the owner is hit, absorb up to 12 damage for 3 s.",
+        "stat": "damage_absorption",
+        "amount": 12,
+        "duration": 3,
+        "target": "owner"
+      },
+      "cooldown": 20,
+      "auraCost": 0,
+      "auraSource": null,
+      "trigger": "owner_received_damage"
+    },
+    "provisional": true
+  },
+  {
+    "id": "rune_speed",
+    "name": "Speed Rune",
+    "rarity": "common",
+    "equippedBy": "agent",
+    "maxRunesPerCompanion": 3,
+    "ability": {
+      "type": "passive",
+      "effect": {
+        "description": "Increase owner movement speed by 5% while the companion follows.",
+        "stat": "movement_speed",
+        "percent": 5,
+        "target": "owner"
+      },
+      "cooldown": 0,
+      "auraCost": 0,
+      "auraSource": null
+    },
+    "provisional": true
+  },
+  {
+    "id": "rune_jump",
+    "name": "Jump Rune",
+    "rarity": "rare",
+    "equippedBy": "agent",
+    "maxRunesPerCompanion": 3,
+    "ability": {
+      "type": "active",
+      "effect": {
+        "description": "Increase owner jump height by 20% for 5 s.",
+        "stat": "jump_height",
+        "percent": 20,
+        "duration": 5,
+        "target": "owner"
+      },
+      "cooldown": 15,
+      "auraCost": 12,
+      "auraSource": "owner"
+    },
+    "provisional": true
+  },
+  {
+    "id": "rune_strength",
+    "name": "Strength Rune",
+    "rarity": "common",
+    "equippedBy": "agent",
+    "maxRunesPerCompanion": 3,
+    "ability": {
+      "type": "passive",
+      "effect": {
+        "description": "Increase owner weapon damage by 5% while the companion follows.",
+        "stat": "weapon_damage",
+        "percent": 5,
+        "target": "owner"
+      },
+      "cooldown": 0,
+      "auraCost": 0,
+      "auraSource": null
+    },
+    "provisional": true
+  },
+  {
+    "id": "rune_attraction",
+    "name": "Attraction Rune",
+    "rarity": "rare",
+    "equippedBy": "agent",
+    "maxRunesPerCompanion": 3,
+    "ability": {
+      "type": "passive",
+      "effect": {
+        "description": "Pull eligible owned ground loot from within 3 m; never steals shared loot.",
+        "stat": "loot_attraction_radius",
+        "amount": 3,
+        "unit": "meters",
+        "target": "owner_eligible_loot"
+      },
+      "cooldown": 0,
+      "auraCost": 0,
+      "auraSource": null
+    },
+    "provisional": true
+  },
+  {
+    "id": "rune_detection",
+    "name": "Detection Rune",
+    "rarity": "rare",
+    "equippedBy": "agent",
+    "maxRunesPerCompanion": 3,
+    "ability": {
+      "type": "active",
+      "effect": {
+        "description": "Mark already unlocked resource nodes within 12 m for 6 s.",
+        "stat": "resource_detection",
+        "range": 12,
+        "duration": 6,
+        "target": "unlocked_resource_nodes"
+      },
+      "cooldown": 15,
+      "auraCost": 10,
+      "auraSource": "owner"
+    },
+    "provisional": true
+  },
+  {
+    "id": "rune_impact",
+    "name": "Impact Rune",
+    "rarity": "epic",
+    "equippedBy": "agent",
+    "maxRunesPerCompanion": 3,
+    "ability": {
+      "type": "trigger",
+      "effect": {
+        "description": "On owner weapon hit, deal 8 damage to enemies within 2 m of the target.",
+        "stat": "damage",
+        "amount": 8,
+        "damageType": "physical",
+        "radius": 2,
+        "target": "enemies_near_hit_target"
+      },
+      "cooldown": 12,
+      "auraCost": 0,
+      "auraSource": null,
+      "trigger": "owner_weapon_hit"
+    },
+    "provisional": true
+  }
+]

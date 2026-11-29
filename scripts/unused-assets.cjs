@@ -20,7 +20,11 @@ const dynamic=[
  new RegExp('^assets/scene/modelos/fx/('+fs.readdirSync('assets/scene/modelos/fx').map(f=>f.replace(/.glb$/,'')).filter(n=>bundle.includes('"'+n+'"')).concat(['Agent_Rings_Friendly','Agent_Rings_Corrupt','LevelUp_Rings']).join('|')+')\.glb$'),
  // emotes are named without their folder; tools by name.
  new RegExp('^assets/scene/modelos/animaciones/('+[...bundle.matchAll(/"([A-Za-z_]+_emote\.glb)"/g)].map(m=>m[1].replace('.','\\.')).join('|')+')$'),
- new RegExp('^assets/scene/modelos/(Axe|Pickaxe|Sword)\\.glb$')
+ new RegExp('^assets/scene/modelos/(Axe|Pickaxe|Sword)\\.glb$'),
+ // UI v2 textures are built from names (src/uiAssets.ts, generated from the manifest): every runtime texture in that table ships.
+ new RegExp('^assets/images/ui-rpg/v2/('+[...fs.readFileSync('src/uiAssets.ts','utf8').matchAll(/^  '([a-z0-9-]+)':/gm)].map(m=>m[1]).join('|')+')\\.(png|jpg)$'),
+ // Part, Zeno and Zeno Cell models are chosen by name at runtime (shared/workbench.ts, shared/horde.ts).
+ /^assets\/scene\/modelos\/(piezas|zeno|banco)\/[A-Za-z_]+(_anim)?\.glb$/
 ]
 const lower=scene.toLowerCase()
 // Creator Hub files stay: the editor composite and the generated thumbnail.

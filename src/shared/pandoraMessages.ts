@@ -2,6 +2,7 @@ import { Schemas } from '@dcl/sdk/ecs'
 import { registerMessages } from '@dcl/sdk/network'
 
 export const Messages = {
+  workbenchRequest: Schemas.Map({ action: Schemas.String }),
   connectPandora: Schemas.Map({ ready: Schemas.Boolean }),
   gatherRequest: Schemas.Map({ kind: Schemas.String, nodeId: Schemas.String }),
   deliverRequest: Schemas.Map({ requested: Schemas.Boolean }),
@@ -11,6 +12,7 @@ export const Messages = {
   menuActionRequest: Schemas.Map({ action: Schemas.String, value: Schemas.String, slot: Schemas.Int }),
   treasureRequest: Schemas.Map({ chestId: Schemas.String }),
   waypointVisit: Schemas.Map({ id: Schemas.String }),
+  testHordeRequest: Schemas.Map({ requested: Schemas.Boolean, boss: Schemas.Boolean }),
   testVillageLevelUpRequest: Schemas.Map({ requested: Schemas.Boolean }),
   restartIntroRequest: Schemas.Map({ ready: Schemas.Boolean }),
   tutorialBriefingRequest: Schemas.Map({ active: Schemas.Boolean, stage: Schemas.Int }),
@@ -28,6 +30,24 @@ export const Messages = {
   pandoraFeedback: Schemas.Map({ text: Schemas.String }),
   communityEvent: Schemas.Map({ text: Schemas.String }),
   playerDefeated: Schemas.Map({ enemyName: Schemas.String }),
+  partDropped: Schemas.Map({ id: Schemas.String, part: Schemas.String, x: Schemas.Float, y: Schemas.Float, z: Schemas.Float, ox: Schemas.Float, oy: Schemas.Float, oz: Schemas.Float }),
+  photoRequest: Schemas.Map({ enemyId: Schemas.String }),
+  photoResult: Schemas.Map({ ok: Schemas.Boolean, entry: Schemas.String, first: Schemas.Boolean, by: Schemas.String, reason: Schemas.String }),
+  libraryState: Schemas.Map({ json: Schemas.String }),
+  workStation: Schemas.Map({ json: Schemas.String }),
+  returnSummary: Schemas.Map({ text: Schemas.String }),
+  runeClaimRequest: Schemas.Map({ rune: Schemas.String }),
+  hackRequest: Schemas.Map({ enemyId: Schemas.String }),
+  hackStarted: Schemas.Map({ enemyId: Schemas.String, durationMs: Schemas.Int }),
+  hackResult: Schemas.Map({ ok: Schemas.Boolean, species: Schemas.String, reason: Schemas.String }),
+  companionRequest: Schemas.Map({ action: Schemas.String, species: Schemas.String, value: Schemas.String }),
+  scanRequest: Schemas.Map({ requested: Schemas.Boolean }),
+  scanResult: Schemas.Map({ found: Schemas.Boolean, id: Schemas.String, name: Schemas.String, x: Schemas.Float, y: Schemas.Float, z: Schemas.Float, distance: Schemas.Float }),
+  hordeResult: Schemas.Map({ victory: Schemas.Boolean }),
+  hordeState: Schemas.Map({ phase: Schemas.String, secondsToArrival: Schemas.Int, remaining: Schemas.Int, integrity: Schemas.Int, maxIntegrity: Schemas.Int, levelsLost: Schemas.Int, portalJson: Schemas.String }),
+  partExpired: Schemas.Map({ id: Schemas.String }),
+  partClaimed: Schemas.Map({ id: Schemas.String }),
+  claimPartRequest: Schemas.Map({ id: Schemas.String }),
   shardDropped: Schemas.Map({ x: Schemas.Float, y: Schemas.Float, z: Schemas.Float })
 }
 

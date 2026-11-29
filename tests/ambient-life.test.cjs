@@ -11,7 +11,7 @@ function harness(){
  const math={Quaternion:{fromEulerDegrees:()=>({})},Vector3:{create:(x,y,z)=>({x,y,z}),Zero:()=>({x:0,y:0,z:0}),One:()=>({x:1,y:1,z:1}),distance:(a,b)=>Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z)}}
  const exports={},run=(file,exports,require)=>vm.runInNewContext(ts.transpileModule(fs.readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText,{exports,Math,Array,require})
  const birdLoop={};run('src/birdLoop.ts',birdLoop,id=>id.endsWith('/ecs')?ecs:math)
- vm.runInNewContext(ts.transpileModule(fs.readFileSync('src/ambientLife.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText,{exports,Math,Array,require:id=>id==='./birdLoop'?birdLoop:id==='./healingBeam'?{setupHealingBeam(){}}:id.endsWith('/ecs')?ecs:id.endsWith('/math')?math:id.includes('gameState')?{getVillage:()=>village,subscribeVillageSnapshots:fn=>listeners.push(fn)}:{HEALING_TREE:{x:80,y:2,z:77}}})
+ vm.runInNewContext(ts.transpileModule(fs.readFileSync('src/ambientLife.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText,{exports,Math,Array,require:id=>id==='./boot'?{whenReady:f=>f(),isReady:()=>true}:id==='./birdLoop'?birdLoop:id==='./healingBeam'?{setupHealingBeam(){}}:id.endsWith('/ecs')?ecs:id.endsWith('/math')?math:id.includes('gameState')?{getVillage:()=>village,subscribeVillageSnapshots:fn=>listeners.push(fn)}:{HEALING_TREE:{x:80,y:2,z:77}}})
  exports.setupAmbientLife('altar')
  const tick=dt=>systems.forEach(fn=>fn(dt))
  const byAsset=name=>[...models].filter(([,src])=>src.includes(name)).map(([e])=>e)

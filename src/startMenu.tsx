@@ -1,6 +1,6 @@
 import ReactEcs, { UiEntity, Label } from '@dcl/sdk/react-ecs'
 import { Color4 } from '@dcl/sdk/math'
-import { isIntroControls, isIntroStarting, showIntroControls, startIntroGame } from './tutorial'
+import { isIntroControls, getStartLabel, showIntroControls, startIntroGame } from './tutorial'
 import { playInteractionSound } from './audio'
 import { isMobile } from './platform'
 const image='assets/images/ui-rpg/controls-gameplay.jpg'
@@ -34,10 +34,10 @@ export function renderStartMenu(w:number,h:number){
    <Label value="W A S D · MOVE     MOUSE · LOOK     SPACE · JUMP     CLICK · INTERACT / AUTO-SELECT TOOL" fontSize={Math.max(12,font)} textAlign="middle-center" color={white} uiTransform={{positionType:'absolute',position:{left:15,top:h-92},width:w-30,height:30}} />
    {button('BACK',h-60,()=>showIntroControls(false))}
   </UiEntity> : <UiEntity uiTransform={{width:'100%',height:'100%'}}>
-   <UiEntity uiTransform={{positionType:'absolute',position:{left:(w-artWidth)/2,top:(h-artHeight)/2},width:artWidth,height:artHeight}} uiBackground={{texture:{src:mobile?'assets/images/ui-rpg/start-menu-background-mobile.png':'assets/images/ui-rpg/start-menu-background.png'},textureMode:'stretch',color:Color4.White()}} />
-   <UiEntity uiTransform={{positionType:'absolute',position:{left:menuCenter-menuWidth/2,top:menuTop},width:menuWidth,height:titleHeight}} uiBackground={{texture:{src:'assets/images/ui-rpg/pangea-agents-title.png'},textureMode:'stretch'}} />
+   <UiEntity uiTransform={{positionType:'absolute',position:{left:(w-artWidth)/2,top:(h-artHeight)/2},width:artWidth,height:artHeight}} uiBackground={{texture:{src:mobile?'assets/images/ui-rpg/start-menu-background-mobile.jpg':'assets/images/ui-rpg/v2/start-menu-background.jpg'},textureMode:'stretch',color:Color4.White()}} />
+   <UiEntity uiTransform={{positionType:'absolute',position:{left:menuCenter-menuWidth/2,top:menuTop},width:menuWidth,height:titleHeight}} uiBackground={{texture:{src:'assets/images/ui-rpg/v2/pangea-agents-title.png'},textureMode:'stretch'}} />
    <Label value="REBUILD NOVATERRA · TOGETHER" fontSize={Math.max(14,Math.min(22,menuWidth/19))} textAlign="middle-center" color={white} uiTransform={{positionType:'absolute',position:{left:menuCenter-menuWidth/2,top:captionY},width:menuWidth,height:32}} />
-   {button(isIntroStarting()?'STARTING...':'START GAME',startY,()=>{void startIntroGame()},menuCenter)}
+   {button(getStartLabel(),startY,()=>{void startIntroGame()},menuCenter)}
    {button('CONTROLS',controlsY,()=>showIntroControls(true),menuCenter)}
    <Label value="E · START GAME" fontSize={16} textAlign="middle-center" color={gold} uiTransform={{positionType:'absolute',position:{left:menuCenter-menuWidth/2,top:hintY},width:menuWidth,height:24}} />
   </UiEntity>}

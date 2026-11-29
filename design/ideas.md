@@ -11,3 +11,6 @@
 2026-09-20 · Owner · Possible teleportation to selected points depending on character skills · Tentative addition to physical travel; not yet selected for implementation.
 2026-09-20 · Agent · Initial skill roster proposal: explorer gathering yield and treasure detection; warrior attack damage and durability; mage projectile and ally healing; basic attack available to all · Not yet confirmed ability by ability.
 2026-09-20 · Owner · Proposed class paths: Ranger→Hunter→Sniper; Ranger→Tracker→Trapper; Ranger→Tamer→Beastmaster; Wizard→Cleric→White Mage; Wizard→Sorcerer→Pyromancer; Wizard→Illusionist→Summoner; Warrior→Arquer→Crusader; Warrior→Barbarian→Berserker; Warrior→Knight→Commander. Requests a different top rank for Arquer. Concrete abilities and Arcane Archer alternative drafted in class-paths-proposal.md; not yet adopted.
+
+
+2026-11-18 - Agent, delegated scope - Expansion backlog: remaining 14 capturable species; Siege Titan and Sky Sovereign bosses; Zeno panther/hound/flyer and machines; exotic resources; construction; offline production; new weapon/tool mechanics. Preserved owner vision, outside six-week V1 delivery. See v1-scope-delivery.md.

@@ -521,3 +521,26 @@ Owner decision: the initial maximum personal level is 99. The character starts a
 
 
 
+
+## V1 delivery scope - 2026-11-18
+
+Owner delegates detailed production decisions and supplies a six-week Creator Success frame: functional solo/multiplayer core loop in week 2, own World release and public repository in week 6. This supersedes older local four-week guidance for this plan. This is a working scope, not a submitted application or evidence of funding.
+
+Current authority: [V1 delivery scope](v1-scope-delivery.md). Earlier conflicting GDD mechanics and catalog entries are historical, not release commitments.
+
+Owner premises: village progression continues without a version cap; hordes are enemy spawns in an open world with unrestricted late joining. Zeno are technological humanoid aliens with future machine and animal variants, never insect/larva enemies. Photography records discovery, not actual images. Bracelet hacking, one copy per species/player, one active companion and up to three companion runes remain. Pandora is the project name; Pangea Agents is the game title.
+
+[agent-decided, delegated 2026-11-18] Deliver three capturable existing species, three rewarded passive runes, four crafting recipes (improved sword, axe, pickaxe and technology detector), one online-only worker slot, three humanoid Zeno roles and one Warlord boss. Retain all 17 species and the three visual boss concepts as the expansion vision. Remaining species, Siege Titan, Sky Sovereign, animal/machine enemies, construction, offline production and exotic resources are deferred. No unavailable feature is presented as usable in V1.
+
+First action is understandable within 5-10 seconds, with optional narrative introduction. Shared gathering and tree defense provide the social purpose; personal collection, equipment and rotating village needs provide a testable reason to repeat. No session length or retention is claimed as proven. Progression continues through reusable requests and bounded combat difficulty, without requiring deferred resources.
+
+Horde decisions from owner: three-minute normal interval; warning inside final twenty seconds; three-minute protection after defeat followed by normal interval; reset clock with no tutorial-complete players; cancel enemies when empty retaining lost levels; quantity fixed at spawn; free late joining. Maximum two lost village levels and personal-progress preservation remain. Delegated closure removes forced reset cinematics, rewards contributors rather than final hitters, and defines cancellation/recovery in the scope document.
+
+Acceptance requires a meaningful solo loop, correct shared state and late joins, persistent nonduplicating rewards, touchscreen usability, measured mobile/desktop performance and public release. These are targets, not test results. Week 2 validates integration; week 4 freezes content; weeks 5-6 correct and release. Capacity, devices, runtime performance and administrative history remain evidence to collect, not interview questions. No runtime tests were run in this documentation pass.
+
+
+### Workbench correction - 2026-11-18
+
+[owner call] Runes are received as rewards, never crafted. The workbench creates new equipment, including improved versions of existing tools, rather than permanently upgrading the same item.
+
+[agent-decided] V1 has one improved tier for sword/axe/pickaxe, each a separate item made from resources and parts without consuming the basic version; only one version per family equipped. Fourth recipe: technology detector, a short directional scan for existing wild agents, excluding companions, Sentinel Core and Zeno. No excavation, new loot system or consumable batteries. One guaranteed introductory rune and two personal milestone rewards keep rune access obtainable solo. See current scope for details; provisional catalog JSON remains to be aligned during implementation.

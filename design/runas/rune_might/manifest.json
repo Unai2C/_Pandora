@@ -1,0 +1,44 @@
+{
+  "status": "prototype_for_approval",
+  "shared_geometry": {
+    "outline": "regular pointy-top hexagon",
+    "width_across_flats": 1,
+    "tip_to_tip_height": 1.1547005383792517,
+    "depth": 0.45,
+    "front_bevel_depth": 0.08,
+    "front_relief_depth": 0.02,
+    "straight_body_depth": 0.25,
+    "rear_insert_depth": 0.1,
+    "rear_insert_width": 0.85,
+    "max_protrusion_from_seating_plane": 0.1,
+    "origin": "center of bounding dimensions",
+    "front_axis": "+Z",
+    "up_axis": "+Y"
+  },
+  "runes": [
+    {
+      "id": "rune_might",
+      "name": "Rune of Might",
+      "core_color_hex": "#F28A1A",
+      "symbol": "Large thick vertical lightning bolt in low relief",
+      "symbol_width": 0.62,
+      "triangles": 326,
+      "glb_bytes": 63736,
+      "embedded_texture_resolution": [
+        512,
+        512
+      ],
+      "files": {
+        "front": "rune_might_front.png",
+        "three_quarter": "rune_might_34.png",
+        "side": "rune_might_side.png",
+        "meshy_prompt": "rune_might_meshy.md",
+        "icon_256": "rune_might_icon_256.png",
+        "icon_128": "rune_might_icon_128.png",
+        "reference_model": "Rune_Might.glb",
+        "legibility": "prueba-legibilidad.png",
+        "legibility_greyscale": "prueba-legibilidad-grises.png"
+      }
+    }
+  ]
+}

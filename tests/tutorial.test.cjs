@@ -1,7 +1,7 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('fs'),vm=require('vm'),ts=require('typescript')
 const mathModule={exports:{}}
 vm.runInNewContext(require('esbuild').buildSync({entryPoints:['@dcl/sdk/math'],bundle:true,platform:'node',format:'cjs',write:false}).outputFiles[0].text,{module:mathModule,exports:mathModule.exports,require})
-function harness(){
+function harness(sendOverride){
  const transforms=new Map(),systems=[],calls=[];let next=10,loaded=false,locked=false,main=null,pressed=false
  const exports={}
  const ecs={inputSystem:{isTriggered:()=>{const value=pressed;pressed=false;return value}},InputAction:{IA_PRIMARY:1},PointerEventType:{PET_DOWN:1},engine:{PlayerEntity:1,CameraEntity:2,addEntity:()=>next++,removeEntity:id=>transforms.delete(id),addSystem:fn=>systems.push(fn)},Transform:{create:(id,data)=>transforms.set(id,data),getOrNull:id=>id===2?({position:{x:81.55,y:5,z:151},rotation:{x:0,y:1,z:0,w:0}}):({position:{x:81,y:2,z:146}}),getMutable:id=>transforms.get(id)},InputModifier:{Mode:{Standard:v=>v},createOrReplace:()=>{locked=true},deleteFrom:()=>{locked=false}},VirtualCamera:{create:(id,data)=>calls.push({camera:id,...data}),createOrReplace:(id,data)=>calls.push({camera:id,...data})},MainCamera:{createOrReplace:(id,data)=>{main=data.virtualCameraEntity??null},deleteFrom:()=>{main=null}},GltfContainerLoadingState:{getOrNull:()=>({currentState:loaded?4:1})},LoadingState:{FINISHED:4}}
@@ -12,7 +12,7 @@ function harness(){
  if(id.endsWith('/ecs'))return ecs
  if(id.endsWith('/math'))return mathModule.exports
  if(id.includes('RestrictedActions'))return {movePlayerTo:async data=>calls.push({move:data.newRelativePosition,camera:data.cameraTarget,avatar:data.avatarTarget})}
- if(id.includes('pandoraMessages'))return {room:{send:async type=>calls.push(type)}}
+ if(id.includes('pandoraMessages'))return {room:{send:async type=>{calls.push(type);if(sendOverride)return sendOverride(type)}}}
  return {TUTORIAL_DONE:6,GUIDE_POINT:{x:83,y:3.9,z:84},ARRIVAL_POINT:{x:81.55,y:2,z:146},tutorialInstruction:()=>({title:'test',body:'test'})}
  }})
  exports.setupTutorialIntro();exports.registerIntroAsset(99)
@@ -76,4 +76,28 @@ test('the intro shot steers its own rotation and keeps one virtual camera (mobil
  const src=fs.readFileSync('src/tutorial.ts','utf8')
  assert.doesNotMatch(src,/lookAtEntity:/);assert.doesNotMatch(src,/VirtualCamera\.createOrReplace\(camera,\{\}\)/)
  assert.match(src,/if \(elapsed <= 28\) transform\.rotation=Quaternion\.lookRotation/)
+})
+
+test('missing profile retries finitely, allows manual retry and stops after a snapshot',async()=>{
+ const h=harness();assert.equal(h.intro.getStartLabel(),'CONNECTING...')
+ for(let i=0;i<310;i++)h.tick()
+ assert.equal(h.calls.filter(c=>c==='connectPandora').length,5)
+ assert.equal(h.intro.getStartLabel(),'RETRY CONNECTION')
+ await h.intro.startIntroGame()
+ assert.equal(h.calls.filter(c=>c==='connectPandora').length,6)
+ h.intro.syncTutorial(6,true,true)
+ for(let i=0;i<100;i++)h.tick()
+ assert.equal(h.calls.filter(c=>c==='connectPandora').length,6)
+ assert.equal(h.intro.getStartLabel(),'START GAME')
+})
+test('stalled start returns to menu and ignores late completion of the abandoned request',async()=>{
+ let resolveStart
+ const h=harness(type=>type==='introCompleteRequest'?new Promise(resolve=>{resolveStart=resolve}):undefined)
+ h.intro.syncTutorial(6,true,true);h.tick()
+ const pending=h.intro.startIntroGame()
+ assert.equal(h.intro.getStartLabel(),'STARTING...')
+ for(let i=0;i<160;i++)h.tick()
+ assert.equal(h.intro.getStartLabel(),'START GAME')
+ resolveStart();await pending
+ assert.equal(h.intro.isIntroTitle(),true)
 })

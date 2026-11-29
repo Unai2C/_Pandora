@@ -1,4 +1,12 @@
 import { MAX_VILLAGE_LEVEL } from './shared/visualRules'
+import { renderWorkbench } from './workbenchUI'
+import { renderHack } from './companionUI'
+import { renderWelcomeBack } from './welcomeUI'
+import { renderTrainingBanner } from './trainingUI'
+import { getTrainingStep } from './tutorial'
+import { skin } from './uiSkin'
+import { UI_ASSET_DIR } from './uiAssets'
+import { renderCameraOverlay, renderGadgetSlot } from './cameraUI'
 import { getBoundaryDialogue } from './sceneBoundary'
 import { renderStartMenu } from './startMenu'
 import { dismissVillageMilestone, getVillageMilestone } from './villageMilestone'
@@ -13,7 +21,7 @@ import { getAttackStyle, toggleAttackStyle, playPunchAnimation, getAvatarAnimati
 import { UiCanvasInformation, engine } from '@dcl/sdk/ecs'
 import { Color4 } from '@dcl/sdk/math'
 import ReactEcs, { ReactEcsRenderer, UiEntity, Label } from '@dcl/sdk/react-ecs'
-import { getCommunityFeed, getGatherProgress, getMessage, getPlayer, getVillage, subscribe, testVillageLevelUp } from './gameState'
+import { getCommunityFeed, getGatherProgress, getHorde, getMessage, getPlayer, getVillage, subscribe, testStartHorde, testVillageLevelUp } from './gameState'
 import { isMobile } from './platform'
 import { TEST_TOOLS } from './shared/testTools'
 import { continueAfterDeath, getDeathScreen } from './playerDeath'
@@ -32,9 +40,9 @@ function rpgBackground(skin: RpgSkin, color = Color4.create(1, 1, 1, 1)) {
 }
 
 const RESOURCE_ICONS = [
-  { kind: 'wood', label: 'WOOD', image: 'assets/images/madera.png' },
-  { kind: 'stone', label: 'STONE', image: 'assets/images/piedra.png' },
-  { kind: 'fruit', label: 'FRUIT', image: 'assets/images/fruta.png' }
+  { kind: 'wood', label: 'WOOD', image: UI_ASSET_DIR + 'wood.png' },
+  { kind: 'stone', label: 'STONE', image: UI_ASSET_DIR + 'stone.png' },
+  { kind: 'fruit', label: 'FRUIT', image: UI_ASSET_DIR + 'fruit.png' }
 ] as const
 
 // Translucent dark surfaces preserve contrast over the world.
@@ -102,7 +110,7 @@ export function setupPandoraUI() {
     if (isArrivalScreen()) {
       const alpha = getIntroFade()
       return <UiEntity uiTransform={{ width: '100%', height: '100%', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }} uiBackground={{ color: Color4.create(0, 0, 0, alpha) }}>
-        <UiEntity uiTransform={{ positionType: 'absolute', position: { left: (screenWidth-logoWidth)/2, top: (screenHeight-logoHeight-140)/2 }, width: logoWidth, height: logoHeight }} uiBackground={{ texture: { src: 'assets/images/ui-rpg/pangea-agents-title.png' }, textureMode: 'stretch', color: Color4.create(1, 1, 1, alpha) }} />
+        <UiEntity uiTransform={{ positionType: 'absolute', position: { left: (screenWidth-logoWidth)/2, top: (screenHeight-logoHeight-140)/2 }, width: logoWidth, height: logoHeight }} uiBackground={{ texture: { src: UI_ASSET_DIR + 'pangea-agents-title.png' }, textureMode: 'stretch', color: Color4.create(1, 1, 1, alpha) }} />
         <Label value="WELCOME TO NOVATERRA" fontSize={36} textAlign="middle-center" color={Color4.create(0.85, 1, 0.95, alpha)} uiTransform={{ positionType: 'absolute', position: { left: captionLeft, top: (screenHeight+logoHeight-140)/2+15 }, width: captionWidth, height: 60 }} />
         <Label value="Find Pandora beside the central tree." fontSize={26} textAlign="middle-center" color={Color4.create(0.85, 0.88, 0.92, alpha)} uiTransform={{ positionType: 'absolute', position: { left: captionLeft, top: (screenHeight+logoHeight-140)/2+80 }, width: captionWidth, height: 50 }} />
       </UiEntity>
@@ -115,7 +123,7 @@ export function setupPandoraUI() {
       </UiEntity> : null}
       <UiEntity uiTransform={{ positionType: 'absolute', position: { top: 0, left: 0 }, width: '100%', height: '100%', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }} uiBackground={{ color: Color4.create(0, 0, 0, getIntroFade()) }}>
         {isIntroTitle() ? <UiEntity uiTransform={{ positionType: 'absolute', position: { left: (screenWidth-logoWidth)/2, top: (screenHeight-logoHeight-100)/2 }, width: logoWidth, height: logoHeight+100, flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
-          <UiEntity uiTransform={{ width: logoWidth, height: logoHeight }} uiBackground={{ texture: { src: 'assets/images/ui-rpg/pangea-agents-title.png' }, textureMode: 'stretch' }} />
+          <UiEntity uiTransform={{ width: logoWidth, height: logoHeight }} uiBackground={{ texture: { src: UI_ASSET_DIR + 'pangea-agents-title.png' }, textureMode: 'stretch' }} />
           <UiEntity uiTransform={{ width: 300, height: 54, margin: { top: 24 } }} onMouseDown={() => { void startIntroGame() }}><Label value={isIntroStarting() ? 'STARTING...' : 'PRESS E TO START'} textAlign="middle-center" uiTransform={{ width: '100%', height: '100%' }} fontSize={24} color={Color4.create(0.9, 1, 0.95, 1)} /></UiEntity>
         </UiEntity> : null}
       </UiEntity>
@@ -140,6 +148,8 @@ export function setupPandoraUI() {
     const left = Math.max(0, ((canvas?.width ?? 1920) - width) / 2)
     // Leave room above the Explorer bottom controls. Shared panel, feedback and hotbar move together.
     const bottom = S(14, 18, 8)
+    const hotbarBottom = bottom + height + (mobile ? 4 : 8)
+    const hotbarHeight = S(100, 80, 54)
     const messageWidth = mobile ? Math.min(420, width - 200) : Math.min(compact ? 660 : 500, Math.max(0, width - (compact ? 660 : 512)))
     const messageLeft = Math.max(0, ((canvas?.width ?? 1920) - messageWidth) / 2)
     const thresholds = [village.targets.wood, village.targets.stone, village.targets.fruit, village.targets.coins]
@@ -159,6 +169,9 @@ export function setupPandoraUI() {
       `FRUIT ${Math.max(0, thresholds[2] - village.stock.fruit)}`
     ].join(' · ')
     const death = getDeathScreen()
+    // Horde banner: the warning countdown, then the fight with the enemies left and the tree's integrity.
+    const horde = getHorde(), hordeShown = getTutorialStage() >= 6 && !getTrainingStep() && (horde.phase === 'warning' || horde.phase === 'active' || horde.result !== '')
+    const hordeWidth = Math.min(mobile ? 340 : 520, (canvas?.width ?? 1920) - 24), hordeK = hordeWidth / 520, hordeHeight = 80 * hordeK, hordeIntegrity = Math.max(0, Math.min(100, Math.round(horde.integrity / Math.max(1, horde.maxIntegrity) * 100)))
     const gathering = getGatherProgress()
     const story = getVillageMilestone()
     // The memory picture takes most of the width; the agent card sits beside it.
@@ -175,31 +188,47 @@ export function setupPandoraUI() {
         </UiEntity> : null}
         <UiEntity uiTransform={{ positionType: 'absolute', position: { top: S(306, 194, 176), right: sidePanelRight }, width: S(210, 210, 170), height: S(36, 36, 26), padding: 1, alignItems: 'center', justifyContent: 'center' }} uiBackground={{ color: HUD_EDGE }} onMouseDown={testVillageLevelUp}>
           <UiEntity uiTransform={{ width: '100%', height: '100%', alignItems: 'center', justifyContent: 'center' }} uiBackground={{ color: HUD_INK }}>
-            <Label value={village.level >= MAX_VILLAGE_LEVEL ? 'MAX VILLAGE LEVEL · 100' : 'TEST · LEVEL UP VILLAGE'} fontSize={13} textAlign="middle-center" color={Color4.create(1, .88, .6, 1)} uiTransform={{ width: '100%', height: '100%' }} />
+            <Label value={'TEST · LEVEL UP VILLAGE'} fontSize={13} textAlign="middle-center" color={Color4.create(1, .88, .6, 1)} uiTransform={{ width: '100%', height: '100%' }} />
+          </UiEntity>
+        </UiEntity>
+        <UiEntity uiTransform={{ positionType: 'absolute', position: { top: S(350, 238, 208), right: sidePanelRight }, width: S(210, 210, 170), height: S(36, 36, 26), padding: 1, alignItems: 'center', justifyContent: 'center' }} uiBackground={{ color: HUD_EDGE }} onMouseDown={() => { playInteractionSound(); testStartHorde() }}>
+          <UiEntity uiTransform={{ width: '100%', height: '100%', alignItems: 'center', justifyContent: 'center' }} uiBackground={{ color: HUD_INK }}>
+            <Label value="TEST · START ZENO HORDE" fontSize={13} textAlign="middle-center" color={Color4.create(1, .7, .6, 1)} uiTransform={{ width: '100%', height: '100%' }} />
+          </UiEntity>
+        </UiEntity>
+        <UiEntity uiTransform={{ positionType: 'absolute', position: { top: S(394, 282, 240), right: sidePanelRight }, width: S(210, 210, 170), height: S(36, 36, 26), padding: 1, alignItems: 'center', justifyContent: 'center' }} uiBackground={{ color: HUD_EDGE }} onMouseDown={() => { playInteractionSound(); testStartHorde(true) }}>
+          <UiEntity uiTransform={{ width: '100%', height: '100%', alignItems: 'center', justifyContent: 'center' }} uiBackground={{ color: HUD_INK }}>
+            <Label value="TEST · ZENO WARLORD" fontSize={13} textAlign="middle-center" color={Color4.create(1, .7, .6, 1)} uiTransform={{ width: '100%', height: '100%' }} />
           </UiEntity>
         </UiEntity>
         </UiEntity> : null}
         {/* Community feed: what other explorers do, under the hero panel, newest at the bottom, fading out. */}
-        <UiEntity uiTransform={{ positionType: 'absolute', position: { top: S(306, 194, 176) + (TEST_TOOLS ? S(44, 44, 32) : 0), right: sidePanelRight }, width: resourcePanelWidth, flexDirection: 'column', alignItems: 'flex-end' }}>
-          {getCommunityFeed().map((line, index) => <UiEntity key={`feed-${index}-${line.text}`} uiTransform={{ height: S(35, 28, 21), margin: { bottom: 3 }, padding: { left: 8, right: 8 }, alignItems: 'center', maxWidth: '100%' }} uiBackground={{ color: Color4.create(0.02, 0.04, 0.07, 0.72 * line.alpha) }}>
+        <UiEntity uiTransform={{ positionType: 'absolute', position: { top: S(306, 194, 176) + (TEST_TOOLS ? S(88, 88, 64) : 0), right: sidePanelRight }, width: resourcePanelWidth, flexDirection: 'column', alignItems: 'flex-end' }}>
+          {getTutorialStage() < 6 || getTrainingStep() ? null : getCommunityFeed().map((line, index) => <UiEntity key={`feed-${index}-${line.text}`} uiTransform={{ height: S(35, 28, 21), margin: { bottom: 3 }, padding: { left: 8, right: 8 }, alignItems: 'center', maxWidth: '100%' }} uiBackground={{ color: Color4.create(0.02, 0.04, 0.07, 0.72 * line.alpha) }}>
             <Label value={line.text} fontSize={S(19.5, 15, 11.5)} textAlign="middle-right" color={Color4.create(0.86, 0.95, 1, line.alpha)} uiTransform={{ height: '100%' }} />
           </UiEntity>)}
         </UiEntity>
-        {getTutorialStage() < 6 ? <UiEntity uiTransform={{ positionType: 'absolute', position: { top: mobile ? 10 : 26, left: Math.max(0, ((canvas?.width ?? 1920) - Math.min(mobile ? 420 : 640, (canvas?.width ?? 1920) - 24)) / 2) }, width: Math.min(mobile ? 420 : 640, (canvas?.width ?? 1920) - 24), height: S(70, 70, 44), padding: mobile ? 4 : 8, flexDirection: 'column' }} uiBackground={{ color: HUD_INK }}>
+        {hordeShown ? <UiEntity uiTransform={{ positionType: 'absolute', position: { top: mobile ? 8 : 22, left: Math.max(0, ((canvas?.width ?? 1920) - hordeWidth) / 2) }, width: hordeWidth, height: hordeHeight + 26, flexDirection: 'column', alignItems: 'center' }}>
+          <UiEntity uiTransform={{ width: hordeWidth, height: hordeHeight }} uiBackground={skin(horde.result === 'victory' ? 'banner-horde-victory' : horde.result === 'defeat' ? 'banner-horde-defeat' : horde.phase === 'active' ? 'banner-horde-active' : 'banner-horde-warning')}>
+            {horde.result === '' && horde.phase === 'active' ? <UiEntity uiTransform={{ positionType: 'absolute', position: { left: 132 * hordeK, top: 50 * hordeK }, width: 256 * hordeK * hordeIntegrity / 100, height: 7 * hordeK }} uiBackground={skin('progress-fill-integrity', hordeIntegrity < 30 ? Color4.create(1, 0.35, 0.3, 1) : Color4.White())} /> : null}
+          </UiEntity>
+          {horde.result === '' ? <Label value={horde.phase === 'warning' ? `They land in ${horde.secondsToArrival}s` : `${horde.remaining} ZENO LEFT`} textAlign="middle-center" fontSize={S(20, 16, 12)} color={Color4.create(1, 0.82, 0.55, 1)} uiTransform={{ width: '100%', height: 24 }} /> : null}
+        </UiEntity> : null}
+        {getTutorialStage() < 6 || getTrainingStep() ? <UiEntity uiTransform={{ positionType: 'absolute', position: { top: mobile ? 10 : 26, left: Math.max(0, ((canvas?.width ?? 1920) - Math.min(mobile ? 420 : 640, (canvas?.width ?? 1920) - 24)) / 2) }, width: Math.min(mobile ? 420 : 640, (canvas?.width ?? 1920) - 24), height: S(70, 70, 44), padding: mobile ? 4 : 8, flexDirection: 'column' }} uiBackground={{ color: HUD_INK }}>
           <Label value={getTutorialInstruction().title} textAlign="middle-center" fontSize={S(28, 24, 16)} color={Color4.create(1, 0.87, 0.6, isGoingToGuide() ? 0.55 + 0.45 * (0.5 + 0.5 * Math.sin(Date.now() / 300)) : 1)} uiTransform={{ width: '100%', height: 54 }} />
         </UiEntity> : null}
         <UiEntity uiTransform={{ positionType: 'absolute', position: { left, bottom }, width, height, padding: 1 }} uiBackground={{ color: HUD_EDGE }}>
           <UiEntity uiTransform={{ width: '100%', height: '100%', padding: mobile ? { left: 8, right: 8, top: 3, bottom: 3 } : { left: 16, right: 16, top: 8, bottom: 8 }, flexDirection: 'column' }} uiBackground={{ color: Color4.create(0.025, 0.045, 0.075, 0.94) }}>
             <UiEntity uiTransform={{ width: '100%', height: S(80, 60, 36), flexShrink: 0, flexDirection: 'row', alignItems: 'center' }}>
               <UiEntity uiTransform={{ width: S(180, 150, 64), height: '100%', margin: { right: mobile ? 6 : 12 }, flexShrink: 0 }}>
-                <UiEntity uiTransform={{ positionType: 'absolute', position: { left: mobile ? -4 : -8, bottom: S(-25, -22, -8) }, width: S(180, 150, 64), height: S(180, 150, 64) }} uiBackground={{ texture: { src: 'assets/images/ui-rpg/novaterra.png' }, textureMode: 'stretch' }} />
+                <UiEntity uiTransform={{ positionType: 'absolute', position: { left: mobile ? -4 : -8, bottom: S(-25, -22, -8) }, width: S(180, 150, 64), height: S(180, 150, 64) }} uiBackground={{ texture: { src: 'assets/images/ui-rpg/novaterra-256.png' }, textureMode: 'stretch' }} />
               </UiEntity>
               <UiEntity uiTransform={{ width: '27%', height: '100%', flexDirection: 'column', justifyContent: 'center', alignItems: 'flex-start' }}>
                 <Label value={inTutorial ? (tutorialStage >= 5 ? 'TUTORIAL · DELIVER' : `TUTORIAL · STEP ${Math.max(1, tutorialStage)}/5`) : `NOVATERRA · LV ${village.level} · ${percent}%`} textAlign="middle-left" fontSize={S(23, 17, 12)} color={Color4.create(0.85, 1, 0.87, 1)} uiTransform={{ width: '100%', height: S(30, 24, 18) }} />
                 {mobile ? null : <Label value={inTutorial ? (tutorialStage >= 5 ? 'BRING IT ALL TO A CORNER ALTAR' : 'YOUR TUTORIAL · RESOURCES CARRIED') : 'COMMUNITY RESOURCES · STOCK / GOAL'} textAlign="middle-left" fontSize={compact ? 17 : 12} color={Color4.create(0.85, 0.88, 0.92, 1)} uiTransform={{ width: '100%', height: compact ? 26 : 20 }} />}
               </UiEntity>
               <UiEntity uiTransform={{ flexGrow: 1, height: '100%', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-                {[...RESOURCE_ICONS, { kind: 'coins' as const, image: 'assets/images/ui-rpg/memory-shard-flat.png' }].map(({ kind, image }) => {
+                {[...RESOURCE_ICONS, { kind: 'coins' as const, image: UI_ASSET_DIR + 'memory-shard-128.png' }].map(({ kind, image }) => {
                   // Tutorial: done steps shine, the current one pulses, later ones wait dimmed.
                   const step = tutorialSteps.find(s => s.kind === kind)!.step, done = tutorialStage > step, current = tutorialStage === step
                   const alpha = !inTutorial || done ? 1 : current ? 0.6 + 0.4 * (0.5 + 0.5 * Math.sin(Date.now() / 300)) : 0.3
@@ -222,7 +251,7 @@ export function setupPandoraUI() {
               <UiEntity uiTransform={{ width: '100%', height: '100%', flexDirection: 'row', alignItems: 'center', padding: { left: 10, right: 10 } }} uiBackground={{ color: Color4.create(0.045, 0.075, 0.115, 0.12) }}>
                 <Label value={`HERO · LV ${player.level}`} textAlign="middle-left" fontSize={S(23, 18, 15)} color={Color4.create(1, 0.88, 0.6, 1)} uiTransform={{ width: '48%', height: '100%' }} />
                 <UiEntity uiTransform={{ width: '52%', height: '100%', flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-end' }}>
-                  <UiEntity uiTransform={{ width: S(38, 30, 21), height: S(38, 30, 21), margin: { right: 6 }, flexShrink: 0 }} uiBackground={{ texture: { src: 'assets/images/ui-rpg/memory-shard-flat.png' }, textureMode: 'stretch' }} />
+                  <UiEntity uiTransform={{ width: S(38, 30, 21), height: S(38, 30, 21), margin: { right: 6 }, flexShrink: 0 }} uiBackground={{ texture: { src: UI_ASSET_DIR + 'memory-shard-128.png' }, textureMode: 'stretch' }} />
                   <Label value={`SHARDS ${player.coins}`} fontSize={S(20, 15, 14)} color={Color4.create(1, 0.83, 0.39, 1)} uiTransform={{ height: 28 }} />
                 </UiEntity>
               </UiEntity>
@@ -238,7 +267,8 @@ export function setupPandoraUI() {
             </UiEntity>
           </UiEntity>
         </UiEntity>
-        <UiEntity uiTransform={{ positionType: 'absolute', position: { bottom: bottom + height + (mobile ? 4 : 8), left: left + width - S(312, 240, 168) }, width: S(312, 240, 168), height: S(100, 80, 54), flexDirection: 'row', justifyContent: 'space-between' }}>
+        {renderGadgetSlot({ left: left + width - S(312, 240, 168) - S(106, 82, 58), bottom: hotbarBottom, size: S(100, 76, 54), height: hotbarHeight, mobile })}
+        <UiEntity uiTransform={{ positionType: 'absolute', position: { bottom: hotbarBottom, left: left + width - S(312, 240, 168) }, width: S(312, 240, 168), height: hotbarHeight, flexDirection: 'row', justifyContent: 'space-between' }}>
           {(['sword', 'axe', 'pickaxe'] as const).map((tool, index) => <UiEntity key={tool} uiTransform={{ width: '32%', height: '100%', padding: 2 }} uiBackground={{ color: getEquippedTool() === tool ? Color4.create(0.9, 0.7, 0.3, 1) : HUD_EDGE }} onMouseDown={() => { playInteractionSound(); equipTool(tool) }}>
             <UiEntity uiTransform={{ width: '100%', height: '100%', flexDirection: 'column', alignItems: 'center' }} uiBackground={{ color: HUD_INK }}>
               <UiEntity uiTransform={{ positionType: 'absolute', position: mobile ? { top: 1, left: 1 } : { top: 4, left: 4 }, width: mobile ? 13 : 26, height: mobile ? 13 : 26, padding: mobile ? 1 : 2, zIndex: 2 }} uiBackground={{ color: Color4.create(0.65, 0.7, 0.75, 1) }}>
@@ -285,6 +315,11 @@ export function setupPandoraUI() {
             <Label value={story.agent.ability} fontSize={15} textAlign="middle-center" textWrap="wrap" color={Color4.create(1,1,1,story.alpha)} uiTransform={{width:'100%',height:44}} />
           </UiEntity>
         </UiEntity> : null}
+        {death.alpha <= 0 && !story.active ? renderCameraOverlay(screenWidth, screenHeight, mobile) : null}
+        {death.alpha <= 0 && !story.active ? renderWelcomeBack(screenWidth, screenHeight) : null}
+        {death.alpha <= 0 && !story.active ? renderTrainingBanner(screenWidth, screenHeight) : null}
+        {death.alpha <= 0 && !story.active ? renderHack(screenWidth, screenHeight, mobile) : null}
+        {death.alpha <= 0 && !story.active ? renderWorkbench(screenWidth, screenHeight, { bottom: hotbarBottom + hotbarHeight + 8, right: left }) : null}
         {death.alpha > 0 ? <UiEntity uiTransform={{ positionType: 'absolute', position: { top: 0, left: 0 }, width: '100%', height: '100%', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', zIndex: 1000 }} uiBackground={{ color: Color4.create(0, 0, 0, death.alpha) }}>
           {death.menu ? <UiEntity uiTransform={{ width: 620, height: 300, flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
             <Label value="GAME OVER" fontSize={compact ? 76 : 60} textAlign="middle-center" color={Color4.create(0.86, 0.14, 0.16, 1)} uiTransform={{ width: '100%', height: 96 }} />

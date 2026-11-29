@@ -3,6 +3,7 @@ const math={exports:{}};vm.runInNewContext(require('esbuild').buildSync({entryPo
 function harness(){
  let next=10,stage=1,down=false,intro=false,locked=false,frozen=false,main=null,pressed=false,explain
  let clock=0,toolHidden=false;const hiddenLog=[]
+ let prompt='',dropsLeft=false,watchInAir=false
  const moves=[],playerPose={position:{x:84,y:2,z:90}}
  const models=new Map(),transforms=new Map(),systems=[],messages=[],receives=[],greetings=[],guide=[],removed=[]
  const resources=[{id:'fruit',kind:'fruit',position:{x:90,y:1,z:96},collider:{y:2},hitsRequired:1},{id:'wood',kind:'wood',position:{x:101,y:1,z:95},collider:{y:3},hitsRequired:2},{id:'stone',kind:'stone',position:{x:65,y:1,z:95},collider:{y:2},hitsRequired:1}]
@@ -11,7 +12,11 @@ function harness(){
  vm.runInNewContext(ts.transpileModule(fs.readFileSync('src/tutorialCinematics.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020}}).outputText,{exports,console,require:id=>{
  if(id==='~system/RestrictedActions')return {movePlayerTo:data=>{moves.push({camera:main,data});playerPose.position={...data.newRelativePosition};return {then:fn=>{fn();return {catch(){}}}}}}
  if(id.endsWith('/ecs'))return ecs;if(id.endsWith('/math'))return math.exports
- if(id==='./tutorial')return {getTutorialStage:()=>stage,isIntroActive:()=>intro,subscribeTutorialExplanations:fn=>{explain=fn}}
+ if(id==='./tutorial')return {getTutorialStage:()=>stage,isIntroActive:()=>intro,subscribeTutorialExplanations:fn=>{explain=fn},setTutorialPrompt:v=>{prompt=v}}
+ if(id==='./partDrops')return {hasLiveDrops:()=>dropsLeft}
+ if(id==='./smartwatch')return {setSmartwatchHandover:v=>{watchInAir=v}}
+ if(id.includes('shared/props'))return {SMARTWATCH_MODEL:'props/Smartwatch.glb'}
+ if(id.includes('shared/workbench'))return {WORKBENCH_POINT:{x:90.75,y:1.4,z:90.7}}
  if(id==='./playerDeath')return {isPlayerDown:()=>down}
  if(id==='./cinematicLock')return {isCinematicLocked:()=>locked,setCinematicLocked:v=>{locked=v}}
  if(id==='./gameState')return {getEnemies:()=>enemies,getVillage:()=>({level:1}),isResourceAvailable:()=>true}
@@ -28,19 +33,19 @@ function harness(){
  }})
  exports.setupTutorialCinematics()
  const tick=(n=1)=>{for(let i=0;i<n;i++){clock+=.1;systems.forEach(fn=>fn(.1));pressed=false}}
- return {resources,toolHidden:()=>toolHidden,hiddenLog,clock:()=>clock,director:exports,explain:(value,afterObjective=false)=>{stage=value;explain(value,afterObjective)},tick,press:()=>{pressed=true},camera:()=>main,locked:()=>locked,frozen:()=>frozen,moves,receives,models,transforms,messages,greetings,guide,enemies,setDown:v=>{down=v},setIntro:v=>{intro=v},reset:()=>{stage=0;intro=true}}
+ return {resources,prompt:()=>prompt,setDrops:v=>{dropsLeft=v},watchInAir:()=>watchInAir,toolHidden:()=>toolHidden,hiddenLog,clock:()=>clock,director:exports,explain:(value,afterObjective=false)=>{stage=value;explain(value,afterObjective)},tick,press:()=>{pressed=true},camera:()=>main,locked:()=>locked,frozen:()=>frozen,moves,receives,models,transforms,messages,greetings,guide,enemies,setDown:v=>{down=v},setIntro:v=>{intro=v},reset:()=>{stage=0;intro=true}}
 }
 test('each tutorial step frames the guide, waits for E, then shows the correct resource or agent',()=>{
- for(const [stage,label,x]of [[1,'GATHER FRUIT',95],[2,'GATHER WOOD',106],[3,'MINE STONE',70],[4,'RECOVER MEMORY SHARDS',115],[5,'DELIVER TO NOVATERRA',86.5]]){
+ for(const [stage,label,x]of [[1,'GATHER FRUIT',95],[2,'GATHER WOOD',106],[3,'MINE STONE',70],[4,'RECOVER MEMORY SHARDS',115],[5,'THE WORKBENCH',95.75]]){
   const h=harness();h.explain(stage);h.tick();assert.equal(h.director.getTutorialCinematic().phase,'guide');assert.equal(h.locked(),true)
   assert.equal(h.greetings.length,1);assert.equal(h.guide.at(-1),false);assert.ok(h.messages.some(m=>m.active===true&&m.stage===stage))
   h.press();h.tick();assert.equal(h.director.getTutorialCinematic().phase,'guide','opening key cannot skip the text')
   h.tick(15);assert.equal(h.director.getTutorialCinematic().canContinue,true)
-  h.press();h.tick();h.tick(stage>=2&&stage<=4?92:48);assert.equal(h.director.getTutorialCinematic().title,label)
+  h.press();h.tick();h.tick(stage<=4?(stage===1?88:92):48);assert.equal(h.director.getTutorialCinematic().title,label)
   // The camera stands on the player's side of the objective, at a framing distance (target x given above, z about 95-100).
-  const cam=h.transforms.get(h.camera()).position,target={x:x-5,z:stage===4?100:stage===5?85.5:95},player={x:84,z:stage>=2&&stage<=4?98:90},d=Math.hypot(cam.x-target.x,cam.z-target.z)
+  const cam=h.transforms.get(h.camera()).position,target={x:x-5,z:stage===4?100:stage===5?90.7:95},player={x:84,z:stage<=4?98:90},d=Math.hypot(cam.x-target.x,cam.z-target.z)
   assert.ok(d>4.5&&d<11,'framing distance '+d.toFixed(2));assert.ok((cam.x-target.x)*(player.x-target.x)+(cam.z-target.z)*(player.z-target.z)>0,'camera on the player side')
-  h.tick(60);assert.equal(h.director.getTutorialCinematic().active,false);assert.equal(h.camera(),null);assert.equal(h.locked(),false);assert.equal(h.messages.at(-1).active,false);assert.equal(h.frozen(),false)
+  h.tick(stage===5?140:60);assert.equal(h.director.getTutorialCinematic().active,false);assert.equal(h.camera(),null);assert.equal(h.locked(),false);assert.equal(h.messages.at(-1).active,false);assert.equal(h.frozen(),false)
  }
 })
 test('guide dialogue does not expire, and protection is renewed while reading',()=>{
@@ -100,7 +105,9 @@ test('tool reception places the avatar on the clear path while the camera is alr
   assert.deepEqual({...h.moves[0].data.newRelativePosition},{x:84.5,y:2,z:98})
   h.tick(60);assert.equal(h.moves.length,1,'heartbeat must not teleport the player again')
  }
- for(const stage of [1,5]){const h=harness();h.explain(stage);h.tick();assert.equal(h.moves.length,0)}
+ // The Smartwatch of the first meeting is received on the same spot; the delivery briefing moves nobody.
+ {const h=harness();h.explain(1);h.tick();assert.equal(h.moves.length,1)}
+ {const h=harness();h.explain(5);h.tick();assert.equal(h.moves.length,0)}
 })
 
 test('the throw starts at the displayed tool position and handoff faces the next objective',()=>{
@@ -161,3 +168,27 @@ test('after the tutorial delivery Pandora waits for the altar animation to finis
  h.tick(8);assert.equal(h.director.getTutorialCinematic().phase,'guide')
  assert.doesNotMatch(fs.readFileSync('src/world.ts','utf8'),/setTutorialHighlight|tutorialHighlight/,'no objective highlight in the world')
 })
+
+test('the first meeting hands over the Smartwatch: it is shown, flies to the left wrist and no tool emote plays',()=>{
+ const h=harness();h.explain(1);h.tick();const [id,model]=[...h.models][0]
+ assert.ok(model.src.endsWith('Smartwatch.glb'));assert.equal(h.watchInAir(),true)
+ h.tick(15);h.director.continueTutorialCinematic();assert.equal(h.director.getTutorialCinematic().title,'SMARTWATCH')
+ h.tick(34);assert.equal(h.transforms.has(id),false);assert.equal(h.watchInAir(),false);assert.equal(h.director.getTutorialCinematic().phase,'receive');assert.equal(h.receives.length,0)
+ h.tick(20);assert.equal(h.director.getTutorialCinematic().phase,'travel')
+})
+
+test('after the first agent Pandora waits for the drops, then shows the workbench before the altar',()=>{
+ const h=harness();h.setDrops(true);h.explain(5,true);h.tick(60)
+ assert.equal(h.director.getTutorialCinematic().active,false);assert.match(h.prompt(),/Pick up/)
+ h.setDrops(false);h.tick(15);assert.equal(h.director.getTutorialCinematic().phase,'guide');assert.equal(h.prompt(),'')
+ h.tick(15);h.director.continueTutorialCinematic();h.tick(35);assert.equal(h.director.getTutorialCinematic().title,'THE WORKBENCH');assert.match(h.director.getTutorialCinematic().text,/craft/)
+ const bench=h.transforms.get(h.camera()).position;assert.ok(Math.hypot(bench.x-90.75,bench.z-90.7)<11,'framing the workbench')
+ h.tick(80);assert.equal(h.director.getTutorialCinematic().title,'DELIVER TO NOVATERRA')
+ h.tick(70);assert.equal(h.director.getTutorialCinematic().active,false)
+})
+
+test('an explorer who never picks the drops up still gets the explanation',()=>{
+ const h=harness();h.setDrops(true);h.explain(5,true);h.tick(300)
+ assert.equal(h.director.getTutorialCinematic().phase,'guide')
+})
+

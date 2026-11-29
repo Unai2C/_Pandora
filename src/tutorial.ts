@@ -5,6 +5,7 @@ import { Quaternion, Vector3 } from '@dcl/sdk/math'
 import { movePlayerTo } from '~system/RestrictedActions'
 import { room } from './shared/pandoraMessages'
 import { GUIDE_POINT, ARRIVAL_POINT, TUTORIAL_DONE, tutorialInstruction, tutorialActionPrompt } from './shared/tutorial'
+import { trainingInstruction } from './shared/training'
 let stage = -1, elapsed = 0, started = false, finishing = false
 let camera: Entity | undefined, focus: Entity | undefined
 type IntroPhase = 'cinematic' | 'fade' | 'title' | 'starting' | 'completing' | 'settling' | 'wayfinding' | 'reveal' | 'done'
@@ -15,6 +16,15 @@ export function getIntroFade() { return phase === 'fade' ? ease(phaseTime / 1.2)
 export function isArrivalScreen() { return false }
 export function isIntroTitle() { return phase === 'title' || phase === 'starting' }
 export function isIntroStarting() { return phase === 'starting' || stage<0 }
+let connectionWait = 0, connectionAttempts = 0, startWait = 0, startAttempt = 0
+export function getStartLabel() {
+ if (stage < 0) return connectionAttempts >= 5 ? 'RETRY CONNECTION' : 'CONNECTING...'
+ return phase === 'starting' ? 'STARTING...' : 'START GAME'
+}
+function retryProfileConnection() {
+ connectionWait = 0
+ void room.send('connectPandora', { ready: true }).catch(error => console.error('[Pandora] Connection retry failed:', error))
+}
 const TOTAL = 33
 const SPEECH_SECONDS = 36.048
 let speechElapsed = 0, skippedSpeech = false
@@ -49,8 +59,14 @@ export function isIntroControls(){return controlsOpen&&isIntroTitle()}
 export function showIntroControls(value:boolean){if(phase==='title')controlsOpen=value}
 let guideMet = false, nextGuideCheck = 0
 export function isGoingToGuide() { return stage === 1 && !guideMet }
-export function getTutorialInstruction() { return tutorialInstruction(stage, guideMet) }
-export function getTutorialActionPrompt() { return tutorialActionPrompt(stage, guideMet) }
+// After the first delivery the training steps take over the objective panel.
+let training = 0
+export function getTrainingStep() { return training }
+export function getTutorialInstruction() { const step = trainingInstruction(training); return step ? { title: step.title, body: step.action } : tutorialInstruction(stage, guideMet) }
+// A passing instruction that replaces the action line, such as picking up what the first agent dropped.
+let promptOverride = ''
+export function setTutorialPrompt(value: string) { promptOverride = value }
+export function getTutorialActionPrompt() { return promptOverride || (trainingInstruction(training)?.action ?? tutorialActionPrompt(stage, guideMet)) }
 // afterObjective: the explanation follows a just-completed objective, so the cut waits a moment after the pickup.
 const explanationListeners = new Set<(stage:number, afterObjective:boolean)=>void>()
 export function requestTutorialExplanation() {
@@ -59,14 +75,15 @@ export function requestTutorialExplanation() {
  return true
 }
 export function subscribeTutorialExplanations(listener:(stage:number, afterObjective:boolean)=>void) { explanationListeners.add(listener) }
-export function syncTutorial(value: number, met = true, seen = value>0) {
+export function syncTutorial(value: number, met = true, seen = value>0, trainingStep = 0) {
  introSeen=seen
+ training=trainingStep
  const next = Math.max(0, Math.min(TUTORIAL_DONE, value))
  const enteringIntro = next === 0 && stage !== 0
  if (enteringIntro) { controlsOpen=false; elapsed = 0; started = false; finishing = false; preparing = false; arrivalReady = false; settleTime = 0; phase = 'title'; menuInputLocked=false; phaseTime = 0; speechElapsed = 0; skippedSpeech = false }
  // A skipped tutorial jumps straight to the end without Pandora's explanations.
  const explain = !skipping && stage !== -1 && next > 0 && ((next > stage && next >= 2) || (next === 1 && met && !guideMet))
- if (next >= TUTORIAL_DONE) skipping = false
+ if (next >= TUTORIAL_DONE && !training) skipping = false
  stage = next; guideMet = met
  if (explain) {
   if(explanationListeners.size)for(const listener of explanationListeners)listener(next,true)
@@ -76,7 +93,7 @@ export function syncTutorial(value: number, met = true, seen = value>0) {
  if(phase==='title')playGameMusic()
 }
 let skipping = false
-export function canSkipTutorial() { return stage >= 1 && stage < TUTORIAL_DONE && !isIntroActive() }
+export function canSkipTutorial() { return stage >= 1 && (stage < TUTORIAL_DONE || training > 0) && !isIntroActive() }
 // Explorers still in the tutorial (or not yet known) play apart from the village's level-ups.
 export function isInTutorial() { return stage < TUTORIAL_DONE }
 export async function skipTutorial() {
@@ -129,7 +146,8 @@ function startWayfinding(){
  phase='wayfinding';phaseTime=0;started=true;playGameMusic()
 }
 export async function startIntroGame() {
- if(phase!=='title'||controlsOpen||stage<0)return
+ if(phase!=='title'||controlsOpen)return
+ if(stage<0){if(connectionAttempts>=5){connectionAttempts=0;retryProfileConnection()}return}
  controlsOpen=false
  if(!introSeen&&stage===0){
   // A first visit plays the existing narrated cinematic after choosing Start Game.
@@ -138,18 +156,29 @@ export async function startIntroGame() {
   stopGameMusic();return
  }
  // Returning explorers keep their saved tutorial stage and enter the native camera directly.
- phase='starting';finishing=true
+ phase='starting';finishing=true;startWait=0
+ const attempt=++startAttempt
  try{
   await room.send('introCompleteRequest',{ready:true})
+  if(attempt!==startAttempt)return
   MainCamera.createOrReplace(engine.CameraEntity,{})
   if(camera!==undefined)engine.removeEntity(camera)
   if(focus!==undefined)engine.removeEntity(focus)
   camera=focus=undefined;phase='done';phaseTime=0;started=true;menuInputLocked=false
   InputModifier.deleteFrom(engine.PlayerEntity);playGameMusic()
- }catch(error){finishing=false;phase='title';console.error('[Pandora] Start game failed:',error)}
+ }catch(error){if(attempt!==startAttempt)return;finishing=false;phase='title';console.error('[Pandora] Start game failed:',error)}
 }
 export function setupTutorialIntro() {
  engine.addSystem(dt => {
+  // The initial handshake can precede server readiness. Retry without inventing a local profile.
+  if(stage<0){
+   connectionWait+=Math.max(0,dt)
+   if(connectionAttempts<5&&connectionWait>=5){connectionAttempts++;retryProfileConnection()}
+  }
+  if(phase==='starting'){
+   startWait+=Math.max(0,dt)
+   if(startWait>=15){startAttempt++;finishing=false;phase='title';console.error('[Pandora] Start request timed out; retry from the menu.')}
+  }
   if(started && (phase==='cinematic' || phase==='fade'))speechElapsed+=Math.max(0,dt)
   if (!isIntroActive() && isGoingToGuide()) {
    nextGuideCheck -= dt

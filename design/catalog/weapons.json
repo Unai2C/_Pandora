@@ -1,0 +1,78 @@
+[
+  {
+    "id": "sword",
+    "kind": "sword",
+    "newKind": false,
+    "damage": 20,
+    "cooldown": 0.85,
+    "range": 3,
+    "unlockLevel": 1,
+    "animation": {
+      "status": "reuse",
+      "name": "Sword_Attack_emote.glb"
+    },
+    "modelConstraints": {
+      "maxTriangles": 499,
+      "textures": "shared_palette_only",
+      "newTextures": false
+    },
+    "provisional": true
+  },
+  {
+    "id": "resonance_spear",
+    "kind": "spear",
+    "newKind": true,
+    "damage": 24,
+    "cooldown": 1.2,
+    "range": 4,
+    "unlockLevel": 10,
+    "animation": {
+      "status": "new",
+      "name": "spear_thrust"
+    },
+    "modelConstraints": {
+      "maxTriangles": 499,
+      "textures": "shared_palette_only",
+      "newTextures": false
+    },
+    "provisional": true
+  },
+  {
+    "id": "pulse_projector",
+    "kind": "pulse_projector",
+    "newKind": true,
+    "damage": 16,
+    "cooldown": 1.1,
+    "range": 12,
+    "unlockLevel": 20,
+    "animation": {
+      "status": "new",
+      "name": "pulse_projector_fire"
+    },
+    "modelConstraints": {
+      "maxTriangles": 499,
+      "textures": "shared_palette_only",
+      "newTextures": false
+    },
+    "provisional": true
+  },
+  {
+    "id": "runic_sword",
+    "kind": "sword",
+    "newKind": false,
+    "damage": 28,
+    "cooldown": 1,
+    "range": 3,
+    "unlockLevel": 35,
+    "animation": {
+      "status": "reuse",
+      "name": "Sword_Attack_emote.glb"
+    },
+    "modelConstraints": {
+      "maxTriangles": 499,
+      "textures": "shared_palette_only",
+      "newTextures": false
+    },
+    "provisional": true
+  }
+]

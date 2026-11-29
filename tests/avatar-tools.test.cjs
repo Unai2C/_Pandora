@@ -14,7 +14,7 @@ function harness() {
     const exports = {}; cache[name] = exports
     const code = ts.transpileModule(fs.readFileSync('src/' + name + '.ts', 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText
     vm.runInNewContext(code, { exports, console, Date: { now: () => now }, require: id => {
-      if (id === '@dcl/sdk/ecs') return { MeshRenderer: { setBox() {} }, Material: { setPbrMaterial() {} }, engine: { PlayerEntity: 0, addEntity: () => entity++, addSystem: fn => systems.push(fn) }, AvatarAnchorPointType: { AAPT_RIGHT_HAND: 3 }, AvatarAttach: { create: (id, data) => attached.push(data) }, Transform: { create: (id, data) => transforms.set(id, data), getOrNull: () => player }, GltfContainer: { create: (id, data) => models.set(id, data), createOrReplace: (id, data) => models.set(id, data) }, VisibilityComponent: { create: (id, data) => visible.set(id, data.visible), createOrReplace: (id, data) => visible.set(id, data.visible) } }
+      if (id === '@dcl/sdk/ecs') return { MeshRenderer: { setBox() {} }, Material: { setPbrMaterial() {} }, engine: { PlayerEntity: 0, addEntity: () => entity++, addSystem: fn => systems.push(fn) }, AvatarAnchorPointType: { AAPT_RIGHT_HAND: 3 }, AvatarAttach: { create: (id, data) => attached.push(data) }, Transform: { create: (id, data) => transforms.set(id, data), createOrReplace: (id, data) => transforms.set(id, data), getOrNull: () => player }, GltfContainer: { create: (id, data) => models.set(id, data), createOrReplace: (id, data) => models.set(id, data) }, VisibilityComponent: { create: (id, data) => visible.set(id, data.visible), createOrReplace: (id, data) => visible.set(id, data.visible) } }
       if (id === '@dcl/sdk/math') return { Color4: { create: (...v) => v }, Vector3: { create: (x, y, z) => ({ x, y, z }) }, Quaternion: { fromEulerDegrees: (x, y, z) => ({ x, y, z }), create: (x, y, z, w) => ({ x, y, z, w }) } }
       if (id === '~system/RestrictedActions') return { triggerSceneEmote: data => new Promise(resolve => pending.push({ data, resolve })) }
       if (id === './shared/pandoraMessages') return { room: { onMessage: (name, fn) => handlers.set(name, fn), send: async (name, data) => { sent.push({ name, ...data }) } } }
@@ -28,13 +28,14 @@ function harness() {
 test('tools attach to the right hand, compensate exported origins, never collide, and disappear after the action', () => {
   const h = harness(), tools = h.load('avatarTools')
   tools.setupAvatarTools(); tools.setupAvatarTools()
-  assert.equal(h.models.size, 3)
+  assert.equal(h.models.size, 4)
   assert.equal(h.attached[0].anchorPointId, 3)
   assert.equal(h.active().length, 0)
   for (const [id, data] of h.models) {
     assert.equal(data.visibleMeshesCollisionMask, 0)
     assert.equal(data.invisibleMeshesCollisionMask, 0)
-    assert.ok(Math.abs(h.transforms.get(id).position.y - 0.0848) < 1e-6)
+    // The camera is exported already oriented for the hand, so it has its own grip.
+    assert.ok(Math.abs(h.transforms.get(id).position.y - (data.src.endsWith('Camera.glb') ? 0.12 : 0.0848)) < 1e-6)
   }
   tools.showAvatarTool('sword', 1267)
   assert.match(h.active()[0], /Sword\.glb/)

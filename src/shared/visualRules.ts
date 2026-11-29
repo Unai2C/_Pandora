@@ -1,4 +1,5 @@
-export const MAX_VILLAGE_LEVEL = 100
+// V1 has no level cap (the shared request stops growing and rotates instead); this is only a numeric safety bound.
+export const MAX_VILLAGE_LEVEL = Number.MAX_SAFE_INTEGER
 // Visual forms alternate at every level; village progression itself never loops. This is the published behaviour
 // (every level-up transforms the tree), despite the TEST_ name.
 export const TEST_TREE_EVERY_LEVEL = true

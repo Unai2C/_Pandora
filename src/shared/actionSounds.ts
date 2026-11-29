@@ -1,5 +1,8 @@
 // Original supplied audio files; bounded playback keeps effects short.
 export const ACTION_SOUNDS = {
+ // Pickups reuse the supplied crystalline and resource-accepted sounds, cut short; the shard gets the warmer one.
+ pickup:{clips:['assets/sounds/Video Game a Short Personal Level-up Sound. A Rising Spiral Of Crystalline E....mp3'],seconds:.9,volume:.6},
+ pickupShard:{clips:['assets/sounds/Short Sound For Video Game Resources Being Accepted By A Communal Futuristic ....mp3'],seconds:1.3,volume:.6},
  agentRanged:{clips:['assets/sounds/agents/energy-pulse.wav'],seconds:.55,volume:.45},
  agentMelee:{clips:['assets/sounds/agents/mechanical-strike.wav'],seconds:.35,volume:.5},
   "click": {

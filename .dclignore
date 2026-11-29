@@ -45,3 +45,23 @@ tests
 design
 output
 *.xlsx
+
+# UI v2 review material and the textures replaced by v2 / resized copies (kept on disk, never loaded).
+assets/images/ui-rpg/v2/mockups
+assets/images/ui-rpg/v2/contact-sheet*.png
+assets/images/ui-rpg/v2/nine-slice-proof.png
+assets/images/ui-rpg/v2/button-states-grayscale.png
+assets/images/ui-rpg/v2/README.md
+assets/images/ui-rpg/v2/manifest.json
+assets/images/madera.png
+assets/images/piedra.png
+assets/images/fruta.png
+assets/images/ui-rpg/novaterra.png
+assets/images/ui-rpg/start-menu-background.png
+assets/images/ui-rpg/start-menu-background-mobile.png
+assets/images/ui-rpg/pangea-agents-title.png
+assets/images/ui-rpg/memory-shard-flat.png
+
+# Development only: never needed by the running scene.
+tools
+bin/*.map

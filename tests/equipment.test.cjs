@@ -10,7 +10,7 @@ test('E uses only the selected tool, respects reach and prevents repeated action
  const exports = {}
  const ecs = { engine: { PlayerEntity: 1, addSystem: fn => systems.push(fn) }, InputAction: { IA_PRIMARY: 'E', IA_ACTION_3: '1', IA_ACTION_4: '2', IA_ACTION_5: '3' }, PointerEventType: { PET_DOWN: 1 }, inputSystem: { isTriggered: key => (pressed && key === 'E') || (selectedKey !== null && key === selectedKey) }, Transform: { getOrNull: () => ({ position }) } }
  const source = ts.transpileModule(fs.readFileSync('src/equipment.ts', 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText
- vm.runInNewContext(source, { exports, Date: { now: () => now }, require: name => name.includes('cinematicLock') ? {isCinematicLocked:()=>false} : name.includes('shared/testEnemy') ? { playerAttackRange: () => 2.8 } : name.includes('shared/tutorial') ? { toolUnlocked: () => true } : name === './tutorial' ? { getTutorialStage: () => 5, isIntroActive: () => false } : name.includes('shared/tools') ? { TOOL_RULES: { sword: { cooldown: 1300 }, axe: { cooldown: 1500 }, pickaxe: { cooldown: 2200 } } } : name.includes('avatarTools') ? { equipAvatarTool: tool => calls.push('equip:' + tool) } : name.includes('/ecs') ? ecs : name.includes('gameState') ? { isResourceAvailable: () => true, getEnemies: () => enemies, attackEnemy: () => calls.push('attack'), gather: (...args) => calls.push(args.join(':')), showLocalMessage: () => {} } : { playGatherAnimation: () => calls.push('chop-air') } })
+ vm.runInNewContext(source, { exports, Date: { now: () => now }, require: name => name.includes('cameraState') ? {isCameraOn:()=>false,isDetectorOn:()=>false,selectedGadget:()=>'',activateGadget(){},setCameraOn(){},triggerFlash(){}} : name.includes('cinematicLock') ? {isCinematicLocked:()=>false} : name.includes('shared/testEnemy') ? { playerAttackRange: () => 2.8 } : name.includes('shared/tutorial') ? { toolUnlocked: () => true } : name === './tutorial' ? { getTutorialStage: () => 5, isIntroActive: () => false } : name.includes('shared/tools') ? { TOOL_RULES: { sword: { cooldown: 1300 }, axe: { cooldown: 1500 }, pickaxe: { cooldown: 2200 } } } : name.includes('avatarTools') ? { equipAvatarTool: tool => calls.push('equip:' + tool), getEquippedAvatarTool: () => null } : name.includes('/ecs') ? ecs : name.includes('gameState') ? { isResourceAvailable: () => true, getEnemies: () => enemies, attackEnemy: () => calls.push('attack'), gather: (...args) => calls.push(args.join(':')), showLocalMessage: () => {} } : { playGatherAnimation: () => calls.push('chop-air') } })
  exports.registerWoodNode('near', 11, 10)
  exports.registerWoodNode('far', 12, 10)
  exports.registerStoneNode('stone', 11, 10)
@@ -38,8 +38,10 @@ test('clicking a resource automatically equips its tool and attacks send the sel
  const calls = [], exports = {}; let tool = 'sword'
  const source = ts.transpileModule(fs.readFileSync('src/gameState.ts', 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText
  vm.runInNewContext(source, { exports, console, Date, require:name=>{
+ if(name.includes('cameraState'))return {isCameraOn:()=>false,isDetectorOn:()=>false,selectedGadget:()=>'',activateGadget(){},setCameraOn(){},triggerFlash(){}}
  if(name.includes('cinematicLock'))return {isCinematicLocked:()=>false}
 
+ if(name.includes('cameraState'))return {isCameraOn:()=>false,isDetectorOn:()=>false,selectedGadget:()=>'',activateGadget(){},setCameraOn(){},triggerFlash(){}}
  if(name.includes('cinematicLock'))return {isCinematicLocked:()=>false}
   if (name === './tutorial') return { isIntroActive: () => false, syncTutorial() {} }
   if (name.includes('equipment')) return { equipTool: value => { tool = value; calls.push(value) }, getEquippedTool: () => tool }
@@ -59,8 +61,10 @@ test('resource request waits for the animation impact rather than the click',()=
  const calls=[], callbacks=[], exports={};let tool='sword'
  const source=ts.transpileModule(fs.readFileSync('src/gameState.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText
  vm.runInNewContext(source,{exports,console,Date,require:name=>{
+ if(name.includes('cameraState'))return {isCameraOn:()=>false,isDetectorOn:()=>false,selectedGadget:()=>'',activateGadget(){},setCameraOn(){},triggerFlash(){}}
  if(name.includes('cinematicLock'))return {isCinematicLocked:()=>false}
 
+ if(name.includes('cameraState'))return {isCameraOn:()=>false,isDetectorOn:()=>false,selectedGadget:()=>'',activateGadget(){},setCameraOn(){},triggerFlash(){}}
  if(name.includes('cinematicLock'))return {isCinematicLocked:()=>false}
   if(name === './tutorial')return {isIntroActive:()=>false,syncTutorial(){}}
   if(name.includes('equipment'))return {equipTool:value=>{tool=value},getEquippedTool:()=>tool}
@@ -79,11 +83,12 @@ test('new players hold nothing and tool selection unlocks progressively',()=>{
  let stage=1,pressed=null;const systems=[],visible=[],exports={}
  const code=ts.transpileModule(fs.readFileSync('src/equipment.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText
  vm.runInNewContext(code,{exports,Date,require:name=>{
+ if(name.includes('cameraState'))return {isCameraOn:()=>false,isDetectorOn:()=>false,selectedGadget:()=>'',activateGadget(){},setCameraOn(){},triggerFlash(){}}
  if(name.includes('cinematicLock'))return {isCinematicLocked:()=>false}
 
  if(name==='./tutorial')return {getTutorialStage:()=>stage,isIntroActive:()=>stage<1}
  if(name.includes('shared/tutorial'))return {toolUnlocked:(s,t)=>s>=({axe:2,pickaxe:3,sword:4}[t])}
- if(name.includes('avatarTools'))return {equipAvatarTool:t=>visible.push(t)}
+ if(name.includes('avatarTools'))return {equipAvatarTool:t=>visible.push(t),getEquippedAvatarTool:()=>null}
  if(name.includes('/ecs'))return {engine:{addSystem:fn=>systems.push(fn)},InputAction:{IA_ACTION_3:'1',IA_ACTION_4:'2',IA_ACTION_5:'3',IA_PRIMARY:'E'},PointerEventType:{PET_DOWN:1},inputSystem:{isTriggered:key=>key===pressed}}
  if(name.includes('gameState'))return {showLocalMessage(){}}
  return {}

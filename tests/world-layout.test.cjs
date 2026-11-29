@@ -22,8 +22,9 @@ test('export separates water from solid base and supplies an ON/OFF asset for ev
 test('runtime keeps water collision-free, swaps ON/OFF and shows only the current tree stage',()=>{
  const models=new Map(),transforms=new Map(),systems=[],subscribers=[];let next=1,level=1,available=true,hits=0,ready=true
  const worldExports={},clickable=new Set(),highlights=[]
+ const player={x:113.5,y:1.1,z:14.4}
  const code=ts.transpileModule(fs.readFileSync('src/world.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText
- const animators=new Map(),ecs={Animator:{create:(id,v)=>animators.set(id,v)},Billboard:{create(){}},BillboardMode:{BM_ALL:1},MeshRenderer:{setBox(){}},Material:{setPbrMaterial(){}},engine:{addEntity:()=>next++,removeEntity:id=>{models.delete(id);transforms.delete(id)},addSystem:fn=>systems.push(fn)},ColliderLayer:{CL_PHYSICS:1,CL_POINTER:2},InputAction:{IA_POINTER:0},Transform:{create:(id,data)=>transforms.set(id,data),getMutable:id=>transforms.get(id),getOrNull:()=>({position:{x:90,y:4,z:90}})},GltfContainerLoadingState:{getOrNull:()=>({currentState:ready?4:1})},LoadingState:{FINISHED:4},GltfContainer:{create:(id,data)=>models.set(id,data),createOrReplace:(id,data)=>models.set(id,data)},MeshCollider:{setBox(){}},pointerEventsSystem:{onPointerDown(opts){clickable.add(opts.entity)}}}
+ const animators=new Map(),ecs={Animator:{create:(id,v)=>animators.set(id,v)},Billboard:{create(){}},BillboardMode:{BM_ALL:1},MeshRenderer:{setBox(){}},Material:{setPbrMaterial(){}},engine:{addEntity:()=>next++,removeEntity:id=>{models.delete(id);transforms.delete(id)},addSystem:fn=>systems.push(fn)},ColliderLayer:{CL_PHYSICS:1,CL_POINTER:2},InputAction:{IA_POINTER:0},Transform:{create:(id,data)=>transforms.set(id,data),getMutable:id=>transforms.get(id),getOrNull:()=>({position:player})},GltfContainerLoadingState:{getOrNull:()=>({currentState:ready?4:1})},LoadingState:{FINISHED:4},GltfContainer:{create:(id,data)=>models.set(id,data),createOrReplace:(id,data)=>models.set(id,data)},MeshCollider:{setBox(){}},pointerEventsSystem:{onPointerDown(opts){clickable.add(opts.entity)}}}
  vm.runInNewContext(code,{exports:worldExports,require:id=>{
  if(id === './treeCinematic')return {setupCentralTree(){const entity=ecs.engine.addEntity();ecs.Transform.create(entity,{position:{x:81.55,y:.5,z:79.94},scale:{x:.94,y:.94,z:.94}});const update=()=>{const stage=[...manifest.treeStages].reverse().find(s=>level>=s.level);ecs.GltfContainer.createOrReplace(entity,{src:stage.src,visibleMeshesCollisionMask:0,invisibleMeshesCollisionMask:1})};update();subscribers.push(update);return entity}}
  if(id === './tutorial')return {registerIntroAsset(){},getTutorialStage:()=>5,isGoingToGuide:()=>false,isIntroActive:()=>false}
@@ -31,6 +32,9 @@ test('runtime keeps water collision-free, swaps ON/OFF and shows only the curren
  if(id === './agents')return {setupPandoraAgents(){},getGuideEntity:()=>undefined}
  if(id === './testEnemy')return {setupTestEnemy(){},getAgentModel:()=>undefined}
  if(id === './shared/resourceLift'){const value={};vm.runInNewContext(ts.transpileModule(fs.readFileSync('src/shared/resourceLift.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText,{exports:value});return value}
+ if(id === './boot')return {isReady:()=>true,whenReady:f=>f()}
+ if(id === './workbenchUI')return {openWorkbench(){}}
+ if(id === './shared/workbench'){const value={};vm.runInNewContext(ts.transpileModule(fs.readFileSync('src/shared/workbench.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText,{exports:value});return value}
  if(id === './shared/tutorial')return tutorialRules()
  if(id.endsWith('/ecs'))return ecs
  if(id.endsWith('/math'))return {Color4:{create:(...args)=>args},Vector3:{create:(x,y,z)=>({x,y,z}),Zero:()=>({x:0,y:0,z:0})}}
@@ -39,6 +43,11 @@ test('runtime keeps water collision-free, swaps ON/OFF and shows only the curren
  return {setupPandoraAgents(){},setupTestEnemy(){},registerWoodNode(){},registerStoneNode(){},setupAmbientLife(){}}
  }})
  worldExports.setupPandoraWorld();systems[0]()
+ // Resource models stream in by distance: a node more than 70 m away is not requested until the player comes near, and then it stays.
+ const far=manifest.resources.find(r=>Math.hypot(r.position.x-player.x,r.position.z-player.z)>80)
+ assert.equal([...models.values()].some(m=>m.src===far.on),false)
+ Object.assign(player,{x:far.position.x,z:far.position.z});systems[0]();assert.ok([...models.values()].some(m=>m.src===far.on))
+ Object.assign(player,{x:113.5,z:14.4})
  assert.equal([...models.values()].find(m=>m.src===manifest.water).visibleMeshesCollisionMask,0)
  const resource=[...models.keys()].find(id=>models.get(id).src===manifest.resources[0].on)
  // Standing resources are clicked on their own model (so the Explorer outlines them on hover); there are no world bars.

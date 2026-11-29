@@ -1,0 +1,80 @@
+Extensions: writing cache failed ([Errno 13] Permission denied: 'C:\\Users\\Imagine To Create\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.cache\\compat.dat').
+Reloading external rigs...
+Reloading external metarigs...
+START rune_ward
+<string>:97: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_meshopt_bridge.dll
+20:38:13 | INFO: Starting glTF 2.0 export
+20:38:13 | INFO: Extracting primitive: Rune_Ward
+20:38:14 | INFO: Primitives created: 1
+20:38:14 | INFO: Finished glTF 2.0 export in 0.21397757530212402 s
+
+GLB READY rune_ward
+START rune_harvest
+<string>:97: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+20:38:14 | INFO: Starting glTF 2.0 export
+20:38:14 | INFO: Extracting primitive: Rune_Harvest
+20:38:14 | INFO: Primitives created: 1
+20:38:14 | INFO: Finished glTF 2.0 export in 0.022644996643066406 s
+
+GLB READY rune_harvest
+START rune_swiftness
+<string>:97: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+20:38:14 | INFO: Starting glTF 2.0 export
+20:38:14 | INFO: Extracting primitive: Rune_Swiftness
+20:38:14 | INFO: Primitives created: 1
+20:38:14 | INFO: Finished glTF 2.0 export in 0.017696142196655273 s
+
+GLB READY rune_swiftness
+START rune_vitality
+<string>:97: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+20:38:14 | INFO: Starting glTF 2.0 export
+20:38:14 | INFO: Extracting primitive: Rune_Vitality
+20:38:14 | INFO: Primitives created: 1
+20:38:14 | INFO: Finished glTF 2.0 export in 0.023841142654418945 s
+
+GLB READY rune_vitality
+START rune_renewal
+<string>:97: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+20:38:14 | INFO: Starting glTF 2.0 export
+20:38:14 | INFO: Extracting primitive: Rune_Renewal
+20:38:14 | INFO: Primitives created: 1
+20:38:14 | INFO: Finished glTF 2.0 export in 0.013581037521362305 s
+
+GLB READY rune_renewal
+START rune_insight
+<string>:97: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+20:38:14 | INFO: Starting glTF 2.0 export
+20:38:14 | INFO: Extracting primitive: Rune_Insight
+20:38:14 | INFO: Primitives created: 1
+20:38:14 | INFO: Finished glTF 2.0 export in 0.04004216194152832 s
+
+GLB READY rune_insight
+START rune_fortune
+<string>:97: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+20:38:14 | INFO: Starting glTF 2.0 export
+20:38:14 | INFO: Extracting primitive: Rune_Fortune
+20:38:14 | INFO: Primitives created: 1
+20:38:14 | INFO: Finished glTF 2.0 export in 0.016124725341796875 s
+
+GLB READY rune_fortune
+START rune_reach
+<string>:97: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+20:38:15 | INFO: Starting glTF 2.0 export
+20:38:15 | INFO: Extracting primitive: Rune_Reach
+20:38:15 | INFO: Primitives created: 1
+20:38:15 | INFO: Finished glTF 2.0 export in 0.013953447341918945 s
+
+GLB READY rune_reach
+START rune_bracelet
+<string>:97: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+20:38:15 | INFO: Starting glTF 2.0 export
+20:38:15 | INFO: Extracting primitive: Rune_Bracelet
+20:38:15 | INFO: Primitives created: 1
+20:38:15 | INFO: Finished glTF 2.0 export in 0.024868249893188477 s
+
+GLB READY rune_bracelet
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit

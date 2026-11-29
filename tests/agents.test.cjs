@@ -3,8 +3,8 @@ const fs = require('fs'), vm = require('vm'), ts = require('typescript'), path =
 function harness() {
  const colliders = new Map(), texts = new Map()
  const transforms = new Map(), models = new Map(), animations = new Map(), visible = new Map(), systems = [], clicks = [], cache = {}
- let next = 1, enemies = [], dialogue = false
- const ecs = { TextShape:{create:(id,data)=>texts.set(id,data),get:id=>texts.get(id),getMutable:id=>texts.get(id)},Billboard: { create() {} }, BillboardMode: { BM_ALL: 7 }, ColliderLayer: { CL_POINTER: 2, CL_PHYSICS: 1 }, MeshRenderer: { setBox() {} }, Material: { setPbrMaterial() {} }, MeshCollider: { setBox: (id, mask) => colliders.set(id, mask) }, InputAction: { IA_POINTER: 0 }, pointerEventsSystem: { onPointerDown: (opts, fn) => clicks.push(fn) }, engine: { addEntity: () => next++, addSystem: fn => systems.push(fn) }, Transform: { create: (id, data) => transforms.set(id, data), getMutable: id => transforms.get(id), getOrNull: () => ({ position: { x: 81, y: 2, z: 80 } }) }, GltfContainer: { create: (id, data) => models.set(id, data) }, Animator: { createOrReplace:(id,data)=>animations.set(id,data),create: (id, data) => animations.set(id, data), getMutable: id => animations.get(id) }, VisibilityComponent: { create: (id, data) => visible.set(id, data), get: id => visible.get(id), getMutable: id => visible.get(id) } }
+ let next = 1, enemies = [], dialogue = false; const player = { x: 81, y: 2, z: 80 }
+ const ecs = { TextShape:{create:(id,data)=>texts.set(id,data),get:id=>texts.get(id),getMutable:id=>texts.get(id)},Billboard: { create() {} }, BillboardMode: { BM_ALL: 7 }, ColliderLayer: { CL_POINTER: 2, CL_PHYSICS: 1 }, MeshRenderer: { setBox() {} }, Material: { setPbrMaterial() {} }, MeshCollider: { setBox: (id, mask) => colliders.set(id, mask) }, InputAction: { IA_POINTER: 0 }, pointerEventsSystem: { onPointerDown: (opts, fn) => clicks.push(fn) }, engine: { addEntity: () => next++, addSystem: fn => systems.push(fn) }, Transform: { create: (id, data) => transforms.set(id, data), getMutable: id => transforms.get(id), getOrNull: () => ({ position: player }) }, GltfContainer: { create: (id, data) => models.set(id, data) }, Animator: { createOrReplace:(id,data)=>animations.set(id,data),create: (id, data) => animations.set(id, data), getMutable: id => animations.get(id) }, VisibilityComponent: { create: (id, data) => visible.set(id, data), get: id => visible.get(id), getMutable: id => visible.get(id) } }
  const math = { Color4: { create: (...args) => args }, Vector3: { create: (x,y,z) => ({ x,y,z }), Zero: () => ({ x:0,y:0,z:0 }) }, Quaternion: { fromEulerDegrees: (x,y,z) => ({ x,y,z }) } }
  function load(file) {
   file = path.resolve(file); if (cache[file]) return cache[file]
@@ -13,10 +13,15 @@ function harness() {
   vm.runInNewContext(code, { exports, require: id => id === './audio' ? {playActionSound(){}} : id === './cinematicLock' ? {isCinematicLocked:()=>false} : id === './tutorial' ? { registerIntroAsset() {}, requestTutorialExplanation:()=>false, isIntroActive:()=>false } : id.includes('villageGuide') ? { setVillageGuideOpen: value => { dialogue = value } } : id.includes('gameState') ? { getEnemies: () => enemies, attackEnemy() {}, getPlayer: () => ({ level: 3 }) } : id.endsWith('/ecs') ? ecs : id.endsWith('/math') ? math : load(path.resolve(path.dirname(file),id + '.ts')) })
   return exports
  }
- return { load, texts, colliders, transforms, models, animations, visible, clicks, setEnemies: value => { enemies = value }, tick: dt => systems.forEach(fn => fn(dt)), dialogue: () => dialogue }
+ return { load, player, texts, colliders, transforms, models, animations, visible, clicks, setEnemies: value => { enemies = value }, tick: dt => systems.forEach(fn => fn(dt)), dialogue: () => dialogue }
 }
 test('seventeen agent enemies use the configured models and Sentinel Core remains fixed and friendly', () => {
  const h = harness(); h.load('src/agents.ts').setupPandoraAgents(); h.load('src/testEnemy.ts').setupTestEnemy()
+ // Agent models stream in by distance: walk the player past every agent so all of them have been requested.
+ const sentinels=h.load('src/shared/testEnemy.ts').SENTINELS
+ h.setEnemies(sentinels.map(a=>({id:a.id,name:a.name,position:{...a.route[0]},health:60,maxHealth:60,mode:'patrol',respawnAt:0,telegraph:null,level:1})))
+ for(const a of sentinels){Object.assign(h.player,{x:a.route[0].x,z:a.route[0].z});h.tick(.05)}
+ Object.assign(h.player,{x:81,z:80});h.setEnemies([])
  assert.equal([...h.models.values()].filter(m=>m.src.includes('/Agentes/')).length,18)
  assert.equal(h.colliders.size,18)
  // Pandora keeps her box; enemy boxes only block movement because the pointer (and hover outline) is on the model.
@@ -98,6 +103,7 @@ test('agents wear a level tag coloured against the player level, and their hover
 })
 test('only ranged agents load the shot effect; melee agents carry no hidden ring geometry for it',()=>{
  const h=harness(),{SENTINELS}=h.load('src/shared/testEnemy.ts');h.load('src/testEnemy.ts').setupTestEnemy()
+ h.setEnemies(SENTINELS.map(a=>({id:a.id,name:a.name,position:{...a.route[0]},health:60,maxHealth:60,mode:'patrol',respawnAt:0,telegraph:null,level:1})));for(const a of SENTINELS){Object.assign(h.player,{x:a.route[0].x,z:a.route[0].z});h.tick(.05)}
  const shots=[...h.models.values()].filter(m=>/Heal_Rings/.test(m.src)).length
  assert.equal(shots,SENTINELS.filter(s=>s.combatStyle==='ranged').length);assert.ok(shots<SENTINELS.length)
 })
@@ -128,4 +134,17 @@ test('the agent level tag keeps its size and is shown or hidden with visibility,
  const src=fs.readFileSync('src/testEnemy.ts','utf8')
  assert.match(src,/Transform\.create\(levelTag, \{ position: \{ \.\.\.config\.route\[0\] \}, scale: Vector3\.create\(\.6, \.6, \.6\) \}\)/)
  assert.match(src,/VisibilityComponent\.create\(levelTag, \{ visible: false \}\)/);assert.doesNotMatch(src,/getMutable\(levelTag\)\.scale/)
+})
+
+test('agent models stream in by distance: far agents are not requested until the player comes within range', () => {
+ const h = harness(); Object.assign(h.player, { x: 5, y: 2, z: 5 })
+ h.load('src/agents.ts').setupPandoraAgents(); h.load('src/testEnemy.ts').setupTestEnemy()
+ const agents = () => [...h.models.values()].filter(m => m.src.includes('/Agentes/') && !/Sentinel_Core/.test(m.src)).length
+ const states = h.load('src/shared/testEnemy.ts').SENTINELS.map(a => ({ id: a.id, name: a.name, position: { ...a.route[0] }, health: 60, maxHealth: 60, mode: 'patrol', respawnAt: 0, telegraph: null, level: 1 }))
+ h.setEnemies(states); h.tick(.05)
+ const farAway = agents(); assert.ok(farAway < 17, 'only agents near the player load, got ' + farAway)
+ Object.assign(h.player, { x: 81, z: 80 }); h.tick(.05)
+ assert.ok(agents() > farAway)
+ for (const state of states) { Object.assign(h.player, { x: state.position.x, z: state.position.z }); h.tick(.05) }
+ assert.equal(agents(), 17)
 })

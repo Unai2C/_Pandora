@@ -1,0 +1,20 @@
+C:\Users\Imagine To Create\Desktop\dcl\_Pandora\output\rune-might-build\model.py:104: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  material.use_nodes=True
+Extensions: writing cache failed ([Errno 13] Permission denied: 'C:\\Users\\Imagine To Create\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.cache\\compat.dat').
+Reloading external rigs...
+Reloading external metarigs...
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_meshopt_bridge.dll
+20:20:40 | INFO: Starting glTF 2.0 export
+20:20:40 | INFO: Extracting primitive: Rune_Might
+20:20:40 | INFO: Primitives created: 1
+20:20:40 | INFO: Finished glTF 2.0 export in 0.12741518020629883 s
+C:\Users\Imagine To Create\Desktop\dcl\_Pandora\output\rune-might-build\model.py:143: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  scene.world.use_nodes=True
+01:18.610  render           | Saved: 'C:\Users\Imagine To Create\Desktop\dcl\_Pandora\output\rune-might-build\front.png'
+02:36.406  render           | Saved: 'C:\Users\Imagine To Create\Desktop\dcl\_Pandora\output\rune-might-build\34.png'
+03:48.672  render           | Saved: 'C:\Users\Imagine To Create\Desktop\dcl\_Pandora\output\rune-might-build\side.png'
+
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit

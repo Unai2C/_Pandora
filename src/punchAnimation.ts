@@ -109,7 +109,7 @@ function updateToolHold() {
     return
   }
   // No grip pose while a tutorial tool is still on its way: the avatar waits with an empty, relaxed hand.
-  if (avatarDown || holding || holdRejected || !getEquippedAvatarTool() || isAvatarToolPresentationHidden() || now < nextAnimationAt || now - stillSince < HOLD_DELAY) return
+  if (avatarDown || holding || holdRejected || !getEquippedAvatarTool() || getEquippedAvatarTool() === 'camera' || isAvatarToolPresentationHidden() || now < nextAnimationAt || now - stillSince < HOLD_DELAY) return
   holding = true
   void triggerSceneEmote({ src: HOLD_EMOTE, loop: true }).then(result => { if (!result.success) holdRejected = true }).catch(() => { holdRejected = true })
 }

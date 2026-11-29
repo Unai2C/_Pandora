@@ -25,12 +25,12 @@ export function tutorialInstruction(stage: number, guideMet = true) {
  if (stage === 1 && !guideMet) return { title: 'GO TO THE CENTRAL TREE', body: 'A lone agent is waiting beside the central tree. Go to the heart of Novaterra.' }
  return ([
   { title: 'WELCOME TO NOVATERRA', body: 'A new journey begins.' },
-  { title: 'GATHER FRUIT', body: 'I am Pandora. We agents come from Novaterra, an ancient city now in ruins. Together we can rebuild it. First, gather fruit: the settlement needs food. Click a marked bush.' },
+  { title: 'GATHER FRUIT', body: 'I am Pandora. We agents come from Novaterra, an ancient city now in ruins. Take this Smartwatch: with it you manage your resources and consult the Guide. First, gather fruit: click a marked bush.' },
   { title: 'GATHER WOOD', body: 'Food is the first step toward a living community. Take this axe. Gather wood to rebuild Novaterra’s shelters. Select 2 and press E near a tree, or click it.' },
   { title: 'MINE STONE', body: 'Wood gives us shelter; stone will give us lasting foundations. Take this pickaxe and mine stone to restore our city. Select 3 and press E near a rock, or click it.' },
   { title: 'RECOVER MEMORY SHARDS', body: 'Some agents have lost control. Recover their memory shards to restore Novaterra’s past. Take this sword: select 1 and press E near an agent outside the village. If you are hurt, return to the central tree’s aura. It heals you quickly whatever your maximum health. Wait for HEALTH FULL before heading out again.' },
-  { title: 'DELIVER TO NOVATERRA', body: 'Every resource helps rebuild Novaterra. The shards recovered from agents that have lost control let us piece the village’s memory back together. Bring what you have gathered to any of the four delivery altars at the corners of the central platform. Their resources are shared by the whole village.' },
-  { title: 'TUTORIAL COMPLETE', body: 'Well done, explorer. Your first offering has reached Novaterra and your training is over. From now on you rebuild the village alongside every other explorer: each delivery brings Novaterra closer to its next level, and the central tree grows with it.' }
+  { title: 'DELIVER TO NOVATERRA', body: 'Well fought! The parts that agent dropped are not scrap: you can use them to craft objects at the workbench. Now bring your wood, stone, fruit and memory shards to any of the four altars around the central platform. Their resources are shared by the whole village.' },
+  { title: 'TUTORIAL COMPLETE', body: 'Well done, explorer. Your first offering reached Novaterra. Now learn the rest with a practice agent of your own: recover its parts, craft a Camera at the workbench, photograph and hack it, equip your companion and face a training Zeno. Your Smartwatch GUIDE explains everything.' }
  ][Math.max(0, Math.min(TUTORIAL_DONE, stage))])
 }
 // The short action line under the objective: one step at a time, never the whole delivery list before its turn.

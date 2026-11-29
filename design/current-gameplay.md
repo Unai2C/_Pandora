@@ -1,5 +1,9 @@
 # Current gameplay rules
 
+## V1 implementation update — 2026-11-21
+
+The first V1 slice adds personal parts and shards for every agent-defeat contributor, plus a server-validated Improved Sword recipe and version selection through GEAR / PARTS at village delivery altars. Ownership, parts and selection persist in player profiles. See [V1 development status](v1-development.md) for costs, test instructions, verification and unfinished scope. Earlier descriptions below remain historical where superseded by this update.
+
 Updated following the inventory and skill-tree redesign.
 
 - Inventory contains carried wood, stone and fruit, plus recovery information.

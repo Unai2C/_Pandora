@@ -91,7 +91,7 @@
       }
     },
     {
-      "name": "inspector::SceneMetadata-v5",
+      "name": "inspector::SceneMetadata-v6",
       "jsonSchema": {
         "type": "object",
         "properties": {
@@ -425,6 +425,26 @@
               "type": "boolean",
               "serializationType": "boolean"
             }
+          },
+          "multiplayerServer": {
+            "type": "boolean",
+            "serializationType": "optional",
+            "optionalJsonSchema": {
+              "type": "boolean",
+              "serializationType": "boolean"
+            }
+          },
+          "logsPermissions": {
+            "type": "array",
+            "serializationType": "optional",
+            "optionalJsonSchema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "serializationType": "utf8-string"
+              },
+              "serializationType": "array"
+            }
           }
         },
         "serializationType": "map"
@@ -434,7 +454,7 @@
           "json": {
             "name": "Pangea Agents",
             "description": "Explore floating islands, gather resources, fight monsters and find treasure together to grow a shared village.",
-            "thumbnail": "assets/Images/pangea-agents-thumbnail.png",
+            "thumbnail": "assets/images/pangea-agents-thumbnail.png",
             "ageRating": "A",
             "categories": [
               "game"
@@ -884,7 +904,9 @@
             },
             "creator": "",
             "disableNearbyVoiceChat": false,
-            "hideLandscapeTerrain": false
+            "hideLandscapeTerrain": false,
+            "multiplayerServer": true,
+            "logsPermissions": []
           }
         }
       }

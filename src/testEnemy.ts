@@ -6,6 +6,8 @@ import { Color4, Quaternion, Vector3 } from '@dcl/sdk/math'
 import { attackEnemy, getEnemies, getPlayer } from './gameState'
 import { agentDanger } from './shared/agentLevels'
 
+import { isReady } from './boot'
+const AGENT_STREAM_RADIUS = 50
 const models = new Map<string, Entity>()
 export function getAgentModel(id: string) { return models.get(id) }
 const DANGER_COLORS = { weaker: Color4.create(.55, 1, .6, 1), even: Color4.create(1, .9, .45, 1), dangerous: Color4.create(1, .3, .25, 1) }
@@ -18,11 +20,30 @@ export function setupTestEnemy() {
   const model = engine.addEntity()
   Transform.create(model, { position: { ...config.route[0] }, scale: Vector3.create(config.scale, config.scale, config.scale) })
   // The model itself takes the pointer so the Explorer outlines the agent on hover; the box below only blocks movement.
-  GltfContainer.create(model, { src: 'assets/scene/modelos/Agentes/' + config.id + '_anim.glb', visibleMeshesCollisionMask: ColliderLayer.CL_POINTER, invisibleMeshesCollisionMask: 0 })
+  // Each agent model (about 1 MB) is requested the first time the player is within AGENT_STREAM_RADIUS of it, not at start.
+  let attached = false
+  // The model, its corruption halo and its beam effect are requested together, the first time the player comes near.
+  let corruption: Entity | undefined, shot: Entity | undefined
+  const tryAttach = (at: { x: number; z: number }) => {
+   if (attached) return true
+   if (!isReady()) return false
+   const player = Transform.getOrNull(engine.PlayerEntity)?.position
+   if (!player || Math.hypot(player.x - at.x, player.z - at.z) > AGENT_STREAM_RADIUS) return false
+   GltfContainer.create(model, { src: 'assets/scene/modelos/Agentes/' + config.id + '_anim.glb', visibleMeshesCollisionMask: ColliderLayer.CL_POINTER, invisibleMeshesCollisionMask: 0 })
+   attached = true
+   corruption = createAgentHalo(model, false)
+   if (config.combatStyle === 'ranged') {
+    shot = engine.addEntity()
+    Transform.create(shot, { position: { ...config.route[0] }, scale: Vector3.Zero() })
+    GltfContainer.create(shot, { src: 'assets/scene/modelos/fx/Heal_Rings.glb', visibleMeshesCollisionMask: 0, invisibleMeshesCollisionMask: 0 })
+    Animator.create(shot, { states: [{ clip: 'Pulse', playing: false, loop: false }] })
+   }
+   return true
+  }
   VisibilityComponent.create(model, { visible: true })
+  tryAttach(config.route[0])
   models.set(config.id, model)
   Animator.create(model, { states: AGENT_CLIPS.map(clip => ({ clip, playing: false, loop: clip === 'Idle', shouldReset: false, speed: clip==='Idle'?personality.idleSpeed:1, weight: 1 })) })
-  const corruption=createAgentHalo(model,false)
   const target = engine.addEntity()
   Transform.create(target, { position: { ...config.route[0] }, scale: Vector3.create(config.bodyWidth,config.bodyWidth,config.bodyWidth) })
   MeshCollider.setBox(target, ColliderLayer.CL_PHYSICS)
@@ -40,15 +61,7 @@ export function setupTestEnemy() {
   VisibilityComponent.create(levelTag, { visible: false })
   TextShape.create(levelTag, { text: 'LV 1 · ' + config.name, fontSize: 5, textColor: DANGER_COLORS.even, outlineColor: { r: 0, g: 0, b: 0 }, outlineWidth: .25 })
   Billboard.create(levelTag, { billboardMode: BillboardMode.BM_ALL })
-  // Brief energy beam reaches the aimed point when the authored muzzle flash fires at 0.4s.
-  // Only ranged agents fire it, so melee agents never load the effect (its geometry counts even while hidden).
-  let shot: Entity | undefined
-  if (config.combatStyle === 'ranged') {
-   shot = engine.addEntity()
-   Transform.create(shot, { position: { ...config.route[0] }, scale: Vector3.Zero() })
-   GltfContainer.create(shot,{src:'assets/scene/modelos/fx/Heal_Rings.glb',visibleMeshesCollisionMask:0,invisibleMeshesCollisionMask:0})
-   Animator.create(shot,{states:[{clip:'Pulse',playing:false,loop:false}]})
-  }
+  // Brief energy beam reaches the aimed point when the authored muzzle flash fires at 0.4s (ranged agents only).
   let pendingShot: { time: number; x: number; z: number } | null = null
   let shotRemaining = 0
   let alive = true, clip = 'Idle', remaining = 0, lastAttack = 0
@@ -62,12 +75,13 @@ export function setupTestEnemy() {
   engine.addSystem(dt => {
    const enemy = getEnemies().find(e => e.id === config.id)
    if (!enemy) {if(VisibilityComponent.get(levelTag).visible)VisibilityComponent.getMutable(levelTag).visible=false;Transform.getMutable(model).scale=Vector3.Zero();Transform.getMutable(target).scale=Vector3.Zero();Transform.getMutable(bar).scale=Vector3.Zero();if(shot!==undefined)Transform.getMutable(shot).scale=Vector3.Zero();pendingShot=null;shotRemaining=0;return}
+   if (!tryAttach(enemy.position)) return
    Transform.getMutable(model).scale=Vector3.create(config.scale,config.scale,config.scale)
    const seconds = Math.max(0, dt), transform = Transform.getMutable(model)
    time+=seconds
    if(idleStart>0){idleStart-=seconds;if(idleStart<=0&&clip==='Idle')play('Idle')}
    // The lift stays on through hits, attacks and the appear clip; it only goes with the body once it has vanished.
-   setAgentHaloStrength(corruption,VisibilityComponent.get(model).visible?1:0)
+   if (corruption !== undefined) setAgentHaloStrength(corruption,VisibilityComponent.get(model).visible?1:0)
    shotRemaining = Math.max(0, shotRemaining - seconds)
    if (enemy.health <= 0) { pendingShot = null; shotRemaining = 0 }
    if (shot !== undefined && pendingShot && Date.now() >= pendingShot.time && enemy.health > 0) {

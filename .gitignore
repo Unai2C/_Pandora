@@ -13,3 +13,6 @@ dclcontext/
 # Claude assistant local files
 .claude/
 CLAUDE.md
+
+# Creator Hub — holds a local connection token, do not commit
+.mcp.json

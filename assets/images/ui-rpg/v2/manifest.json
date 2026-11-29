@@ -1,0 +1,2331 @@
+{
+  "version": 2,
+  "package_size_bytes": 4257841,
+  "runtime_size_bytes": 2638706,
+  "review_size_bytes": 1619135,
+  "nine_slice_units": "normalized texture-edge thickness",
+  "assets": {
+    "panel-modal.png": {
+      "width_px": 512,
+      "height_px": 512,
+      "size_bytes": 11382,
+      "size_kb": 11.382,
+      "nine_slice": {
+        "top": 0.13671875,
+        "bottom": 0.13671875,
+        "left": 0.13671875,
+        "right": 0.13671875
+      },
+      "states": [
+        "normal"
+      ],
+      "use": "Inventory and Workbench desktop",
+      "group": "runtime"
+    },
+    "panel-modal-compact.png": {
+      "width_px": 512,
+      "height_px": 512,
+      "size_bytes": 4460,
+      "size_kb": 4.46,
+      "nine_slice": {
+        "top": 0.08203125,
+        "bottom": 0.08203125,
+        "left": 0.08203125,
+        "right": 0.08203125
+      },
+      "states": [
+        "normal"
+      ],
+      "use": "Inventory and Workbench mobile",
+      "group": "runtime"
+    },
+    "panel-hud-bottom.png": {
+      "width_px": 512,
+      "height_px": 170,
+      "size_bytes": 7398,
+      "size_kb": 7.398,
+      "nine_slice": {
+        "top": 0.2823529411764706,
+        "bottom": 0.2823529411764706,
+        "left": 0.09375,
+        "right": 0.09375
+      },
+      "states": [
+        "normal"
+      ],
+      "use": "Novaterra shared resources",
+      "group": "runtime"
+    },
+    "panel-hud-hero.png": {
+      "width_px": 512,
+      "height_px": 512,
+      "size_bytes": 8921,
+      "size_kb": 8.921,
+      "nine_slice": {
+        "top": 0.09375,
+        "bottom": 0.09375,
+        "left": 0.09375,
+        "right": 0.09375
+      },
+      "states": [
+        "normal"
+      ],
+      "use": "Hero health, XP and carried resources",
+      "group": "runtime"
+    },
+    "panel-message.png": {
+      "width_px": 512,
+      "height_px": 170,
+      "size_bytes": 3291,
+      "size_kb": 3.291,
+      "nine_slice": {
+        "top": 0.24705882352941178,
+        "bottom": 0.24705882352941178,
+        "left": 0.08203125,
+        "right": 0.08203125
+      },
+      "states": [
+        "normal"
+      ],
+      "use": "Action feedback",
+      "group": "runtime"
+    },
+    "chip-feed.png": {
+      "width_px": 512,
+      "height_px": 170,
+      "size_bytes": 3318,
+      "size_kb": 3.318,
+      "nine_slice": {
+        "top": 0.24705882352941178,
+        "bottom": 0.24705882352941178,
+        "left": 0.08203125,
+        "right": 0.08203125
+      },
+      "states": [
+        "normal"
+      ],
+      "use": "Community feed",
+      "group": "runtime"
+    },
+    "banner-objective.png": {
+      "width_px": 512,
+      "height_px": 170,
+      "size_bytes": 7398,
+      "size_kb": 7.398,
+      "nine_slice": {
+        "top": 0.2823529411764706,
+        "bottom": 0.2823529411764706,
+        "left": 0.09375,
+        "right": 0.09375
+      },
+      "states": [
+        "normal"
+      ],
+      "use": "Current objective",
+      "group": "runtime"
+    },
+    "button-primary.png": {
+      "width_px": 512,
+      "height_px": 170,
+      "size_bytes": 4494,
+      "size_kb": 4.494,
+      "nine_slice": {
+        "top": 0.24705882352941178,
+        "bottom": 0.24705882352941178,
+        "left": 0.08203125,
+        "right": 0.08203125
+      },
+      "states": [
+        "normal",
+        "active",
+        "disabled"
+      ],
+      "use": "Primary action",
+      "group": "runtime"
+    },
+    "button-primary-active.png": {
+      "width_px": 512,
+      "height_px": 170,
+      "size_bytes": 5425,
+      "size_kb": 5.425,
+      "nine_slice": {
+        "top": 0.24705882352941178,
+        "bottom": 0.24705882352941178,
+        "left": 0.08203125,
+        "right": 0.08203125
+      },
+      "states": [
+        "normal",
+        "active",
+        "disabled"
+      ],
+      "use": "Primary action",
+      "group": "runtime"
+    },
+    "button-primary-disabled.png": {
+      "width_px": 512,
+      "height_px": 170,
+      "size_bytes": 3402,
+      "size_kb": 3.402,
+      "nine_slice": {
+        "top": 0.24705882352941178,
+        "bottom": 0.24705882352941178,
+        "left": 0.08203125,
+        "right": 0.08203125
+      },
+      "states": [
+        "normal",
+        "active",
+        "disabled"
+      ],
+      "use": "Primary action",
+      "group": "runtime"
+    },
+    "button-secondary.png": {
+      "width_px": 512,
+      "height_px": 170,
+      "size_bytes": 4533,
+      "size_kb": 4.533,
+      "nine_slice": {
+        "top": 0.24705882352941178,
+        "bottom": 0.24705882352941178,
+        "left": 0.08203125,
+        "right": 0.08203125
+      },
+      "states": [
+        "normal",
+        "active",
+        "disabled"
+      ],
+      "use": "Secondary action",
+      "group": "runtime"
+    },
+    "button-secondary-active.png": {
+      "width_px": 512,
+      "height_px": 170,
+      "size_bytes": 5464,
+      "size_kb": 5.464,
+      "nine_slice": {
+        "top": 0.24705882352941178,
+        "bottom": 0.24705882352941178,
+        "left": 0.08203125,
+        "right": 0.08203125
+      },
+      "states": [
+        "normal",
+        "active",
+        "disabled"
+      ],
+      "use": "Secondary action",
+      "group": "runtime"
+    },
+    "button-secondary-disabled.png": {
+      "width_px": 512,
+      "height_px": 170,
+      "size_bytes": 3402,
+      "size_kb": 3.402,
+      "nine_slice": {
+        "top": 0.24705882352941178,
+        "bottom": 0.24705882352941178,
+        "left": 0.08203125,
+        "right": 0.08203125
+      },
+      "states": [
+        "normal",
+        "active",
+        "disabled"
+      ],
+      "use": "Secondary action",
+      "group": "runtime"
+    },
+    "tab-inactive.png": {
+      "width_px": 512,
+      "height_px": 170,
+      "size_bytes": 3311,
+      "size_kb": 3.311,
+      "nine_slice": {
+        "top": 0.24705882352941178,
+        "bottom": 0.24705882352941178,
+        "left": 0.08203125,
+        "right": 0.08203125
+      },
+      "states": [
+        "normal",
+        "active"
+      ],
+      "use": "Inventory and Workbench tabs",
+      "group": "runtime"
+    },
+    "tab-active.png": {
+      "width_px": 512,
+      "height_px": 170,
+      "size_bytes": 5435,
+      "size_kb": 5.435,
+      "nine_slice": {
+        "top": 0.24705882352941178,
+        "bottom": 0.24705882352941178,
+        "left": 0.08203125,
+        "right": 0.08203125
+      },
+      "states": [
+        "normal",
+        "active"
+      ],
+      "use": "Inventory and Workbench tabs",
+      "group": "runtime"
+    },
+    "slot-empty.png": {
+      "width_px": 512,
+      "height_px": 512,
+      "size_bytes": 4460,
+      "size_kb": 4.46,
+      "nine_slice": {
+        "top": 0.08203125,
+        "bottom": 0.08203125,
+        "left": 0.08203125,
+        "right": 0.08203125
+      },
+      "states": [
+        "normal",
+        "selected",
+        "locked"
+      ],
+      "use": "Tool, item and rune slots",
+      "group": "runtime"
+    },
+    "slot-selected.png": {
+      "width_px": 512,
+      "height_px": 512,
+      "size_bytes": 6744,
+      "size_kb": 6.744,
+      "nine_slice": {
+        "top": 0.08203125,
+        "bottom": 0.08203125,
+        "left": 0.08203125,
+        "right": 0.08203125
+      },
+      "states": [
+        "normal",
+        "selected",
+        "locked"
+      ],
+      "use": "Selected tool, item or rune slot",
+      "group": "runtime"
+    },
+    "slot-locked.png": {
+      "width_px": 512,
+      "height_px": 512,
+      "size_bytes": 5480,
+      "size_kb": 5.48,
+      "nine_slice": {
+        "top": 0.08203125,
+        "bottom": 0.08203125,
+        "left": 0.08203125,
+        "right": 0.08203125
+      },
+      "states": [
+        "normal",
+        "selected",
+        "locked"
+      ],
+      "use": "Locked tool, item or rune slot",
+      "group": "runtime"
+    },
+    "row-list.png": {
+      "width_px": 512,
+      "height_px": 170,
+      "size_bytes": 3316,
+      "size_kb": 3.316,
+      "nine_slice": {
+        "top": 0.24705882352941178,
+        "bottom": 0.24705882352941178,
+        "left": 0.08203125,
+        "right": 0.08203125
+      },
+      "states": [
+        "normal"
+      ],
+      "use": "Inventory and Library rows",
+      "group": "runtime"
+    },
+    "divider-ornate.png": {
+      "width_px": 512,
+      "height_px": 170,
+      "size_bytes": 1804,
+      "size_kb": 1.804,
+      "nine_slice": {
+        "top": 0.0,
+        "bottom": 0.0,
+        "left": 0.0859375,
+        "right": 0.0859375
+      },
+      "states": [
+        "normal"
+      ],
+      "use": "Section separator",
+      "group": "runtime"
+    },
+    "progress-frame.png": {
+      "width_px": 512,
+      "height_px": 64,
+      "size_bytes": 1082,
+      "size_kb": 1.082,
+      "nine_slice": {
+        "top": 0.265625,
+        "bottom": 0.265625,
+        "left": 0.033203125,
+        "right": 0.033203125
+      },
+      "states": [
+        "normal"
+      ],
+      "use": "Health, XP, village and tree integrity track",
+      "group": "runtime"
+    },
+    "progress-fill-health.png": {
+      "width_px": 512,
+      "height_px": 64,
+      "size_bytes": 400,
+      "size_kb": 0.4,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "health fill, clipped by runtime",
+      "group": "runtime"
+    },
+    "progress-fill-xp.png": {
+      "width_px": 512,
+      "height_px": 64,
+      "size_bytes": 412,
+      "size_kb": 0.412,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "xp fill, clipped by runtime",
+      "group": "runtime"
+    },
+    "progress-fill-village.png": {
+      "width_px": 512,
+      "height_px": 64,
+      "size_bytes": 415,
+      "size_kb": 0.415,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "village fill, clipped by runtime",
+      "group": "runtime"
+    },
+    "progress-fill-integrity.png": {
+      "width_px": 512,
+      "height_px": 64,
+      "size_bytes": 421,
+      "size_kb": 0.421,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "integrity fill, clipped by runtime",
+      "group": "runtime"
+    },
+    "button-inventory.png": {
+      "width_px": 512,
+      "height_px": 170,
+      "size_bytes": 4533,
+      "size_kb": 4.533,
+      "nine_slice": {
+        "top": 0.24705882352941178,
+        "bottom": 0.24705882352941178,
+        "left": 0.08203125,
+        "right": 0.08203125
+      },
+      "states": [
+        "normal",
+        "active",
+        "disabled"
+      ],
+      "use": "inventory HUD action",
+      "group": "runtime"
+    },
+    "button-inventory-active.png": {
+      "width_px": 512,
+      "height_px": 170,
+      "size_bytes": 5464,
+      "size_kb": 5.464,
+      "nine_slice": {
+        "top": 0.24705882352941178,
+        "bottom": 0.24705882352941178,
+        "left": 0.08203125,
+        "right": 0.08203125
+      },
+      "states": [
+        "normal",
+        "active",
+        "disabled"
+      ],
+      "use": "inventory HUD action",
+      "group": "runtime"
+    },
+    "button-inventory-disabled.png": {
+      "width_px": 512,
+      "height_px": 170,
+      "size_bytes": 3402,
+      "size_kb": 3.402,
+      "nine_slice": {
+        "top": 0.24705882352941178,
+        "bottom": 0.24705882352941178,
+        "left": 0.08203125,
+        "right": 0.08203125
+      },
+      "states": [
+        "normal",
+        "active",
+        "disabled"
+      ],
+      "use": "inventory HUD action",
+      "group": "runtime"
+    },
+    "icon-inventory.png": {
+      "width_px": 256,
+      "height_px": 256,
+      "size_bytes": 7161,
+      "size_kb": 7.161,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "inventory HUD glyph",
+      "group": "runtime"
+    },
+    "icon-inventory-128.png": {
+      "width_px": 128,
+      "height_px": 128,
+      "size_bytes": 3836,
+      "size_kb": 3.836,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "inventory HUD glyph",
+      "group": "runtime"
+    },
+    "button-camera.png": {
+      "width_px": 512,
+      "height_px": 170,
+      "size_bytes": 4533,
+      "size_kb": 4.533,
+      "nine_slice": {
+        "top": 0.24705882352941178,
+        "bottom": 0.24705882352941178,
+        "left": 0.08203125,
+        "right": 0.08203125
+      },
+      "states": [
+        "normal",
+        "active",
+        "disabled",
+        "on"
+      ],
+      "use": "camera HUD action",
+      "group": "runtime"
+    },
+    "button-camera-active.png": {
+      "width_px": 512,
+      "height_px": 170,
+      "size_bytes": 5464,
+      "size_kb": 5.464,
+      "nine_slice": {
+        "top": 0.24705882352941178,
+        "bottom": 0.24705882352941178,
+        "left": 0.08203125,
+        "right": 0.08203125
+      },
+      "states": [
+        "normal",
+        "active",
+        "disabled",
+        "on"
+      ],
+      "use": "camera HUD action",
+      "group": "runtime"
+    },
+    "button-camera-disabled.png": {
+      "width_px": 512,
+      "height_px": 170,
+      "size_bytes": 3402,
+      "size_kb": 3.402,
+      "nine_slice": {
+        "top": 0.24705882352941178,
+        "bottom": 0.24705882352941178,
+        "left": 0.08203125,
+        "right": 0.08203125
+      },
+      "states": [
+        "normal",
+        "active",
+        "disabled",
+        "on"
+      ],
+      "use": "camera HUD action",
+      "group": "runtime"
+    },
+    "button-camera-on.png": {
+      "width_px": 512,
+      "height_px": 170,
+      "size_bytes": 5347,
+      "size_kb": 5.347,
+      "nine_slice": {
+        "top": 0.24705882352941178,
+        "bottom": 0.24705882352941178,
+        "left": 0.08203125,
+        "right": 0.08203125
+      },
+      "states": [
+        "normal",
+        "active",
+        "disabled",
+        "on"
+      ],
+      "use": "camera HUD action",
+      "group": "runtime"
+    },
+    "icon-camera.png": {
+      "width_px": 256,
+      "height_px": 256,
+      "size_bytes": 7742,
+      "size_kb": 7.742,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "camera HUD glyph",
+      "group": "runtime"
+    },
+    "icon-camera-128.png": {
+      "width_px": 128,
+      "height_px": 128,
+      "size_bytes": 4009,
+      "size_kb": 4.009,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "camera HUD glyph",
+      "group": "runtime"
+    },
+    "button-scan.png": {
+      "width_px": 512,
+      "height_px": 170,
+      "size_bytes": 4494,
+      "size_kb": 4.494,
+      "nine_slice": {
+        "top": 0.24705882352941178,
+        "bottom": 0.24705882352941178,
+        "left": 0.08203125,
+        "right": 0.08203125
+      },
+      "states": [
+        "normal",
+        "active",
+        "disabled",
+        "cooldown"
+      ],
+      "use": "scan HUD action",
+      "group": "runtime"
+    },
+    "button-scan-active.png": {
+      "width_px": 512,
+      "height_px": 170,
+      "size_bytes": 5425,
+      "size_kb": 5.425,
+      "nine_slice": {
+        "top": 0.24705882352941178,
+        "bottom": 0.24705882352941178,
+        "left": 0.08203125,
+        "right": 0.08203125
+      },
+      "states": [
+        "normal",
+        "active",
+        "disabled",
+        "cooldown"
+      ],
+      "use": "scan HUD action",
+      "group": "runtime"
+    },
+    "button-scan-disabled.png": {
+      "width_px": 512,
+      "height_px": 170,
+      "size_bytes": 3402,
+      "size_kb": 3.402,
+      "nine_slice": {
+        "top": 0.24705882352941178,
+        "bottom": 0.24705882352941178,
+        "left": 0.08203125,
+        "right": 0.08203125
+      },
+      "states": [
+        "normal",
+        "active",
+        "disabled",
+        "cooldown"
+      ],
+      "use": "scan HUD action",
+      "group": "runtime"
+    },
+    "button-scan-cooldown.png": {
+      "width_px": 512,
+      "height_px": 170,
+      "size_bytes": 4556,
+      "size_kb": 4.556,
+      "nine_slice": {
+        "top": 0.24705882352941178,
+        "bottom": 0.24705882352941178,
+        "left": 0.08203125,
+        "right": 0.08203125
+      },
+      "states": [
+        "normal",
+        "active",
+        "disabled",
+        "cooldown"
+      ],
+      "use": "scan HUD action",
+      "group": "runtime"
+    },
+    "icon-scan.png": {
+      "width_px": 256,
+      "height_px": 256,
+      "size_bytes": 9585,
+      "size_kb": 9.585,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "scan HUD glyph",
+      "group": "runtime"
+    },
+    "icon-scan-128.png": {
+      "width_px": 128,
+      "height_px": 128,
+      "size_bytes": 4809,
+      "size_kb": 4.809,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "scan HUD glyph",
+      "group": "runtime"
+    },
+    "button-hack.png": {
+      "width_px": 512,
+      "height_px": 170,
+      "size_bytes": 4494,
+      "size_kb": 4.494,
+      "nine_slice": {
+        "top": 0.24705882352941178,
+        "bottom": 0.24705882352941178,
+        "left": 0.08203125,
+        "right": 0.08203125
+      },
+      "states": [
+        "normal",
+        "active",
+        "disabled",
+        "cooldown"
+      ],
+      "use": "hack HUD action",
+      "group": "runtime"
+    },
+    "button-hack-active.png": {
+      "width_px": 512,
+      "height_px": 170,
+      "size_bytes": 5425,
+      "size_kb": 5.425,
+      "nine_slice": {
+        "top": 0.24705882352941178,
+        "bottom": 0.24705882352941178,
+        "left": 0.08203125,
+        "right": 0.08203125
+      },
+      "states": [
+        "normal",
+        "active",
+        "disabled",
+        "cooldown"
+      ],
+      "use": "hack HUD action",
+      "group": "runtime"
+    },
+    "button-hack-disabled.png": {
+      "width_px": 512,
+      "height_px": 170,
+      "size_bytes": 3402,
+      "size_kb": 3.402,
+      "nine_slice": {
+        "top": 0.24705882352941178,
+        "bottom": 0.24705882352941178,
+        "left": 0.08203125,
+        "right": 0.08203125
+      },
+      "states": [
+        "normal",
+        "active",
+        "disabled",
+        "cooldown"
+      ],
+      "use": "hack HUD action",
+      "group": "runtime"
+    },
+    "button-hack-cooldown.png": {
+      "width_px": 512,
+      "height_px": 170,
+      "size_bytes": 4556,
+      "size_kb": 4.556,
+      "nine_slice": {
+        "top": 0.24705882352941178,
+        "bottom": 0.24705882352941178,
+        "left": 0.08203125,
+        "right": 0.08203125
+      },
+      "states": [
+        "normal",
+        "active",
+        "disabled",
+        "cooldown"
+      ],
+      "use": "hack HUD action",
+      "group": "runtime"
+    },
+    "icon-hack.png": {
+      "width_px": 256,
+      "height_px": 256,
+      "size_bytes": 11210,
+      "size_kb": 11.21,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "hack HUD glyph",
+      "group": "runtime"
+    },
+    "icon-hack-128.png": {
+      "width_px": 128,
+      "height_px": 128,
+      "size_bytes": 6104,
+      "size_kb": 6.104,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "hack HUD glyph",
+      "group": "runtime"
+    },
+    "button-close.png": {
+      "width_px": 512,
+      "height_px": 512,
+      "size_bytes": 5792,
+      "size_kb": 5.792,
+      "nine_slice": {
+        "top": 0.08203125,
+        "bottom": 0.08203125,
+        "left": 0.08203125,
+        "right": 0.08203125
+      },
+      "states": [
+        "normal",
+        "active",
+        "disabled"
+      ],
+      "use": "close HUD action",
+      "group": "runtime"
+    },
+    "button-close-active.png": {
+      "width_px": 512,
+      "height_px": 512,
+      "size_bytes": 6774,
+      "size_kb": 6.774,
+      "nine_slice": {
+        "top": 0.08203125,
+        "bottom": 0.08203125,
+        "left": 0.08203125,
+        "right": 0.08203125
+      },
+      "states": [
+        "normal",
+        "active",
+        "disabled"
+      ],
+      "use": "close HUD action",
+      "group": "runtime"
+    },
+    "button-close-disabled.png": {
+      "width_px": 512,
+      "height_px": 512,
+      "size_bytes": 4576,
+      "size_kb": 4.576,
+      "nine_slice": {
+        "top": 0.08203125,
+        "bottom": 0.08203125,
+        "left": 0.08203125,
+        "right": 0.08203125
+      },
+      "states": [
+        "normal",
+        "active",
+        "disabled"
+      ],
+      "use": "close HUD action",
+      "group": "runtime"
+    },
+    "icon-close.png": {
+      "width_px": 256,
+      "height_px": 256,
+      "size_bytes": 2893,
+      "size_kb": 2.893,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "close HUD glyph",
+      "group": "runtime"
+    },
+    "icon-close-128.png": {
+      "width_px": 128,
+      "height_px": 128,
+      "size_bytes": 1651,
+      "size_kb": 1.651,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "close HUD glyph",
+      "group": "runtime"
+    },
+    "start-button.png": {
+      "width_px": 512,
+      "height_px": 170,
+      "size_bytes": 4494,
+      "size_kb": 4.494,
+      "nine_slice": {
+        "top": 0.24705882352941178,
+        "bottom": 0.24705882352941178,
+        "left": 0.08203125,
+        "right": 0.08203125
+      },
+      "states": [
+        "normal",
+        "active",
+        "disabled"
+      ],
+      "use": "Start menu action",
+      "group": "runtime"
+    },
+    "start-button-active.png": {
+      "width_px": 512,
+      "height_px": 170,
+      "size_bytes": 5425,
+      "size_kb": 5.425,
+      "nine_slice": {
+        "top": 0.24705882352941178,
+        "bottom": 0.24705882352941178,
+        "left": 0.08203125,
+        "right": 0.08203125
+      },
+      "states": [
+        "normal",
+        "active",
+        "disabled"
+      ],
+      "use": "Start menu action",
+      "group": "runtime"
+    },
+    "start-button-disabled.png": {
+      "width_px": 512,
+      "height_px": 170,
+      "size_bytes": 3402,
+      "size_kb": 3.402,
+      "nine_slice": {
+        "top": 0.24705882352941178,
+        "bottom": 0.24705882352941178,
+        "left": 0.08203125,
+        "right": 0.08203125
+      },
+      "states": [
+        "normal",
+        "active",
+        "disabled"
+      ],
+      "use": "Start menu action",
+      "group": "runtime"
+    },
+    "gear.png": {
+      "width_px": 256,
+      "height_px": 256,
+      "size_bytes": 48590,
+      "size_kb": 48.59,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Inventory and Workbench part",
+      "group": "runtime"
+    },
+    "gear-128.png": {
+      "width_px": 128,
+      "height_px": 128,
+      "size_bytes": 15640,
+      "size_kb": 15.64,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Inventory and Workbench part",
+      "group": "runtime"
+    },
+    "circuit.png": {
+      "width_px": 256,
+      "height_px": 256,
+      "size_bytes": 27601,
+      "size_kb": 27.601,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Inventory and Workbench part",
+      "group": "runtime"
+    },
+    "circuit-128.png": {
+      "width_px": 128,
+      "height_px": 128,
+      "size_bytes": 8859,
+      "size_kb": 8.859,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Inventory and Workbench part",
+      "group": "runtime"
+    },
+    "alloy-plate.png": {
+      "width_px": 256,
+      "height_px": 256,
+      "size_bytes": 44223,
+      "size_kb": 44.223,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Inventory and Workbench part",
+      "group": "runtime"
+    },
+    "alloy-plate-128.png": {
+      "width_px": 128,
+      "height_px": 128,
+      "size_bytes": 14240,
+      "size_kb": 14.24,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Inventory and Workbench part",
+      "group": "runtime"
+    },
+    "energy-crystal.png": {
+      "width_px": 256,
+      "height_px": 256,
+      "size_bytes": 30476,
+      "size_kb": 30.476,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Inventory and Workbench part",
+      "group": "runtime"
+    },
+    "energy-crystal-128.png": {
+      "width_px": 128,
+      "height_px": 128,
+      "size_bytes": 9835,
+      "size_kb": 9.835,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Inventory and Workbench part",
+      "group": "runtime"
+    },
+    "core.png": {
+      "width_px": 256,
+      "height_px": 256,
+      "size_bytes": 51799,
+      "size_kb": 51.799,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Inventory and Workbench part",
+      "group": "runtime"
+    },
+    "core-128.png": {
+      "width_px": 128,
+      "height_px": 128,
+      "size_bytes": 16429,
+      "size_kb": 16.429,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Inventory and Workbench part",
+      "group": "runtime"
+    },
+    "zeno-cell.png": {
+      "width_px": 256,
+      "height_px": 256,
+      "size_bytes": 30343,
+      "size_kb": 30.343,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Inventory and Workbench part",
+      "group": "runtime"
+    },
+    "zeno-cell-128.png": {
+      "width_px": 128,
+      "height_px": 128,
+      "size_bytes": 9357,
+      "size_kb": 9.357,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Inventory and Workbench part",
+      "group": "runtime"
+    },
+    "sword.png": {
+      "width_px": 256,
+      "height_px": 256,
+      "size_bytes": 13183,
+      "size_kb": 13.183,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Base tool",
+      "group": "runtime"
+    },
+    "sword-128.png": {
+      "width_px": 128,
+      "height_px": 128,
+      "size_bytes": 4376,
+      "size_kb": 4.376,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Base tool",
+      "group": "runtime"
+    },
+    "improved-sword.png": {
+      "width_px": 256,
+      "height_px": 256,
+      "size_bytes": 10731,
+      "size_kb": 10.731,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Improved tool",
+      "group": "runtime"
+    },
+    "improved-sword-128.png": {
+      "width_px": 128,
+      "height_px": 128,
+      "size_bytes": 4085,
+      "size_kb": 4.085,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Improved tool",
+      "group": "runtime"
+    },
+    "axe.png": {
+      "width_px": 256,
+      "height_px": 256,
+      "size_bytes": 11341,
+      "size_kb": 11.341,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Base tool",
+      "group": "runtime"
+    },
+    "axe-128.png": {
+      "width_px": 128,
+      "height_px": 128,
+      "size_bytes": 3838,
+      "size_kb": 3.838,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Base tool",
+      "group": "runtime"
+    },
+    "improved-axe.png": {
+      "width_px": 256,
+      "height_px": 256,
+      "size_bytes": 9492,
+      "size_kb": 9.492,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Improved tool",
+      "group": "runtime"
+    },
+    "improved-axe-128.png": {
+      "width_px": 128,
+      "height_px": 128,
+      "size_bytes": 3735,
+      "size_kb": 3.735,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Improved tool",
+      "group": "runtime"
+    },
+    "pickaxe.png": {
+      "width_px": 256,
+      "height_px": 256,
+      "size_bytes": 14405,
+      "size_kb": 14.405,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Base tool",
+      "group": "runtime"
+    },
+    "pickaxe-128.png": {
+      "width_px": 128,
+      "height_px": 128,
+      "size_bytes": 4869,
+      "size_kb": 4.869,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Base tool",
+      "group": "runtime"
+    },
+    "improved-pickaxe.png": {
+      "width_px": 256,
+      "height_px": 256,
+      "size_bytes": 11503,
+      "size_kb": 11.503,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Improved tool",
+      "group": "runtime"
+    },
+    "improved-pickaxe-128.png": {
+      "width_px": 128,
+      "height_px": 128,
+      "size_bytes": 4502,
+      "size_kb": 4.502,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Improved tool",
+      "group": "runtime"
+    },
+    "wood.png": {
+      "width_px": 256,
+      "height_px": 256,
+      "size_bytes": 73814,
+      "size_kb": 73.814,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Resource icon",
+      "group": "runtime"
+    },
+    "wood-128.png": {
+      "width_px": 128,
+      "height_px": 128,
+      "size_bytes": 21702,
+      "size_kb": 21.702,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Resource icon",
+      "group": "runtime"
+    },
+    "stone.png": {
+      "width_px": 256,
+      "height_px": 256,
+      "size_bytes": 59521,
+      "size_kb": 59.521,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Resource icon",
+      "group": "runtime"
+    },
+    "stone-128.png": {
+      "width_px": 128,
+      "height_px": 128,
+      "size_bytes": 19132,
+      "size_kb": 19.132,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Resource icon",
+      "group": "runtime"
+    },
+    "fruit.png": {
+      "width_px": 256,
+      "height_px": 256,
+      "size_bytes": 58598,
+      "size_kb": 58.598,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Resource icon",
+      "group": "runtime"
+    },
+    "fruit-128.png": {
+      "width_px": 128,
+      "height_px": 128,
+      "size_bytes": 18506,
+      "size_kb": 18.506,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Resource icon",
+      "group": "runtime"
+    },
+    "memory-shard.png": {
+      "width_px": 256,
+      "height_px": 256,
+      "size_bytes": 49455,
+      "size_kb": 49.455,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Resource icon",
+      "group": "runtime"
+    },
+    "memory-shard-128.png": {
+      "width_px": 128,
+      "height_px": 128,
+      "size_bytes": 16493,
+      "size_kb": 16.493,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Resource icon",
+      "group": "runtime"
+    },
+    "tech-detector.png": {
+      "width_px": 256,
+      "height_px": 256,
+      "size_bytes": 10059,
+      "size_kb": 10.059,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Tech Detector in Inventory and Workbench",
+      "group": "runtime"
+    },
+    "tech-detector-128.png": {
+      "width_px": 128,
+      "height_px": 128,
+      "size_bytes": 5258,
+      "size_kb": 5.258,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Tech Detector in Inventory and Workbench",
+      "group": "runtime"
+    },
+    "camera.png": {
+      "width_px": 256,
+      "height_px": 256,
+      "size_bytes": 53099,
+      "size_kb": 53.099,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Camera tool in Inventory",
+      "group": "runtime"
+    },
+    "camera-128.png": {
+      "width_px": 128,
+      "height_px": 128,
+      "size_bytes": 16682,
+      "size_kb": 16.682,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Camera tool in Inventory",
+      "group": "runtime"
+    },
+    "scan.png": {
+      "width_px": 256,
+      "height_px": 256,
+      "size_bytes": 9585,
+      "size_kb": 9.585,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Scan ability in Inventory",
+      "group": "runtime"
+    },
+    "scan-128.png": {
+      "width_px": 128,
+      "height_px": 128,
+      "size_bytes": 4809,
+      "size_kb": 4.809,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Scan ability in Inventory",
+      "group": "runtime"
+    },
+    "rune-might.png": {
+      "width_px": 256,
+      "height_px": 256,
+      "size_bytes": 10805,
+      "size_kb": 10.805,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Companion rune",
+      "group": "runtime"
+    },
+    "rune-might-128.png": {
+      "width_px": 128,
+      "height_px": 128,
+      "size_bytes": 5761,
+      "size_kb": 5.761,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Companion rune",
+      "group": "runtime"
+    },
+    "rune-ward.png": {
+      "width_px": 256,
+      "height_px": 256,
+      "size_bytes": 11087,
+      "size_kb": 11.087,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Companion rune",
+      "group": "runtime"
+    },
+    "rune-ward-128.png": {
+      "width_px": 128,
+      "height_px": 128,
+      "size_bytes": 6098,
+      "size_kb": 6.098,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Companion rune",
+      "group": "runtime"
+    },
+    "rune-harvest.png": {
+      "width_px": 256,
+      "height_px": 256,
+      "size_bytes": 11884,
+      "size_kb": 11.884,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Companion rune",
+      "group": "runtime"
+    },
+    "rune-harvest-128.png": {
+      "width_px": 128,
+      "height_px": 128,
+      "size_bytes": 6179,
+      "size_kb": 6.179,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Companion rune",
+      "group": "runtime"
+    },
+    "rune-locked.png": {
+      "width_px": 256,
+      "height_px": 256,
+      "size_bytes": 9814,
+      "size_kb": 9.814,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Companion rune",
+      "group": "runtime"
+    },
+    "rune-locked-128.png": {
+      "width_px": 128,
+      "height_px": 128,
+      "size_bytes": 5177,
+      "size_kb": 5.177,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Companion rune",
+      "group": "runtime"
+    },
+    "portrait-ember-golem.png": {
+      "width_px": 256,
+      "height_px": 256,
+      "size_bytes": 70587,
+      "size_kb": 70.587,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Companion portrait",
+      "group": "runtime"
+    },
+    "library-ember-golem.png": {
+      "width_px": 256,
+      "height_px": 256,
+      "size_bytes": 70587,
+      "size_kb": 70.587,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Library entry",
+      "group": "runtime"
+    },
+    "library-ember-golem-128.png": {
+      "width_px": 128,
+      "height_px": 128,
+      "size_bytes": 21720,
+      "size_kb": 21.72,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Library entry",
+      "group": "runtime"
+    },
+    "portrait-void-sentinel.png": {
+      "width_px": 256,
+      "height_px": 256,
+      "size_bytes": 65355,
+      "size_kb": 65.355,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Companion portrait",
+      "group": "runtime"
+    },
+    "library-void-sentinel.png": {
+      "width_px": 256,
+      "height_px": 256,
+      "size_bytes": 65355,
+      "size_kb": 65.355,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Library entry",
+      "group": "runtime"
+    },
+    "library-void-sentinel-128.png": {
+      "width_px": 128,
+      "height_px": 128,
+      "size_bytes": 19766,
+      "size_kb": 19.766,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Library entry",
+      "group": "runtime"
+    },
+    "portrait-rose-quartz.png": {
+      "width_px": 256,
+      "height_px": 256,
+      "size_bytes": 40582,
+      "size_kb": 40.582,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Companion portrait",
+      "group": "runtime"
+    },
+    "library-rose-quartz.png": {
+      "width_px": 256,
+      "height_px": 256,
+      "size_bytes": 40582,
+      "size_kb": 40.582,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Library entry",
+      "group": "runtime"
+    },
+    "library-rose-quartz-128.png": {
+      "width_px": 128,
+      "height_px": 128,
+      "size_bytes": 12723,
+      "size_kb": 12.723,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Library entry",
+      "group": "runtime"
+    },
+    "library-zeno-soldier.png": {
+      "width_px": 256,
+      "height_px": 256,
+      "size_bytes": 45190,
+      "size_kb": 45.19,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Zeno Library entry",
+      "group": "runtime"
+    },
+    "library-zeno-soldier-128.png": {
+      "width_px": 128,
+      "height_px": 128,
+      "size_bytes": 14236,
+      "size_kb": 14.236,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Zeno Library entry",
+      "group": "runtime"
+    },
+    "library-zeno-shooter.png": {
+      "width_px": 256,
+      "height_px": 256,
+      "size_bytes": 32176,
+      "size_kb": 32.176,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Zeno Library entry",
+      "group": "runtime"
+    },
+    "library-zeno-shooter-128.png": {
+      "width_px": 128,
+      "height_px": 128,
+      "size_bytes": 10205,
+      "size_kb": 10.205,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Zeno Library entry",
+      "group": "runtime"
+    },
+    "library-zeno-brute.png": {
+      "width_px": 256,
+      "height_px": 256,
+      "size_bytes": 59146,
+      "size_kb": 59.146,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Zeno Library entry",
+      "group": "runtime"
+    },
+    "library-zeno-brute-128.png": {
+      "width_px": 128,
+      "height_px": 128,
+      "size_bytes": 18758,
+      "size_kb": 18.758,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Zeno Library entry",
+      "group": "runtime"
+    },
+    "library-zeno-warlord-unknown.png": {
+      "width_px": 256,
+      "height_px": 256,
+      "size_bytes": 10091,
+      "size_kb": 10.091,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Undiscovered Warlord silhouette",
+      "group": "runtime"
+    },
+    "library-zeno-warlord-unknown-128.png": {
+      "width_px": 128,
+      "height_px": 128,
+      "size_bytes": 5416,
+      "size_kb": 5.416,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Undiscovered Warlord silhouette",
+      "group": "runtime"
+    },
+    "badge-achievement.png": {
+      "width_px": 256,
+      "height_px": 256,
+      "size_bytes": 12395,
+      "size_kb": 12.395,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Library badge",
+      "group": "runtime"
+    },
+    "badge-achievement-128.png": {
+      "width_px": 128,
+      "height_px": 128,
+      "size_bytes": 6256,
+      "size_kb": 6.256,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Library badge",
+      "group": "runtime"
+    },
+    "badge-undiscovered.png": {
+      "width_px": 256,
+      "height_px": 256,
+      "size_bytes": 8262,
+      "size_kb": 8.262,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Library badge",
+      "group": "runtime"
+    },
+    "badge-undiscovered-128.png": {
+      "width_px": 128,
+      "height_px": 128,
+      "size_bytes": 4690,
+      "size_kb": 4.69,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Library badge",
+      "group": "runtime"
+    },
+    "icon-lock.png": {
+      "width_px": 256,
+      "height_px": 256,
+      "size_bytes": 5058,
+      "size_kb": 5.058,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Status glyph",
+      "group": "runtime"
+    },
+    "icon-lock-128.png": {
+      "width_px": 128,
+      "height_px": 128,
+      "size_bytes": 2686,
+      "size_kb": 2.686,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Status glyph",
+      "group": "runtime"
+    },
+    "icon-check.png": {
+      "width_px": 256,
+      "height_px": 256,
+      "size_bytes": 4650,
+      "size_kb": 4.65,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Status glyph",
+      "group": "runtime"
+    },
+    "icon-check-128.png": {
+      "width_px": 128,
+      "height_px": 128,
+      "size_bytes": 2529,
+      "size_kb": 2.529,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Status glyph",
+      "group": "runtime"
+    },
+    "icon-warning.png": {
+      "width_px": 256,
+      "height_px": 256,
+      "size_bytes": 7975,
+      "size_kb": 7.975,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Status glyph",
+      "group": "runtime"
+    },
+    "icon-warning-128.png": {
+      "width_px": 128,
+      "height_px": 128,
+      "size_bytes": 3966,
+      "size_kb": 3.966,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Status glyph",
+      "group": "runtime"
+    },
+    "icon-tree-integrity.png": {
+      "width_px": 256,
+      "height_px": 256,
+      "size_bytes": 7594,
+      "size_kb": 7.594,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Status glyph",
+      "group": "runtime"
+    },
+    "icon-tree-integrity-128.png": {
+      "width_px": 128,
+      "height_px": 128,
+      "size_bytes": 3941,
+      "size_kb": 3.941,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Status glyph",
+      "group": "runtime"
+    },
+    "icon-horde-incoming.png": {
+      "width_px": 256,
+      "height_px": 256,
+      "size_bytes": 6607,
+      "size_kb": 6.607,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Status glyph",
+      "group": "runtime"
+    },
+    "icon-horde-incoming-128.png": {
+      "width_px": 128,
+      "height_px": 128,
+      "size_bytes": 2478,
+      "size_kb": 2.478,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Status glyph",
+      "group": "runtime"
+    },
+    "frame-rarity-common.png": {
+      "width_px": 256,
+      "height_px": 256,
+      "size_bytes": 2934,
+      "size_kb": 2.934,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Item rarity border",
+      "group": "runtime"
+    },
+    "frame-rarity-common-128.png": {
+      "width_px": 128,
+      "height_px": 128,
+      "size_bytes": 1671,
+      "size_kb": 1.671,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Item rarity border",
+      "group": "runtime"
+    },
+    "frame-rarity-rare.png": {
+      "width_px": 256,
+      "height_px": 256,
+      "size_bytes": 2907,
+      "size_kb": 2.907,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Item rarity border",
+      "group": "runtime"
+    },
+    "frame-rarity-rare-128.png": {
+      "width_px": 128,
+      "height_px": 128,
+      "size_bytes": 1656,
+      "size_kb": 1.656,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Item rarity border",
+      "group": "runtime"
+    },
+    "frame-rarity-epic.png": {
+      "width_px": 256,
+      "height_px": 256,
+      "size_bytes": 2903,
+      "size_kb": 2.903,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Item rarity border",
+      "group": "runtime"
+    },
+    "frame-rarity-epic-128.png": {
+      "width_px": 128,
+      "height_px": 128,
+      "size_bytes": 1654,
+      "size_kb": 1.654,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Item rarity border",
+      "group": "runtime"
+    },
+    "frame-rarity-legendary.png": {
+      "width_px": 256,
+      "height_px": 256,
+      "size_bytes": 2906,
+      "size_kb": 2.906,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Item rarity border",
+      "group": "runtime"
+    },
+    "frame-rarity-legendary-128.png": {
+      "width_px": 128,
+      "height_px": 128,
+      "size_bytes": 1723,
+      "size_kb": 1.723,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Item rarity border",
+      "group": "runtime"
+    },
+    "start-menu-background.jpg": {
+      "width_px": 1672,
+      "height_px": 941,
+      "size_bytes": 384242,
+      "size_kb": 384.242,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Start menu landscape",
+      "group": "runtime"
+    },
+    "start-menu-background-mobile.jpg": {
+      "width_px": 941,
+      "height_px": 1672,
+      "size_bytes": 250395,
+      "size_kb": 250.395,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Start menu portrait",
+      "group": "runtime"
+    },
+    "pangea-agents-title.png": {
+      "width_px": 512,
+      "height_px": 256,
+      "size_bytes": 110585,
+      "size_kb": 110.585,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Existing start menu logo, separate texture",
+      "group": "runtime"
+    },
+    "banner-horde-warning.png": {
+      "width_px": 520,
+      "height_px": 80,
+      "size_bytes": 6966,
+      "size_kb": 6.966,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Horde warning",
+      "group": "runtime"
+    },
+    "banner-horde-active.png": {
+      "width_px": 520,
+      "height_px": 80,
+      "size_bytes": 6617,
+      "size_kb": 6.617,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Horde active, empty embedded tree integrity track",
+      "group": "runtime"
+    },
+    "banner-horde-victory.png": {
+      "width_px": 520,
+      "height_px": 80,
+      "size_bytes": 8060,
+      "size_kb": 8.06,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Horde victory",
+      "group": "runtime"
+    },
+    "banner-horde-defeat.png": {
+      "width_px": 520,
+      "height_px": 80,
+      "size_bytes": 5879,
+      "size_kb": 5.879,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Horde defeat",
+      "group": "runtime"
+    },
+    "screen-game-over.png": {
+      "width_px": 512,
+      "height_px": 512,
+      "size_bytes": 11516,
+      "size_kb": 11.516,
+      "nine_slice": {
+        "top": 0.13671875,
+        "bottom": 0.13671875,
+        "left": 0.13671875,
+        "right": 0.13671875
+      },
+      "states": [
+        "normal"
+      ],
+      "use": "Game over with engine labels",
+      "group": "runtime"
+    },
+    "screen-level-up.png": {
+      "width_px": 512,
+      "height_px": 170,
+      "size_bytes": 11022,
+      "size_kb": 11.022,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Player level-up banner",
+      "group": "runtime"
+    },
+    "screen-village-memory-frame.png": {
+      "width_px": 512,
+      "height_px": 288,
+      "size_bytes": 9301,
+      "size_kb": 9.301,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Restored village memory inset and companion card",
+      "group": "runtime"
+    },
+    "overlay-hack-progress.png": {
+      "width_px": 512,
+      "height_px": 170,
+      "size_bytes": 4036,
+      "size_kb": 4.036,
+      "nine_slice": {
+        "top": 0.3764705882352941,
+        "bottom": 0.3764705882352941,
+        "left": 0.23046875,
+        "right": 0.23046875
+      },
+      "states": [
+        "normal"
+      ],
+      "use": "Bracelet hacking progress",
+      "group": "runtime"
+    },
+    "overlay-viewfinder.png": {
+      "width_px": 512,
+      "height_px": 288,
+      "size_bytes": 2625,
+      "size_kb": 2.625,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Camera viewfinder",
+      "group": "runtime"
+    },
+    "overlay-flash.png": {
+      "width_px": 512,
+      "height_px": 288,
+      "size_bytes": 26917,
+      "size_kb": 26.917,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Camera shutter flash",
+      "group": "runtime"
+    },
+    "marker-detector.png": {
+      "width_px": 128,
+      "height_px": 128,
+      "size_bytes": 2939,
+      "size_kb": 2.939,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Tech Detector world marker",
+      "group": "runtime"
+    },
+    "marker-alert.png": {
+      "width_px": 128,
+      "height_px": 128,
+      "size_bytes": 5293,
+      "size_kb": 5.293,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Enemy alert world marker",
+      "group": "runtime"
+    },
+    "contact-sheet.png": {
+      "width_px": 1448,
+      "height_px": 2123,
+      "size_bytes": 189655,
+      "size_kb": 189.655,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Transparency review",
+      "group": "review"
+    },
+    "contact-sheet-game.png": {
+      "width_px": 1448,
+      "height_px": 2123,
+      "size_bytes": 244591,
+      "size_kb": 244.591,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Review over the existing Explorer screenshot",
+      "group": "review"
+    },
+    "nine-slice-proof.png": {
+      "width_px": 1056,
+      "height_px": 472,
+      "size_bytes": 22519,
+      "size_kb": 22.519,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Nine-slice proof at three target sizes",
+      "group": "review"
+    },
+    "button-states-grayscale.png": {
+      "width_px": 770,
+      "height_px": 562,
+      "size_bytes": 29483,
+      "size_kb": 29.483,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Grayscale state audit for every button family",
+      "group": "review"
+    },
+    "mockups/hud-desktop.png": {
+      "width_px": 1920,
+      "height_px": 1080,
+      "size_bytes": 212412,
+      "size_kb": 212.412,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Layout reference: hud",
+      "group": "review"
+    },
+    "mockups/inventory-companions-desktop.png": {
+      "width_px": 1920,
+      "height_px": 1080,
+      "size_bytes": 230122,
+      "size_kb": 230.122,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Layout reference: inventory-companions",
+      "group": "review"
+    },
+    "mockups/workbench-axe-desktop.png": {
+      "width_px": 1920,
+      "height_px": 1080,
+      "size_bytes": 228885,
+      "size_kb": 228.885,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Layout reference: workbench-axe",
+      "group": "review"
+    },
+    "mockups/horde-active-desktop.png": {
+      "width_px": 1920,
+      "height_px": 1080,
+      "size_bytes": 214314,
+      "size_kb": 214.314,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Layout reference: horde-active",
+      "group": "review"
+    },
+    "mockups/hud-mobile.png": {
+      "width_px": 844,
+      "height_px": 390,
+      "size_bytes": 101655,
+      "size_kb": 101.655,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Layout reference: hud",
+      "group": "review"
+    },
+    "mockups/inventory-companions-mobile.png": {
+      "width_px": 844,
+      "height_px": 390,
+      "size_bytes": 145499,
+      "size_kb": 145.499,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Layout reference: inventory-companions",
+      "group": "review"
+    },
+    "library-zeno-warlord.png": {
+      "width_px": 256,
+      "height_px": 256,
+      "size_bytes": 104623,
+      "size_kb": 104.623,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Zeno Library entry",
+      "group": "runtime"
+    },
+    "library-zeno-warlord-128.png": {
+      "width_px": 128,
+      "height_px": 128,
+      "size_bytes": 31590,
+      "size_kb": 31.59,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Zeno Library entry",
+      "group": "runtime"
+    },
+    "smartwatch-128.png": {
+      "width_px": 128,
+      "height_px": 128,
+      "size_bytes": 18239,
+      "size_kb": 18.239,
+      "nine_slice": null,
+      "states": [
+        "normal"
+      ],
+      "use": "Smartwatch HUD button (rendered from the model)",
+      "group": "runtime"
+    }
+  }
+}

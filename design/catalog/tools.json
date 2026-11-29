@@ -1,0 +1,211 @@
+[
+  {
+    "id": "camera",
+    "kind": "camera",
+    "newKind": true,
+    "damage": 0,
+    "cooldown": 1,
+    "range": 12,
+    "unlockLevel": 1,
+    "animation": {
+      "status": "new",
+      "name": "camera_shutter"
+    },
+    "modelConstraints": {
+      "maxTriangles": 499,
+      "textures": "shared_palette_only",
+      "newTextures": false
+    },
+    "provisional": true
+  },
+  {
+    "id": "shovel",
+    "kind": "shovel",
+    "newKind": true,
+    "damage": 4,
+    "cooldown": 1.5,
+    "range": 2.5,
+    "unlockLevel": 1,
+    "animation": {
+      "status": "new",
+      "name": "shovel_dig"
+    },
+    "modelConstraints": {
+      "maxTriangles": 499,
+      "textures": "shared_palette_only",
+      "newTextures": false
+    },
+    "provisional": true
+  },
+  {
+    "id": "metal_detector",
+    "kind": "metal_detector",
+    "newKind": true,
+    "damage": 0,
+    "cooldown": 2,
+    "range": 8,
+    "unlockLevel": 5,
+    "animation": {
+      "status": "new",
+      "name": "metal_detector_scan"
+    },
+    "modelConstraints": {
+      "maxTriangles": 499,
+      "textures": "shared_palette_only",
+      "newTextures": false
+    },
+    "provisional": true
+  },
+  {
+    "id": "pickaxe",
+    "kind": "pickaxe",
+    "newKind": false,
+    "damage": 14,
+    "cooldown": 2.2,
+    "range": 3,
+    "unlockLevel": 1,
+    "animation": {
+      "status": "reuse",
+      "name": "Pickaxe_Swing_emote.glb"
+    },
+    "modelConstraints": {
+      "maxTriangles": 499,
+      "textures": "shared_palette_only",
+      "newTextures": false
+    },
+    "provisional": true
+  },
+  {
+    "id": "axe",
+    "kind": "axe",
+    "newKind": false,
+    "damage": 8,
+    "cooldown": 1.5,
+    "range": 3,
+    "unlockLevel": 1,
+    "animation": {
+      "status": "reuse",
+      "name": "Axe_Chop_emote.glb"
+    },
+    "modelConstraints": {
+      "maxTriangles": 499,
+      "textures": "shared_palette_only",
+      "newTextures": false
+    },
+    "provisional": true
+  },
+  {
+    "id": "assembly_hammer",
+    "kind": "assembly_hammer",
+    "newKind": true,
+    "damage": 4,
+    "cooldown": 1.5,
+    "range": 2.5,
+    "unlockLevel": 5,
+    "animation": {
+      "status": "new",
+      "name": "assembly_hammer_use"
+    },
+    "modelConstraints": {
+      "maxTriangles": 499,
+      "textures": "shared_palette_only",
+      "newTextures": false
+    },
+    "provisional": true
+  },
+  {
+    "id": "saw",
+    "kind": "saw",
+    "newKind": true,
+    "damage": 0,
+    "cooldown": 2,
+    "range": 2,
+    "unlockLevel": 10,
+    "animation": {
+      "status": "new",
+      "name": "saw_use"
+    },
+    "modelConstraints": {
+      "maxTriangles": 499,
+      "textures": "shared_palette_only",
+      "newTextures": false
+    },
+    "provisional": true
+  },
+  {
+    "id": "repair_wrench",
+    "kind": "repair_wrench",
+    "newKind": true,
+    "damage": 0,
+    "cooldown": 2,
+    "range": 2.5,
+    "unlockLevel": 10,
+    "animation": {
+      "status": "new",
+      "name": "repair_wrench_use"
+    },
+    "modelConstraints": {
+      "maxTriangles": 499,
+      "textures": "shared_palette_only",
+      "newTextures": false
+    },
+    "provisional": true
+  },
+  {
+    "id": "welding_torch",
+    "kind": "welding_torch",
+    "newKind": true,
+    "damage": 0,
+    "cooldown": 2,
+    "range": 2.5,
+    "unlockLevel": 20,
+    "animation": {
+      "status": "new",
+      "name": "welding_torch_use"
+    },
+    "modelConstraints": {
+      "maxTriangles": 499,
+      "textures": "shared_palette_only",
+      "newTextures": false
+    },
+    "provisional": true
+  },
+  {
+    "id": "drill",
+    "kind": "drill",
+    "newKind": true,
+    "damage": 10,
+    "cooldown": 2,
+    "range": 3,
+    "unlockLevel": 20,
+    "animation": {
+      "status": "new",
+      "name": "drill_use"
+    },
+    "modelConstraints": {
+      "maxTriangles": 499,
+      "textures": "shared_palette_only",
+      "newTextures": false
+    },
+    "provisional": true
+  },
+  {
+    "id": "scanner",
+    "kind": "scanner",
+    "newKind": true,
+    "damage": 0,
+    "cooldown": 3,
+    "range": 12,
+    "unlockLevel": 5,
+    "animation": {
+      "status": "new",
+      "name": "scanner_scan"
+    },
+    "modelConstraints": {
+      "maxTriangles": 499,
+      "textures": "shared_palette_only",
+      "newTextures": false
+    },
+    "provisional": true
+  }
+]

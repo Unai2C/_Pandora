@@ -1,0 +1,246 @@
+{
+  "status": "design_ready",
+  "shared_geometry": {
+    "outline": "regular pointy-top hexagon",
+    "width_across_flats": 1,
+    "tip_to_tip_height": 1.1547005383792517,
+    "depth": 0.45,
+    "front_bevel_depth": 0.08,
+    "front_relief_depth": 0.02,
+    "straight_body_depth": 0.25,
+    "rear_insert_depth": 0.1,
+    "rear_insert_width": 0.85,
+    "max_protrusion_from_seating_plane": 0.1,
+    "origin": "center of bounding dimensions",
+    "front_axis": "+Z",
+    "up_axis": "+Y"
+  },
+  "contact_sheets": {
+    "color": "hoja-conjunto.png",
+    "grayscale": "hoja-conjunto-grises.png"
+  },
+  "runes": [
+    {
+      "id": "rune_might",
+      "name": "Rune of Might",
+      "core_color_hex": "#F28A1A",
+      "symbol": "Large thick vertical lightning bolt in low relief",
+      "symbol_width": 0.62,
+      "triangles": 326,
+      "glb_bytes": 63736,
+      "embedded_texture_resolution": [
+        512,
+        512
+      ],
+      "files": {
+        "front": "rune_might/rune_might_front.png",
+        "three_quarter": "rune_might/rune_might_34.png",
+        "side": "rune_might/rune_might_side.png",
+        "meshy_prompt": "rune_might/rune_might_meshy.md",
+        "icon_256": "rune_might/rune_might_icon_256.png",
+        "icon_128": "rune_might/rune_might_icon_128.png",
+        "reference_model": "rune_might/Rune_Might.glb",
+        "legibility": "rune_might/prueba-legibilidad.png",
+        "legibility_greyscale": "rune_might/prueba-legibilidad-grises.png"
+      }
+    },
+    {
+      "id": "rune_ward",
+      "name": "Rune of Ward",
+      "core_color_hex": "#B45AD9",
+      "symbol": "a shield with a recessed vertical centre line",
+      "symbol_width": 0.62,
+      "triangles": 354,
+      "glb_bytes": 90508,
+      "embedded_texture_resolution": [
+        512,
+        512
+      ],
+      "files": {
+        "reference_model": "rune_ward/Rune_Ward.glb",
+        "front": "rune_ward/rune_ward_front.png",
+        "icon_128": "rune_ward/rune_ward_icon_128.png",
+        "icon_256": "rune_ward/rune_ward_icon_256.png",
+        "three_quarter": "rune_ward/rune_ward_34.png",
+        "side": "rune_ward/rune_ward_side.png",
+        "meshy_prompt": "rune_ward/rune_ward_meshy.md"
+      }
+    },
+    {
+      "id": "rune_harvest",
+      "name": "Rune of Harvest",
+      "core_color_hex": "#3FE0A0",
+      "symbol": "a two-leaf sprout with a thick stem",
+      "symbol_width": 0.62,
+      "triangles": 370,
+      "glb_bytes": 90160,
+      "embedded_texture_resolution": [
+        512,
+        512
+      ],
+      "files": {
+        "reference_model": "rune_harvest/Rune_Harvest.glb",
+        "front": "rune_harvest/rune_harvest_front.png",
+        "icon_128": "rune_harvest/rune_harvest_icon_128.png",
+        "icon_256": "rune_harvest/rune_harvest_icon_256.png",
+        "three_quarter": "rune_harvest/rune_harvest_34.png",
+        "side": "rune_harvest/rune_harvest_side.png",
+        "meshy_prompt": "rune_harvest/rune_harvest_meshy.md"
+      }
+    },
+    {
+      "id": "rune_swiftness",
+      "name": "Rune of Swiftness",
+      "core_color_hex": "#8FE8FF",
+      "symbol": "two bold chevrons pointing right",
+      "symbol_width": 0.62,
+      "triangles": 334,
+      "glb_bytes": 89444,
+      "embedded_texture_resolution": [
+        512,
+        512
+      ],
+      "files": {
+        "reference_model": "rune_swiftness/Rune_Swiftness.glb",
+        "front": "rune_swiftness/rune_swiftness_front.png",
+        "icon_128": "rune_swiftness/rune_swiftness_icon_128.png",
+        "icon_256": "rune_swiftness/rune_swiftness_icon_256.png",
+        "three_quarter": "rune_swiftness/rune_swiftness_34.png",
+        "side": "rune_swiftness/rune_swiftness_side.png",
+        "meshy_prompt": "rune_swiftness/rune_swiftness_meshy.md"
+      }
+    },
+    {
+      "id": "rune_vitality",
+      "name": "Rune of Vitality",
+      "core_color_hex": "#E0394A",
+      "symbol": "a heart with a recessed cross cutout",
+      "symbol_width": 0.62,
+      "triangles": 406,
+      "glb_bytes": 91324,
+      "embedded_texture_resolution": [
+        512,
+        512
+      ],
+      "files": {
+        "reference_model": "rune_vitality/Rune_Vitality.glb",
+        "front": "rune_vitality/rune_vitality_front.png",
+        "icon_128": "rune_vitality/rune_vitality_icon_128.png",
+        "icon_256": "rune_vitality/rune_vitality_icon_256.png",
+        "three_quarter": "rune_vitality/rune_vitality_34.png",
+        "side": "rune_vitality/rune_vitality_side.png",
+        "meshy_prompt": "rune_vitality/rune_vitality_meshy.md"
+      }
+    },
+    {
+      "id": "rune_renewal",
+      "name": "Rune of Renewal",
+      "core_color_hex": "#1FB8A8",
+      "symbol": "a thick, one-and-a-half-turn spiral",
+      "symbol_width": 0.62,
+      "triangles": 518,
+      "glb_bytes": 97552,
+      "embedded_texture_resolution": [
+        512,
+        512
+      ],
+      "files": {
+        "reference_model": "rune_renewal/Rune_Renewal.glb",
+        "front": "rune_renewal/rune_renewal_front.png",
+        "icon_128": "rune_renewal/rune_renewal_icon_128.png",
+        "icon_256": "rune_renewal/rune_renewal_icon_256.png",
+        "three_quarter": "rune_renewal/rune_renewal_34.png",
+        "side": "rune_renewal/rune_renewal_side.png",
+        "meshy_prompt": "rune_renewal/rune_renewal_meshy.md"
+      }
+    },
+    {
+      "id": "rune_insight",
+      "name": "Rune of Insight",
+      "core_color_hex": "#5B6CF0",
+      "symbol": "an almond-shaped eye with a round pupil",
+      "symbol_width": 0.62,
+      "triangles": 446,
+      "glb_bytes": 94256,
+      "embedded_texture_resolution": [
+        512,
+        512
+      ],
+      "files": {
+        "reference_model": "rune_insight/Rune_Insight.glb",
+        "front": "rune_insight/rune_insight_front.png",
+        "icon_128": "rune_insight/rune_insight_icon_128.png",
+        "icon_256": "rune_insight/rune_insight_icon_256.png",
+        "three_quarter": "rune_insight/rune_insight_34.png",
+        "side": "rune_insight/rune_insight_side.png",
+        "meshy_prompt": "rune_insight/rune_insight_meshy.md"
+      }
+    },
+    {
+      "id": "rune_fortune",
+      "name": "Rune of Fortune",
+      "core_color_hex": "#FFC933",
+      "symbol": "a four-pointed star",
+      "symbol_width": 0.62,
+      "triangles": 318,
+      "glb_bytes": 88188,
+      "embedded_texture_resolution": [
+        512,
+        512
+      ],
+      "files": {
+        "reference_model": "rune_fortune/Rune_Fortune.glb",
+        "front": "rune_fortune/rune_fortune_front.png",
+        "icon_128": "rune_fortune/rune_fortune_icon_128.png",
+        "icon_256": "rune_fortune/rune_fortune_icon_256.png",
+        "three_quarter": "rune_fortune/rune_fortune_34.png",
+        "side": "rune_fortune/rune_fortune_side.png",
+        "meshy_prompt": "rune_fortune/rune_fortune_meshy.md"
+      }
+    },
+    {
+      "id": "rune_reach",
+      "name": "Rune of Reach",
+      "core_color_hex": "#C9E44A",
+      "symbol": "a horseshoe magnet opening downward",
+      "symbol_width": 0.62,
+      "triangles": 414,
+      "glb_bytes": 93640,
+      "embedded_texture_resolution": [
+        512,
+        512
+      ],
+      "files": {
+        "reference_model": "rune_reach/Rune_Reach.glb",
+        "front": "rune_reach/rune_reach_front.png",
+        "icon_128": "rune_reach/rune_reach_icon_128.png",
+        "icon_256": "rune_reach/rune_reach_icon_256.png",
+        "three_quarter": "rune_reach/rune_reach_34.png",
+        "side": "rune_reach/rune_reach_side.png",
+        "meshy_prompt": "rune_reach/rune_reach_meshy.md"
+      }
+    },
+    {
+      "id": "rune_bracelet",
+      "name": "Rune of the Bracelet",
+      "core_color_hex": "#F0429A",
+      "symbol": "two interlaced chain links",
+      "symbol_width": 0.62,
+      "triangles": 462,
+      "glb_bytes": 95884,
+      "embedded_texture_resolution": [
+        512,
+        512
+      ],
+      "files": {
+        "reference_model": "rune_bracelet/Rune_Bracelet.glb",
+        "front": "rune_bracelet/rune_bracelet_front.png",
+        "icon_128": "rune_bracelet/rune_bracelet_icon_128.png",
+        "icon_256": "rune_bracelet/rune_bracelet_icon_256.png",
+        "three_quarter": "rune_bracelet/rune_bracelet_34.png",
+        "side": "rune_bracelet/rune_bracelet_side.png",
+        "meshy_prompt": "rune_bracelet/rune_bracelet_meshy.md"
+      }
+    }
+  ]
+}

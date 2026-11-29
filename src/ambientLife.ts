@@ -4,6 +4,7 @@ import { Quaternion, Vector3 } from '@dcl/sdk/math'
 import { getVillage, subscribeVillageSnapshots } from './gameState'
 import { HEALING_TREE } from './shared/recovery'
 import { createBirdLoop, updateBirdLoop } from './birdLoop'
+import { whenReady } from './boot'
 
 const FIREFLIES = [[70, 1.1, 100], [92, 1.2, 100], [60, 1.6, 75], [100, 1.2, 70], [45, 1.4, 90], [118, 1.4, 90], [75, 1.7, 45], [95, 1.4, 120]]
 const BUTTERFLIES = [[74, 1.8, 90], [90, 1.6, 90], [70, 1.4, 70], [95, 1.6, 72], [60, 1.2, 95], [102, 0.8, 98]]
@@ -26,8 +27,12 @@ function villageProgress() {
   return active.length ? active.reduce((sum, kind) => sum + Math.min(stock[kind], targets[kind]) / targets[kind], 0) / active.length : 0
 }
 
+// Decoration (birds, butterflies, flowers, altar crystals) is requested only after the essentials have loaded.
 export function setupAmbientLife(altar: Entity | Entity[]) {
   const altars=Array.isArray(altar)?altar:[altar]
+  whenReady(() => buildAmbientLife(altars))
+}
+function buildAmbientLife(altars: Entity[]) {
   altars.forEach(entity=>play(entity,'Idle',true))
   const crystals = altars.flatMap(altar=>Array.from({ length: CRYSTALS }, (_, index) => {
     const crystal = addModel('Altar_Crystal', Vector3.Zero(), index * 360 / CRYSTALS, altar)

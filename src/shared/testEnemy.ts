@@ -1,4 +1,5 @@
 import { enemyTierFor } from './enemyTiers'
+import { agentName } from './agentNames'
 import { AGENT_CONFIG, AGENT_SPAWNS, agentRoute } from './agents'
 export type AgentCombatStyle = 'ranged' | 'melee'
 export const AGENT_COMBAT: Record<string, AgentCombatStyle> = {
@@ -29,7 +30,7 @@ const AGENT_BODY_TOP: Record<string, number> = {
 }
 export const SENTINELS = AGENT_CONFIG.filter(config => config.name !== 'Sentinel_Core').map((config, index) => ({
  bodyTop: (AGENT_BODY_TOP[config.name] + .15) * config.scale * enemyTierFor(config.name).scale,
- id: config.name, name: config.name.replace(/_/g, ' '), scale: config.scale * enemyTierFor(config.name).scale, bodyWidth: 1.7 * enemyTierFor(config.name).scale, unlockLevel: enemyTierFor(config.name).unlockLevel, combatStyle: AGENT_COMBAT[config.name], attackRange: AGENT_COMBAT[config.name] === 'ranged' ? 6 : 2.2, route: agentRoute(AGENT_SPAWNS[index])
+ id: config.name, name: agentName(config.name), scale: config.scale * enemyTierFor(config.name).scale, bodyWidth: 1.7 * enemyTierFor(config.name).scale, unlockLevel: enemyTierFor(config.name).unlockLevel, combatStyle: AGENT_COMBAT[config.name], attackRange: AGENT_COMBAT[config.name] === 'ranged' ? 6 : 2.2, route: agentRoute(AGENT_SPAWNS[index])
 }))
 export type SentinelMode = 'patrol' | 'chase' | 'return' | 'attack'
 export const VILLAGE_SAFE_RADIUS = 12

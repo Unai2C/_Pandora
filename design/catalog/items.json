@@ -1,0 +1,811 @@
+[
+  {
+    "id": "common_shell",
+    "name": "Common Shell Plate",
+    "description": "Recovered structural plating.",
+    "category": "piece",
+    "stack": 99,
+    "rarity": "common",
+    "source": [
+      "ember_golem_orb",
+      "mosslit_sentinel",
+      "rose_quartz_arcana",
+      "aegis_core",
+      "aureate_sentinel",
+      "smiling_skybot",
+      "aegis_drone",
+      "pulse_sentinel",
+      "triad_sentinel"
+    ],
+    "icon": null,
+    "provisional": true
+  },
+  {
+    "id": "rare_shell",
+    "name": "Rare Shell Plate",
+    "description": "Recovered structural plating.",
+    "category": "piece",
+    "stack": 99,
+    "rarity": "rare",
+    "source": [
+      "ember_golem_orb",
+      "mosslit_sentinel",
+      "rose_quartz_arcana",
+      "aegis_core",
+      "aureate_sentinel",
+      "smiling_skybot",
+      "aegis_drone",
+      "pulse_sentinel",
+      "triad_sentinel"
+    ],
+    "icon": null,
+    "provisional": true
+  },
+  {
+    "id": "epic_shell",
+    "name": "Epic Shell Plate",
+    "description": "Recovered structural plating.",
+    "category": "piece",
+    "stack": 99,
+    "rarity": "epic",
+    "source": [
+      "ember_golem_orb",
+      "mosslit_sentinel",
+      "rose_quartz_arcana",
+      "aegis_core",
+      "aureate_sentinel",
+      "smiling_skybot",
+      "aegis_drone",
+      "pulse_sentinel",
+      "triad_sentinel"
+    ],
+    "icon": null,
+    "provisional": true
+  },
+  {
+    "id": "legendary_shell",
+    "name": "Legendary Shell Plate",
+    "description": "Recovered structural plating.",
+    "category": "piece",
+    "stack": 99,
+    "rarity": "legendary",
+    "source": [
+      "ember_golem_orb",
+      "mosslit_sentinel",
+      "rose_quartz_arcana",
+      "aegis_core",
+      "aureate_sentinel",
+      "smiling_skybot",
+      "aegis_drone",
+      "pulse_sentinel",
+      "triad_sentinel"
+    ],
+    "icon": null,
+    "provisional": true
+  },
+  {
+    "id": "common_circuit",
+    "name": "Common Runic Circuit",
+    "description": "Recovered control circuitry.",
+    "category": "piece",
+    "stack": 99,
+    "rarity": "common",
+    "source": [
+      "celestial_orbweaver",
+      "celestial_prism_orb",
+      "mosslit_sentinel",
+      "void_sentinel",
+      "arcane_data_core",
+      "aureate_sentinel",
+      "orbital_cipher",
+      "triad_sentinel"
+    ],
+    "icon": null,
+    "provisional": true
+  },
+  {
+    "id": "rare_circuit",
+    "name": "Rare Runic Circuit",
+    "description": "Recovered control circuitry.",
+    "category": "piece",
+    "stack": 99,
+    "rarity": "rare",
+    "source": [
+      "celestial_orbweaver",
+      "celestial_prism_orb",
+      "mosslit_sentinel",
+      "void_sentinel",
+      "arcane_data_core",
+      "aureate_sentinel",
+      "orbital_cipher",
+      "triad_sentinel"
+    ],
+    "icon": null,
+    "provisional": true
+  },
+  {
+    "id": "epic_circuit",
+    "name": "Epic Runic Circuit",
+    "description": "Recovered control circuitry.",
+    "category": "piece",
+    "stack": 99,
+    "rarity": "epic",
+    "source": [
+      "celestial_orbweaver",
+      "celestial_prism_orb",
+      "mosslit_sentinel",
+      "void_sentinel",
+      "arcane_data_core",
+      "aureate_sentinel",
+      "orbital_cipher",
+      "triad_sentinel"
+    ],
+    "icon": null,
+    "provisional": true
+  },
+  {
+    "id": "legendary_circuit",
+    "name": "Legendary Runic Circuit",
+    "description": "Recovered control circuitry.",
+    "category": "piece",
+    "stack": 99,
+    "rarity": "legendary",
+    "source": [
+      "celestial_orbweaver",
+      "celestial_prism_orb",
+      "mosslit_sentinel",
+      "void_sentinel",
+      "arcane_data_core",
+      "aureate_sentinel",
+      "orbital_cipher",
+      "triad_sentinel"
+    ],
+    "icon": null,
+    "provisional": true
+  },
+  {
+    "id": "common_coil",
+    "name": "Common Conductive Coil",
+    "description": "Recovered energy conductor.",
+    "category": "piece",
+    "stack": 99,
+    "rarity": "common",
+    "source": [
+      "aqua_sigil_wisp",
+      "celestial_orbweaver",
+      "celestial_resonance_b",
+      "smiling_skybot",
+      "aegis_drone",
+      "aethercore_sentinel",
+      "orbital_cipher"
+    ],
+    "icon": null,
+    "provisional": true
+  },
+  {
+    "id": "rare_coil",
+    "name": "Rare Conductive Coil",
+    "description": "Recovered energy conductor.",
+    "category": "piece",
+    "stack": 99,
+    "rarity": "rare",
+    "source": [
+      "aqua_sigil_wisp",
+      "celestial_orbweaver",
+      "celestial_resonance_b",
+      "smiling_skybot",
+      "aegis_drone",
+      "aethercore_sentinel",
+      "orbital_cipher"
+    ],
+    "icon": null,
+    "provisional": true
+  },
+  {
+    "id": "epic_coil",
+    "name": "Epic Conductive Coil",
+    "description": "Recovered energy conductor.",
+    "category": "piece",
+    "stack": 99,
+    "rarity": "epic",
+    "source": [
+      "aqua_sigil_wisp",
+      "celestial_orbweaver",
+      "celestial_resonance_b",
+      "smiling_skybot",
+      "aegis_drone",
+      "aethercore_sentinel",
+      "orbital_cipher"
+    ],
+    "icon": null,
+    "provisional": true
+  },
+  {
+    "id": "legendary_coil",
+    "name": "Legendary Conductive Coil",
+    "description": "Recovered energy conductor.",
+    "category": "piece",
+    "stack": 99,
+    "rarity": "legendary",
+    "source": [
+      "aqua_sigil_wisp",
+      "celestial_orbweaver",
+      "celestial_resonance_b",
+      "smiling_skybot",
+      "aegis_drone",
+      "aethercore_sentinel",
+      "orbital_cipher"
+    ],
+    "icon": null,
+    "provisional": true
+  },
+  {
+    "id": "common_core",
+    "name": "Common Agent Core",
+    "description": "Recovered agent power component.",
+    "category": "piece",
+    "stack": 99,
+    "rarity": "common",
+    "source": [
+      "aqua_sigil_wisp",
+      "celestial_prism_orb",
+      "celestial_resonance_b",
+      "ember_golem_orb",
+      "rose_quartz_arcana",
+      "void_sentinel",
+      "aegis_core",
+      "arcane_data_core",
+      "aethercore_sentinel",
+      "pulse_sentinel"
+    ],
+    "icon": null,
+    "provisional": true
+  },
+  {
+    "id": "rare_core",
+    "name": "Rare Agent Core",
+    "description": "Recovered agent power component.",
+    "category": "piece",
+    "stack": 99,
+    "rarity": "rare",
+    "source": [
+      "aqua_sigil_wisp",
+      "celestial_prism_orb",
+      "celestial_resonance_b",
+      "ember_golem_orb",
+      "rose_quartz_arcana",
+      "void_sentinel",
+      "aegis_core",
+      "arcane_data_core",
+      "aethercore_sentinel",
+      "pulse_sentinel"
+    ],
+    "icon": null,
+    "provisional": true
+  },
+  {
+    "id": "epic_core",
+    "name": "Epic Agent Core",
+    "description": "Recovered agent power component.",
+    "category": "piece",
+    "stack": 99,
+    "rarity": "epic",
+    "source": [
+      "aqua_sigil_wisp",
+      "celestial_prism_orb",
+      "celestial_resonance_b",
+      "ember_golem_orb",
+      "rose_quartz_arcana",
+      "void_sentinel",
+      "aegis_core",
+      "arcane_data_core",
+      "aethercore_sentinel",
+      "pulse_sentinel"
+    ],
+    "icon": null,
+    "provisional": true
+  },
+  {
+    "id": "legendary_core",
+    "name": "Legendary Agent Core",
+    "description": "Recovered agent power component.",
+    "category": "piece",
+    "stack": 99,
+    "rarity": "legendary",
+    "source": [
+      "aqua_sigil_wisp",
+      "celestial_prism_orb",
+      "celestial_resonance_b",
+      "ember_golem_orb",
+      "rose_quartz_arcana",
+      "void_sentinel",
+      "aegis_core",
+      "arcane_data_core",
+      "aethercore_sentinel",
+      "pulse_sentinel"
+    ],
+    "icon": null,
+    "provisional": true
+  },
+  {
+    "id": "alien_chitin",
+    "name": "Alien Chitin",
+    "description": "Rigid fragments recovered from horde aliens.",
+    "category": "piece",
+    "stack": 99,
+    "rarity": "common",
+    "source": [
+      "alien_larva",
+      "alien_drone",
+      "alien_spitter",
+      "alien_armored",
+      "alien_shieldbearer",
+      "alien_sapper",
+      "alien_seeder"
+    ],
+    "icon": null,
+    "provisional": true
+  },
+  {
+    "id": "alien_core_fragment",
+    "name": "Alien Core Fragment",
+    "description": "An alien power fragment used in advanced crafting.",
+    "category": "piece",
+    "stack": 99,
+    "rarity": "epic",
+    "source": [
+      "alien_larva",
+      "alien_drone",
+      "alien_spitter",
+      "alien_armored",
+      "alien_shieldbearer",
+      "alien_sapper",
+      "alien_seeder",
+      "alien_brood_mother",
+      "alien_armored_colossus",
+      "alien_void_weaver",
+      "alien_queen"
+    ],
+    "icon": null,
+    "provisional": true
+  },
+  {
+    "id": "luminous_resin",
+    "name": "Luminous Resin",
+    "description": "Harvested from large forest trees.",
+    "category": "material",
+    "stack": 99,
+    "rarity": "common",
+    "source": [
+      "large_forest_tree"
+    ],
+    "icon": null,
+    "provisional": true,
+    "resourceUnlockLevel": 10
+  },
+  {
+    "id": "blue_quartz",
+    "name": "Blue Quartz",
+    "description": "Mined from quartz veins near the lake.",
+    "category": "material",
+    "stack": 99,
+    "rarity": "rare",
+    "source": [
+      "lake_quartz_vein"
+    ],
+    "icon": null,
+    "provisional": true,
+    "resourceUnlockLevel": 10
+  },
+  {
+    "id": "aether_berries",
+    "name": "Aether Berries",
+    "description": "Gathered at night or after a horde; reserved for tree healing.",
+    "category": "material",
+    "stack": 99,
+    "rarity": "rare",
+    "source": [
+      "aether_berry_bush"
+    ],
+    "icon": null,
+    "provisional": true,
+    "resourceUnlockLevel": 20
+  },
+  {
+    "id": "star_iron",
+    "name": "Star Iron",
+    "description": "Mined from meteorite remains in horde craters.",
+    "category": "material",
+    "stack": 99,
+    "rarity": "rare",
+    "source": [
+      "meteorite"
+    ],
+    "icon": null,
+    "provisional": true,
+    "resourceUnlockLevel": 20
+  },
+  {
+    "id": "ancient_wood",
+    "name": "Ancient Wood",
+    "description": "Harvested from giant trees by two explorers together.",
+    "category": "material",
+    "stack": 99,
+    "rarity": "epic",
+    "source": [
+      "giant_tree"
+    ],
+    "icon": null,
+    "provisional": true,
+    "resourceUnlockLevel": 35
+  },
+  {
+    "id": "pangea_seed",
+    "name": "Pangea Seed",
+    "description": "Boss loot reserved for tree milestones.",
+    "category": "material",
+    "stack": 99,
+    "rarity": "legendary",
+    "source": [
+      "alien_brood_mother",
+      "alien_armored_colossus",
+      "alien_void_weaver",
+      "alien_queen"
+    ],
+    "icon": null,
+    "provisional": true,
+    "resourceUnlockLevel": 50
+  },
+  {
+    "id": "first_tree_crystal",
+    "name": "First Tree Crystal",
+    "description": "Mined in the late-game area.",
+    "category": "material",
+    "stack": 99,
+    "rarity": "legendary",
+    "source": [
+      "first_tree_crystal_node"
+    ],
+    "icon": null,
+    "provisional": true,
+    "resourceUnlockLevel": 75
+  },
+  {
+    "id": "camera",
+    "name": "Camera",
+    "description": "Equip to complete library entries; no image file is stored.",
+    "category": "tool",
+    "stack": 1,
+    "rarity": "common",
+    "source": [
+      "craft"
+    ],
+    "icon": null,
+    "provisional": true
+  },
+  {
+    "id": "shovel",
+    "name": "Shovel",
+    "description": "Dig at designated excavation spots; excavation content is pending.",
+    "category": "tool",
+    "stack": 1,
+    "rarity": "common",
+    "source": [
+      "craft"
+    ],
+    "icon": null,
+    "provisional": true
+  },
+  {
+    "id": "metal_detector",
+    "name": "Metal Detector",
+    "description": "Locate buried metal; buried content is pending.",
+    "category": "tool",
+    "stack": 1,
+    "rarity": "common",
+    "source": [
+      "craft"
+    ],
+    "icon": null,
+    "provisional": true
+  },
+  {
+    "id": "pickaxe",
+    "name": "Pickaxe",
+    "description": "Mine stone and mineral nodes.",
+    "category": "tool",
+    "stack": 1,
+    "rarity": "common",
+    "source": [
+      "tutorial"
+    ],
+    "icon": null,
+    "provisional": true
+  },
+  {
+    "id": "axe",
+    "name": "Axe",
+    "description": "Harvest wood and resin.",
+    "category": "tool",
+    "stack": 1,
+    "rarity": "common",
+    "source": [
+      "tutorial"
+    ],
+    "icon": null,
+    "provisional": true
+  },
+  {
+    "id": "assembly_hammer",
+    "name": "Assembly Hammer",
+    "description": "Assembly tool; additional use beyond the workbench is pending.",
+    "category": "tool",
+    "stack": 1,
+    "rarity": "common",
+    "source": [
+      "craft"
+    ],
+    "icon": null,
+    "provisional": true
+  },
+  {
+    "id": "saw",
+    "name": "Saw",
+    "description": "Woodworking tool; dedicated processing is pending.",
+    "category": "tool",
+    "stack": 1,
+    "rarity": "rare",
+    "source": [
+      "craft"
+    ],
+    "icon": null,
+    "provisional": true
+  },
+  {
+    "id": "repair_wrench",
+    "name": "Repair Wrench",
+    "description": "Maintenance tool; durability and repair targets are pending.",
+    "category": "tool",
+    "stack": 1,
+    "rarity": "rare",
+    "source": [
+      "craft"
+    ],
+    "icon": null,
+    "provisional": true
+  },
+  {
+    "id": "welding_torch",
+    "name": "Welding Torch",
+    "description": "Metal assembly tool; dedicated interaction is pending.",
+    "category": "tool",
+    "stack": 1,
+    "rarity": "rare",
+    "source": [
+      "craft"
+    ],
+    "icon": null,
+    "provisional": true
+  },
+  {
+    "id": "drill",
+    "name": "Drill",
+    "description": "Mining alternative; resource yield and valid nodes are pending.",
+    "category": "tool",
+    "stack": 1,
+    "rarity": "rare",
+    "source": [
+      "craft"
+    ],
+    "icon": null,
+    "provisional": true
+  },
+  {
+    "id": "scanner",
+    "name": "Scanner",
+    "description": "Inspection tool; information overlap with photography is pending.",
+    "category": "tool",
+    "stack": 1,
+    "rarity": "common",
+    "source": [
+      "craft"
+    ],
+    "icon": null,
+    "provisional": true
+  },
+  {
+    "id": "sword",
+    "name": "Sword",
+    "description": "Basic melee sword.",
+    "category": "weapon",
+    "stack": 1,
+    "rarity": "common",
+    "source": [
+      "tutorial"
+    ],
+    "icon": null,
+    "provisional": true
+  },
+  {
+    "id": "resonance_spear",
+    "name": "Resonance Spear",
+    "description": "A slower melee weapon with longer reach.",
+    "category": "weapon",
+    "stack": 1,
+    "rarity": "rare",
+    "source": [
+      "craft"
+    ],
+    "icon": null,
+    "provisional": true
+  },
+  {
+    "id": "pulse_projector",
+    "name": "Pulse Projector",
+    "description": "A ranged energy weapon; ammunition requirements are pending.",
+    "category": "weapon",
+    "stack": 1,
+    "rarity": "rare",
+    "source": [
+      "craft"
+    ],
+    "icon": null,
+    "provisional": true
+  },
+  {
+    "id": "runic_sword",
+    "name": "Runic Sword",
+    "description": "An advanced blade using the existing sword interaction.",
+    "category": "weapon",
+    "stack": 1,
+    "rarity": "epic",
+    "source": [
+      "craft"
+    ],
+    "icon": null,
+    "provisional": true
+  },
+  {
+    "id": "rune_fire",
+    "name": "Fire Rune",
+    "description": "Companion-only rune. Deal 18 fire damage to one enemy within 10 m.",
+    "category": "rune",
+    "stack": 1,
+    "rarity": "common",
+    "source": [
+      "craft"
+    ],
+    "icon": null,
+    "provisional": true
+  },
+  {
+    "id": "rune_ice",
+    "name": "Ice Rune",
+    "description": "Companion-only rune. Slow one enemy by 20% for 3 s within 10 m.",
+    "category": "rune",
+    "stack": 1,
+    "rarity": "common",
+    "source": [
+      "craft"
+    ],
+    "icon": null,
+    "provisional": true
+  },
+  {
+    "id": "rune_lightning",
+    "name": "Lightning Rune",
+    "description": "Companion-only rune. Deal 24 lightning damage to one enemy within 12 m.",
+    "category": "rune",
+    "stack": 1,
+    "rarity": "rare",
+    "source": [
+      "craft"
+    ],
+    "icon": null,
+    "provisional": true
+  },
+  {
+    "id": "rune_healing",
+    "name": "Healing Rune",
+    "description": "Companion-only rune. Restore 20 health to the owner within 8 m.",
+    "category": "rune",
+    "stack": 1,
+    "rarity": "common",
+    "source": [
+      "craft"
+    ],
+    "icon": null,
+    "provisional": true
+  },
+  {
+    "id": "rune_shield",
+    "name": "Shield Rune",
+    "description": "Companion-only rune. After the owner is hit, absorb up to 12 damage for 3 s.",
+    "category": "rune",
+    "stack": 1,
+    "rarity": "rare",
+    "source": [
+      "craft"
+    ],
+    "icon": null,
+    "provisional": true
+  },
+  {
+    "id": "rune_speed",
+    "name": "Speed Rune",
+    "description": "Companion-only rune. Increase owner movement speed by 5% while the companion follows.",
+    "category": "rune",
+    "stack": 1,
+    "rarity": "common",
+    "source": [
+      "craft"
+    ],
+    "icon": null,
+    "provisional": true
+  },
+  {
+    "id": "rune_jump",
+    "name": "Jump Rune",
+    "description": "Companion-only rune. Increase owner jump height by 20% for 5 s.",
+    "category": "rune",
+    "stack": 1,
+    "rarity": "rare",
+    "source": [
+      "craft"
+    ],
+    "icon": null,
+    "provisional": true
+  },
+  {
+    "id": "rune_strength",
+    "name": "Strength Rune",
+    "description": "Companion-only rune. Increase owner weapon damage by 5% while the companion follows.",
+    "category": "rune",
+    "stack": 1,
+    "rarity": "common",
+    "source": [
+      "craft"
+    ],
+    "icon": null,
+    "provisional": true
+  },
+  {
+    "id": "rune_attraction",
+    "name": "Attraction Rune",
+    "description": "Companion-only rune. Pull eligible owned ground loot from within 3 m; never steals shared loot.",
+    "category": "rune",
+    "stack": 1,
+    "rarity": "rare",
+    "source": [
+      "craft"
+    ],
+    "icon": null,
+    "provisional": true
+  },
+  {
+    "id": "rune_detection",
+    "name": "Detection Rune",
+    "description": "Companion-only rune. Mark already unlocked resource nodes within 12 m for 6 s.",
+    "category": "rune",
+    "stack": 1,
+    "rarity": "rare",
+    "source": [
+      "craft"
+    ],
+    "icon": null,
+    "provisional": true
+  },
+  {
+    "id": "rune_impact",
+    "name": "Impact Rune",
+    "description": "Companion-only rune. On owner weapon hit, deal 8 damage to enemies within 2 m of the target.",
+    "category": "rune",
+    "stack": 1,
+    "rarity": "epic",
+    "source": [
+      "craft"
+    ],
+    "icon": null,
+    "provisional": true
+  }
+]

@@ -4,6 +4,7 @@
   "description": "Pandora cooperative floating-island RPG for Decentraland",
   "scripts": {
     "start": "sdk-commands start",
+    "start:fast": "sdk-commands build -p && sdk-commands start --skip-build --no-watch",
     "deploy": "sdk-commands deploy",
     "build": "sdk-commands build",
     "upgrade-sdk": "npm install --save-dev @dcl/sdk@latest",

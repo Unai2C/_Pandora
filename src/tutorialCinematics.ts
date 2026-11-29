@@ -8,7 +8,11 @@ import { TOOL_RECEIVE_POINT, GUIDE_POINT, deliveryPointFor, tutorialInstruction 
 import { WORLD_RESOURCES } from './shared/worldLayout'
 import { groundHeight, groundKind } from './shared/terrainGrid'
 import { tutorialObjective } from './tutorialObjective'
-import { getTutorialStage, isIntroActive, subscribeTutorialExplanations } from './tutorial'
+import { getTutorialStage, isIntroActive, setTutorialPrompt, subscribeTutorialExplanations } from './tutorial'
+import { hasLiveDrops } from './partDrops'
+import { setSmartwatchHandover } from './smartwatch'
+import { SMARTWATCH_MODEL } from './shared/props'
+import { WORKBENCH_POINT } from './shared/workbench'
 import { isPlayerDown } from './playerDeath'
 import { isCinematicLocked, setCinematicLocked } from './cinematicLock'
 import { setVillageGuideOpen } from './villageGuide'
@@ -22,6 +26,11 @@ let placementReady=true,placementVersion=0,orientationReady=true,orientationStar
 const OBJECTIVE_PAUSE=1
 // After the tutorial delivery the closing words wait until the altars' Deliver animation (ambientLife DELIVER_TIME, 4.344 s) has played out.
 const DELIVERY_PAUSE=4.6
+// After the first agent falls, Pandora waits (this long at most) for the explorer to pick up what it dropped.
+const SALVAGE_WAIT=25
+let salvageWait=0
+// Pandora's hand-over of the Smartwatch: shown bigger than worn, then it flies to the left wrist.
+const WATCH_SHOWN=4,WATCH_HOLD=1.8
 let phase:Phase='idle',timer=0,stage=0,pending:number|undefined,pendingWait=0,heartbeat=0
 let camera:Entity|undefined,origin=Vector3.Zero(),tool:Entity|undefined,toolOrigin=Vector3.Zero()
 let travelStart=Vector3.Zero(),travelRotation=Quaternion.Identity()
@@ -39,10 +48,13 @@ const catchPoint=()=>{const {fx,fz}=playerAxes(),up=stage===4?1.28:1.24;return V
 const FLOAT_ABOVE_HAND=.75
 const presentPoint=()=>{const p=catchPoint();return Vector3.create(p.x,p.y+FLOAT_ABOVE_HAND,p.z)}
 let flash:Entity|undefined,flashLeft=0
+// The left wrist of the standing avatar, where the Smartwatch lands.
+const wristPoint=()=>{const {fx,fz}=playerAxes();return Vector3.create(origin.x-fz*.34,origin.y-.02,origin.z+fx*.34)}
 const receiveView=()=>{const {fx,fz}=playerAxes();return Vector3.create(origin.x+fx*4.5+fz*2,origin.y+1.8,origin.z+fz*4.5-fx*2)}
 // The objective shot is worked out once, when the objective is chosen: the camera flies there and then holds still,
 // even if the objective (an agent) walks on.
-let goal:{point:Vector3;label:string;id?:string;enemy?:boolean;view:Vector3;look:Vector3}|undefined
+interface Goal{point:Vector3;label:string;id?:string;enemy?:boolean;view:Vector3;look:Vector3;text?:string;hold?:number;next?:()=>Goal|undefined}
+let goal:Goal|undefined
 const guideCamera=()=>Vector3.create(GUIDE_POINT.x+.7,GUIDE_POINT.y+.8,GUIDE_POINT.z+5.8)
 const guideFocus=()=>Vector3.create(GUIDE_POINT.x+.7,GUIDE_POINT.y+.2,GUIDE_POINT.z)
 const toolDisplayPosition=()=>Vector3.create(GUIDE_POINT.x+2,GUIDE_POINT.y+.1,GUIDE_POINT.z+.35)
@@ -68,15 +80,18 @@ function clearView(target:Vector3,id?:string){
  return Vector3.create(target.x+5,target.y+4,target.z+7)
 }
 export function getTutorialCinematic(){
- const instruction=tutorialInstruction(stage,true)
- return {active:phase!=='idle',phase,title:phase==='closeup'?(stage===2?'AXE':stage===3?'PICKAXE':'SWORD'):phase==='guide'||phase==='give'?'PANDORA':phase==='receive'?instruction.title:goal?.label??instruction.title,
-  text:phase==='closeup'?'Your next tool. Ready to rebuild Novaterra.':phase==='guide'||phase==='give'?instruction.body:phase==='receive'?'Your new tool is ready. Let’s put it to use.':stage===4?'These agents have lost control. Recover their shards to rebuild Novaterra’s memory.':stage===5?'Deliver your resources and memory shards at any of the four corner altars. Their stock is shared by all explorers.':`This is your next objective. ${instruction.body.split('. ').slice(-1)[0]}`,
+ const instruction=tutorialInstruction(stage,true),watch=stage===1
+ return {active:phase!=='idle',phase,title:phase==='closeup'?(watch?'SMARTWATCH':stage===2?'AXE':stage===3?'PICKAXE':'SWORD'):phase==='guide'||phase==='give'?'PANDORA':phase==='receive'?instruction.title:goal?.label??instruction.title,
+  text:phase==='closeup'?(watch?'Your Smartwatch: manage your resources and consult the Guide.':'Your next tool. Ready to rebuild Novaterra.'):phase==='guide'||phase==='give'?instruction.body:phase==='receive'?(watch?'It is on your wrist. Open it with the SMARTWATCH button.':'Your new tool is ready. Let’s put it to use.'):goal?.text??(stage===4?'These agents have lost control. Recover their shards to rebuild Novaterra’s memory.':`This is your next objective. ${instruction.body.split('. ').slice(-1)[0]}`),
   canContinue:phase==='guide'&&timer>=1.2&&placementReady,
   fade:phase==='fade'?smooth(timer/.7):phase==='cover'?1:phase==='reveal'?1-smooth(timer/.8):phase==='guide'?1-smooth(timer/.5):0}
 }
-function chooseGoal(){
+function altarGoal():Goal{const p=deliveryPointFor(getVillage().level,origin),point=Vector3.create(p.x,p.y+1,p.z);return {point,look:point,view:clearView(point),label:'DELIVER TO NOVATERRA',text:'Deliver your resources and memory shards at any of the four corner altars. Their stock is shared by all explorers.'}}
+// The camera shows the workbench first, so the explorer knows what the recovered parts are for, and then the altar.
+function benchGoal():Goal{const point=Vector3.create(WORKBENCH_POINT.x,WORKBENCH_POINT.y+1,WORKBENCH_POINT.z);return {point,look:point,view:clearView(point),label:'THE WORKBENCH',text:'Use the parts you pick up to craft objects here: better tools, a camera and more.',hold:4.5,next:altarGoal}}
+function chooseGoal():Goal|undefined{
  if(stage>=6)return undefined
- if(stage===5){const p=deliveryPointFor(getVillage().level,origin),point=Vector3.create(p.x,p.y+1,p.z);return {point,look:point,view:clearView(point),label:'DELIVER TO NOVATERRA'}}
+ if(stage===5)return benchGoal()
  if(stage===4){
   const enemy=getEnemies().filter(e=>e.health>0&&!e.respawnAt).sort((a,b)=>Math.hypot(a.position.x-origin.x,a.position.z-origin.z)-Math.hypot(b.position.x-origin.x,b.position.z-origin.z))[0]
   if(!enemy)return undefined
@@ -102,12 +117,12 @@ function release(restore:boolean){
  camera=undefined
  if(tool!==undefined)engine.removeEntity(tool);tool=undefined
  if(flash!==undefined)engine.removeEntity(flash);flash=undefined
- setAvatarToolPresentationHidden(false)
+ setAvatarToolPresentationHidden(false);setSmartwatchHandover(false)
  if(restore)InputModifier.deleteFrom(engine.PlayerEntity)
  setCinematicLocked(false);notify(false);phase='idle';timer=0
 }
 export function setupTutorialCinematics(){
- subscribeTutorialExplanations((value,afterObjective)=>{pending=value;pendingWait=afterObjective?(value>=6?DELIVERY_PAUSE:OBJECTIVE_PAUSE):0;setVillageGuideOpen(false)})
+ subscribeTutorialExplanations((value,afterObjective)=>{pending=value;salvageWait=0;pendingWait=afterObjective?(value>=6?DELIVERY_PAUSE:OBJECTIVE_PAUSE):0;setVillageGuideOpen(false)})
  engine.addSystem(dt=>{
   const seconds=Math.max(0,Math.min(dt,.1))
   if(isIntroActive()||isPlayerDown()){
@@ -116,10 +131,14 @@ export function setupTutorialCinematics(){
    return
   }
   if(phase==='idle'){
-   if(pending===undefined||isCinematicLocked())return
+   if(pending===undefined){setTutorialPrompt('');return}
+   if(isCinematicLocked())return
+   // The first agent's drops are picked up before Pandora explains what the parts are for.
+   if(pending===5&&getTutorialStage()===5&&hasLiveDrops()&&salvageWait<SALVAGE_WAIT){salvageWait+=seconds;pendingWait=OBJECTIVE_PAUSE;setTutorialPrompt('Pick up what the agent dropped: walk over it.');return}
    if(pendingWait>0){pendingWait-=seconds;return}
    // An explanation queued for a stage the explorer has already left (a skipped tutorial) is dropped.
-   if(pending!==getTutorialStage()){pending=undefined;return}
+   if(pending!==getTutorialStage()){pending=undefined;setTutorialPrompt('');return}
+   setTutorialPrompt('')
    const native=Transform.getOrNull(engine.CameraEntity),player=Transform.getOrNull(engine.PlayerEntity)
    if(!native||!player)return
    stage=pending;pending=undefined;origin={...player.position}
@@ -128,20 +147,21 @@ export function setupTutorialCinematics(){
    MainCamera.createOrReplace(engine.CameraEntity,{virtualCameraEntity:camera})
    InputModifier.createOrReplace(engine.PlayerEntity,{mode:InputModifier.Mode.Standard({disableAll:true})})
    setCinematicLocked(true);setVillageGuideOpen(false);greetVillageGuide(guideCamera());notify(true)
-   const toolName=stage===2?'Axe':stage===3?'Pickaxe':stage===4?'Sword':undefined
+   const toolName=stage===1?'Smartwatch':stage===2?'Axe':stage===3?'Pickaxe':stage===4?'Sword':undefined
    placementReady=true
    if(toolName){
     placementReady=false
     const version=++placementVersion
     // The active virtual camera stays on Pandora while the avatar moves.
-    setAvatarToolPresentationHidden(true)
+    if(stage===1)setSmartwatchHandover(true);else setAvatarToolPresentationHidden(true)
     // The avatar faces the tool beside Pandora, so the throw arrives in front of its right hand.
     void movePlayerTo({newRelativePosition:TOOL_RECEIVE_POINT,cameraTarget:GUIDE_POINT,avatarTarget:{...toolDisplayPosition(),y:TOOL_RECEIVE_POINT.y}}).then(()=>{
      if(version!==placementVersion)return
      origin={...(Transform.getOrNull(engine.PlayerEntity)?.position??TOOL_RECEIVE_POINT)};placementReady=true
     }).catch(error=>{if(version===placementVersion)placementReady=true;console.error('[Pandora] Tool reception placement:',error)})
-    tool=engine.addEntity();Transform.create(tool,{position:toolDisplayPosition(),scale:Vector3.create(1.5,1.5,1.5)})
-    GltfContainer.create(tool,{src:'assets/scene/modelos/'+toolName+'.glb',visibleMeshesCollisionMask:0,invisibleMeshesCollisionMask:0})
+    const size=stage===1?WATCH_SHOWN:1.5
+    tool=engine.addEntity();Transform.create(tool,{position:toolDisplayPosition(),scale:Vector3.create(size,size,size)})
+    GltfContainer.create(tool,{src:stage===1?SMARTWATCH_MODEL:'assets/scene/modelos/'+toolName+'.glb',visibleMeshesCollisionMask:0,invisibleMeshesCollisionMask:0})
    }
    phase='guide';timer=0;heartbeat=0;goal=undefined
    return
@@ -150,8 +170,8 @@ export function setupTutorialCinematics(){
   timer+=seconds;heartbeat+=seconds
   if(heartbeat>=5){heartbeat=0;notify(true)}
   if(phase==='closeup'){
-   const base=toolDisplayPosition(),target=Vector3.create(base.x,base.y+.55,base.z)
-   const close=Vector3.create(base.x+.45,base.y+.75,base.z+2.8),t=smooth(timer/.7)
+   const base=toolDisplayPosition(),watch=stage===1,target=Vector3.create(base.x,base.y+(watch?0:.55),base.z)
+   const close=watch?Vector3.create(base.x+.2,base.y+.25,base.z+1.5):Vector3.create(base.x+.45,base.y+.75,base.z+2.8),t=smooth(timer/.7)
    if(tool!==undefined)Transform.getMutable(tool).position=base
    const transform=Transform.getMutable(camera!)
    transform.position=mix(travelStart,close,t);transform.rotation=Quaternion.slerp(travelRotation,facing(close,target),t)
@@ -159,6 +179,21 @@ export function setupTutorialCinematics(){
    return
   }
   if(phase==='give'){
+   if(stage===1){
+    const t=smooth(timer/THROW_SECONDS),position=mix(toolOrigin,wristPoint(),t);position.y+=Math.sin(t*Math.PI)*1.2
+    if(tool!==undefined){const transform=Transform.getMutable(tool);transform.position=position;const size=WATCH_SHOWN+(1-WATCH_SHOWN)*t;transform.scale=Vector3.create(size,size,size);transform.rotation=Quaternion.fromEulerDegrees(25,(90+t*360)%360,0)}
+    const view=mix(giveStart,receiveView(),t),look=mix(position,Vector3.create(origin.x,origin.y+.2,origin.z),smooth((timer-.7)/.8))
+    const cameraTransform=Transform.getMutable(camera!);cameraTransform.position=view;cameraTransform.rotation=Quaternion.slerp(giveRotation,facing(view,look),t)
+    if(timer>=THROW_SECONDS+.3){
+     flash=engine.addEntity();Transform.create(flash,{position:wristPoint(),scale:Vector3.create(.9,.9,.9)})
+     GltfContainer.create(flash,{src:'assets/scene/modelos/fx/Tool_Flash.glb',visibleMeshesCollisionMask:0,invisibleMeshesCollisionMask:0})
+     Animator.create(flash,{states:[{clip:'Flash',playing:true,loop:false,shouldReset:true}]});flashLeft=.6
+     if(tool!==undefined)engine.removeEntity(tool);tool=undefined
+     setSmartwatchHandover(false);playInteractionSound()
+     travelStart={...cameraTransform.position};travelRotation={...cameraTransform.rotation};phase='receive';timer=0
+    }
+    return
+   }
    // The tool flies in, floats in front of the avatar, and the reception starts so the hand closes as the float ends.
    const kind=receivedTool(),handover=THROW_SECONDS+HOVER_SECONDS
    if(!receiveStarted&&timer>=handover-toolReceiveContactSeconds(kind)){receiveStarted=true;playToolReceive(kind)}
@@ -186,12 +221,12 @@ export function setupTutorialCinematics(){
    const view=receiveView()
    const target=Vector3.create(origin.x,origin.y+.6,origin.z),t=smooth(timer/.45)
    const transform=Transform.getMutable(camera!);transform.position=mix(travelStart,view,t);transform.rotation=Quaternion.slerp(travelRotation,facing(view,target),t)
-   if(timer>=toolReceiveSeconds(receivedTool())-toolReceiveContactSeconds(receivedTool())+.1){travelStart={...transform.position};travelRotation={...transform.rotation};phase='travel';timer=0}
+   if(timer>=(stage===1?WATCH_HOLD:toolReceiveSeconds(receivedTool())-toolReceiveContactSeconds(receivedTool())+.1)){travelStart={...transform.position};travelRotation={...transform.rotation};phase='travel';timer=0}
    return
   }
   if(phase==='guide'){
    if(tool!==undefined&&placementReady){const player=Transform.getOrNull(engine.PlayerEntity);if(player)origin={...player.position}}
-   if(tool!==undefined){const transform=Transform.getMutable(tool);transform.position.y=GUIDE_POINT.y+.1+Math.sin(timer*2)*.08;transform.rotation=Quaternion.fromEulerDegrees(-10,Math.sin(timer*.8)*20,12)}
+   if(tool!==undefined){const transform=Transform.getMutable(tool);transform.position.y=GUIDE_POINT.y+.1+Math.sin(timer*2)*.08;transform.rotation=stage===1?Quaternion.fromEulerDegrees(25,90+Math.sin(timer*.8)*30,0):Quaternion.fromEulerDegrees(-10,Math.sin(timer*.8)*20,12)}
    if(placementReady&&timer>=1.2&&inputSystem.isTriggered(InputAction.IA_PRIMARY,PointerEventType.PET_DOWN))continueTutorialCinematic()
    return
   }
@@ -205,7 +240,11 @@ export function setupTutorialCinematics(){
     transform.rotation=Quaternion.slerp(travelRotation,facing(goal.view,goal.look),t)
    }
    if(phase==='travel'&&timer>=3){phase='target';timer=0}
-   else if(phase==='target'&&timer>=2.4){phase='fade';timer=0}
+   else if(phase==='target'&&timer>=(goal?.hold??2.4)){
+    const next=goal?.next?.()
+    if(next){const transform=Transform.getMutable(camera!);travelStart={...transform.position};travelRotation={...transform.rotation};goal=next;phase='travel'}else phase='fade'
+    timer=0
+   }
    return
   }
   if(phase==='fade'&&timer>=.7){phase='cover';timer=0;return}

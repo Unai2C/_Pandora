@@ -1,0 +1,1878 @@
+[
+  {
+    "id": "common_shell",
+    "sources": [
+      {
+        "source": "ember_golem_orb",
+        "entityName": "Ember_Golem_Orb",
+        "levelBasis": "village",
+        "minLevel": 1,
+        "maxLevel": 9,
+        "qty": 1,
+        "chance": 1
+      },
+      {
+        "source": "mosslit_sentinel",
+        "entityName": "Mosslit_Sentinel",
+        "levelBasis": "village",
+        "minLevel": 1,
+        "maxLevel": 9,
+        "qty": 1,
+        "chance": 1
+      },
+      {
+        "source": "rose_quartz_arcana",
+        "entityName": "Rose_Quartz_Arcana",
+        "levelBasis": "village",
+        "minLevel": 1,
+        "maxLevel": 9,
+        "qty": 1,
+        "chance": 1
+      },
+      {
+        "source": "aegis_core",
+        "entityName": "Aegis_Core",
+        "levelBasis": "village",
+        "minLevel": 1,
+        "maxLevel": 9,
+        "qty": 1,
+        "chance": 1
+      },
+      {
+        "source": "aureate_sentinel",
+        "entityName": "Aureate_Sentinel",
+        "levelBasis": "village",
+        "minLevel": 1,
+        "maxLevel": 9,
+        "qty": 1,
+        "chance": 1
+      },
+      {
+        "source": "smiling_skybot",
+        "entityName": "Smiling_Skybot",
+        "levelBasis": "village",
+        "minLevel": 1,
+        "maxLevel": 9,
+        "qty": 1,
+        "chance": 1
+      },
+      {
+        "source": "aegis_drone",
+        "entityName": "Aegis_Drone",
+        "levelBasis": "village",
+        "minLevel": 1,
+        "maxLevel": 9,
+        "qty": 1,
+        "chance": 1
+      },
+      {
+        "source": "pulse_sentinel",
+        "entityName": "Pulse_Sentinel",
+        "levelBasis": "village",
+        "minLevel": 1,
+        "maxLevel": 9,
+        "qty": 1,
+        "chance": 1
+      },
+      {
+        "source": "triad_sentinel",
+        "entityName": "Triad_Sentinel",
+        "levelBasis": "village",
+        "minLevel": 1,
+        "maxLevel": 9,
+        "qty": 1,
+        "chance": 1
+      }
+    ],
+    "provisional": true
+  },
+  {
+    "id": "rare_shell",
+    "sources": [
+      {
+        "source": "ember_golem_orb",
+        "entityName": "Ember_Golem_Orb",
+        "levelBasis": "village",
+        "minLevel": 10,
+        "maxLevel": 34,
+        "qty": 2,
+        "chance": 1
+      },
+      {
+        "source": "mosslit_sentinel",
+        "entityName": "Mosslit_Sentinel",
+        "levelBasis": "village",
+        "minLevel": 10,
+        "maxLevel": 34,
+        "qty": 2,
+        "chance": 1
+      },
+      {
+        "source": "rose_quartz_arcana",
+        "entityName": "Rose_Quartz_Arcana",
+        "levelBasis": "village",
+        "minLevel": 10,
+        "maxLevel": 34,
+        "qty": 1,
+        "chance": 1
+      },
+      {
+        "source": "aegis_core",
+        "entityName": "Aegis_Core",
+        "levelBasis": "village",
+        "minLevel": 10,
+        "maxLevel": 34,
+        "qty": 2,
+        "chance": 1
+      },
+      {
+        "source": "aureate_sentinel",
+        "entityName": "Aureate_Sentinel",
+        "levelBasis": "village",
+        "minLevel": 10,
+        "maxLevel": 34,
+        "qty": 2,
+        "chance": 1
+      },
+      {
+        "source": "smiling_skybot",
+        "entityName": "Smiling_Skybot",
+        "levelBasis": "village",
+        "minLevel": 10,
+        "maxLevel": 34,
+        "qty": 1,
+        "chance": 1
+      },
+      {
+        "source": "aegis_drone",
+        "entityName": "Aegis_Drone",
+        "levelBasis": "village",
+        "minLevel": 10,
+        "maxLevel": 34,
+        "qty": 2,
+        "chance": 1
+      },
+      {
+        "source": "pulse_sentinel",
+        "entityName": "Pulse_Sentinel",
+        "levelBasis": "village",
+        "minLevel": 10,
+        "maxLevel": 34,
+        "qty": 1,
+        "chance": 1
+      },
+      {
+        "source": "triad_sentinel",
+        "entityName": "Triad_Sentinel",
+        "levelBasis": "village",
+        "minLevel": 10,
+        "maxLevel": 34,
+        "qty": 1,
+        "chance": 1
+      }
+    ],
+    "provisional": true
+  },
+  {
+    "id": "epic_shell",
+    "sources": [
+      {
+        "source": "ember_golem_orb",
+        "entityName": "Ember_Golem_Orb",
+        "levelBasis": "village",
+        "minLevel": 35,
+        "maxLevel": 74,
+        "qty": 3,
+        "chance": 1
+      },
+      {
+        "source": "mosslit_sentinel",
+        "entityName": "Mosslit_Sentinel",
+        "levelBasis": "village",
+        "minLevel": 35,
+        "maxLevel": 74,
+        "qty": 3,
+        "chance": 1
+      },
+      {
+        "source": "rose_quartz_arcana",
+        "entityName": "Rose_Quartz_Arcana",
+        "levelBasis": "village",
+        "minLevel": 35,
+        "maxLevel": 74,
+        "qty": 2,
+        "chance": 1
+      },
+      {
+        "source": "aegis_core",
+        "entityName": "Aegis_Core",
+        "levelBasis": "village",
+        "minLevel": 35,
+        "maxLevel": 74,
+        "qty": 3,
+        "chance": 1
+      },
+      {
+        "source": "aureate_sentinel",
+        "entityName": "Aureate_Sentinel",
+        "levelBasis": "village",
+        "minLevel": 35,
+        "maxLevel": 74,
+        "qty": 3,
+        "chance": 1
+      },
+      {
+        "source": "smiling_skybot",
+        "entityName": "Smiling_Skybot",
+        "levelBasis": "village",
+        "minLevel": 35,
+        "maxLevel": 74,
+        "qty": 2,
+        "chance": 1
+      },
+      {
+        "source": "aegis_drone",
+        "entityName": "Aegis_Drone",
+        "levelBasis": "village",
+        "minLevel": 35,
+        "maxLevel": 74,
+        "qty": 3,
+        "chance": 1
+      },
+      {
+        "source": "pulse_sentinel",
+        "entityName": "Pulse_Sentinel",
+        "levelBasis": "village",
+        "minLevel": 35,
+        "maxLevel": 74,
+        "qty": 2,
+        "chance": 1
+      },
+      {
+        "source": "triad_sentinel",
+        "entityName": "Triad_Sentinel",
+        "levelBasis": "village",
+        "minLevel": 35,
+        "maxLevel": 74,
+        "qty": 2,
+        "chance": 1
+      }
+    ],
+    "provisional": true
+  },
+  {
+    "id": "legendary_shell",
+    "sources": [
+      {
+        "source": "ember_golem_orb",
+        "entityName": "Ember_Golem_Orb",
+        "levelBasis": "village",
+        "minLevel": 75,
+        "maxLevel": null,
+        "qty": 4,
+        "chance": 1
+      },
+      {
+        "source": "mosslit_sentinel",
+        "entityName": "Mosslit_Sentinel",
+        "levelBasis": "village",
+        "minLevel": 75,
+        "maxLevel": null,
+        "qty": 4,
+        "chance": 1
+      },
+      {
+        "source": "rose_quartz_arcana",
+        "entityName": "Rose_Quartz_Arcana",
+        "levelBasis": "village",
+        "minLevel": 75,
+        "maxLevel": null,
+        "qty": 2,
+        "chance": 1
+      },
+      {
+        "source": "aegis_core",
+        "entityName": "Aegis_Core",
+        "levelBasis": "village",
+        "minLevel": 75,
+        "maxLevel": null,
+        "qty": 4,
+        "chance": 1
+      },
+      {
+        "source": "aureate_sentinel",
+        "entityName": "Aureate_Sentinel",
+        "levelBasis": "village",
+        "minLevel": 75,
+        "maxLevel": null,
+        "qty": 4,
+        "chance": 1
+      },
+      {
+        "source": "smiling_skybot",
+        "entityName": "Smiling_Skybot",
+        "levelBasis": "village",
+        "minLevel": 75,
+        "maxLevel": null,
+        "qty": 2,
+        "chance": 1
+      },
+      {
+        "source": "aegis_drone",
+        "entityName": "Aegis_Drone",
+        "levelBasis": "village",
+        "minLevel": 75,
+        "maxLevel": null,
+        "qty": 4,
+        "chance": 1
+      },
+      {
+        "source": "pulse_sentinel",
+        "entityName": "Pulse_Sentinel",
+        "levelBasis": "village",
+        "minLevel": 75,
+        "maxLevel": null,
+        "qty": 2,
+        "chance": 1
+      },
+      {
+        "source": "triad_sentinel",
+        "entityName": "Triad_Sentinel",
+        "levelBasis": "village",
+        "minLevel": 75,
+        "maxLevel": null,
+        "qty": 2,
+        "chance": 1
+      }
+    ],
+    "provisional": true
+  },
+  {
+    "id": "common_circuit",
+    "sources": [
+      {
+        "source": "celestial_orbweaver",
+        "entityName": "Celestial_Orbweaver",
+        "levelBasis": "village",
+        "minLevel": 1,
+        "maxLevel": 9,
+        "qty": 1,
+        "chance": 1
+      },
+      {
+        "source": "celestial_prism_orb",
+        "entityName": "Celestial_Prism_Orb",
+        "levelBasis": "village",
+        "minLevel": 1,
+        "maxLevel": 9,
+        "qty": 1,
+        "chance": 1
+      },
+      {
+        "source": "mosslit_sentinel",
+        "entityName": "Mosslit_Sentinel",
+        "levelBasis": "village",
+        "minLevel": 1,
+        "maxLevel": 9,
+        "qty": 1,
+        "chance": 1
+      },
+      {
+        "source": "void_sentinel",
+        "entityName": "Void_Sentinel",
+        "levelBasis": "village",
+        "minLevel": 1,
+        "maxLevel": 9,
+        "qty": 1,
+        "chance": 1
+      },
+      {
+        "source": "arcane_data_core",
+        "entityName": "Arcane_Data_Core",
+        "levelBasis": "village",
+        "minLevel": 1,
+        "maxLevel": 9,
+        "qty": 1,
+        "chance": 1
+      },
+      {
+        "source": "aureate_sentinel",
+        "entityName": "Aureate_Sentinel",
+        "levelBasis": "village",
+        "minLevel": 1,
+        "maxLevel": 9,
+        "qty": 1,
+        "chance": 1
+      },
+      {
+        "source": "orbital_cipher",
+        "entityName": "Orbital_Cipher",
+        "levelBasis": "village",
+        "minLevel": 1,
+        "maxLevel": 9,
+        "qty": 1,
+        "chance": 1
+      },
+      {
+        "source": "triad_sentinel",
+        "entityName": "Triad_Sentinel",
+        "levelBasis": "village",
+        "minLevel": 1,
+        "maxLevel": 9,
+        "qty": 1,
+        "chance": 1
+      }
+    ],
+    "provisional": true
+  },
+  {
+    "id": "rare_circuit",
+    "sources": [
+      {
+        "source": "celestial_orbweaver",
+        "entityName": "Celestial_Orbweaver",
+        "levelBasis": "village",
+        "minLevel": 10,
+        "maxLevel": 34,
+        "qty": 1,
+        "chance": 1
+      },
+      {
+        "source": "celestial_prism_orb",
+        "entityName": "Celestial_Prism_Orb",
+        "levelBasis": "village",
+        "minLevel": 10,
+        "maxLevel": 34,
+        "qty": 2,
+        "chance": 1
+      },
+      {
+        "source": "mosslit_sentinel",
+        "entityName": "Mosslit_Sentinel",
+        "levelBasis": "village",
+        "minLevel": 10,
+        "maxLevel": 34,
+        "qty": 1,
+        "chance": 1
+      },
+      {
+        "source": "void_sentinel",
+        "entityName": "Void_Sentinel",
+        "levelBasis": "village",
+        "minLevel": 10,
+        "maxLevel": 34,
+        "qty": 1,
+        "chance": 1
+      },
+      {
+        "source": "arcane_data_core",
+        "entityName": "Arcane_Data_Core",
+        "levelBasis": "village",
+        "minLevel": 10,
+        "maxLevel": 34,
+        "qty": 2,
+        "chance": 1
+      },
+      {
+        "source": "aureate_sentinel",
+        "entityName": "Aureate_Sentinel",
+        "levelBasis": "village",
+        "minLevel": 10,
+        "maxLevel": 34,
+        "qty": 1,
+        "chance": 1
+      },
+      {
+        "source": "orbital_cipher",
+        "entityName": "Orbital_Cipher",
+        "levelBasis": "village",
+        "minLevel": 10,
+        "maxLevel": 34,
+        "qty": 2,
+        "chance": 1
+      },
+      {
+        "source": "triad_sentinel",
+        "entityName": "Triad_Sentinel",
+        "levelBasis": "village",
+        "minLevel": 10,
+        "maxLevel": 34,
+        "qty": 2,
+        "chance": 1
+      }
+    ],
+    "provisional": true
+  },
+  {
+    "id": "epic_circuit",
+    "sources": [
+      {
+        "source": "celestial_orbweaver",
+        "entityName": "Celestial_Orbweaver",
+        "levelBasis": "village",
+        "minLevel": 35,
+        "maxLevel": 74,
+        "qty": 2,
+        "chance": 1
+      },
+      {
+        "source": "celestial_prism_orb",
+        "entityName": "Celestial_Prism_Orb",
+        "levelBasis": "village",
+        "minLevel": 35,
+        "maxLevel": 74,
+        "qty": 3,
+        "chance": 1
+      },
+      {
+        "source": "mosslit_sentinel",
+        "entityName": "Mosslit_Sentinel",
+        "levelBasis": "village",
+        "minLevel": 35,
+        "maxLevel": 74,
+        "qty": 2,
+        "chance": 1
+      },
+      {
+        "source": "void_sentinel",
+        "entityName": "Void_Sentinel",
+        "levelBasis": "village",
+        "minLevel": 35,
+        "maxLevel": 74,
+        "qty": 2,
+        "chance": 1
+      },
+      {
+        "source": "arcane_data_core",
+        "entityName": "Arcane_Data_Core",
+        "levelBasis": "village",
+        "minLevel": 35,
+        "maxLevel": 74,
+        "qty": 3,
+        "chance": 1
+      },
+      {
+        "source": "aureate_sentinel",
+        "entityName": "Aureate_Sentinel",
+        "levelBasis": "village",
+        "minLevel": 35,
+        "maxLevel": 74,
+        "qty": 2,
+        "chance": 1
+      },
+      {
+        "source": "orbital_cipher",
+        "entityName": "Orbital_Cipher",
+        "levelBasis": "village",
+        "minLevel": 35,
+        "maxLevel": 74,
+        "qty": 3,
+        "chance": 1
+      },
+      {
+        "source": "triad_sentinel",
+        "entityName": "Triad_Sentinel",
+        "levelBasis": "village",
+        "minLevel": 35,
+        "maxLevel": 74,
+        "qty": 3,
+        "chance": 1
+      }
+    ],
+    "provisional": true
+  },
+  {
+    "id": "legendary_circuit",
+    "sources": [
+      {
+        "source": "celestial_orbweaver",
+        "entityName": "Celestial_Orbweaver",
+        "levelBasis": "village",
+        "minLevel": 75,
+        "maxLevel": null,
+        "qty": 2,
+        "chance": 1
+      },
+      {
+        "source": "celestial_prism_orb",
+        "entityName": "Celestial_Prism_Orb",
+        "levelBasis": "village",
+        "minLevel": 75,
+        "maxLevel": null,
+        "qty": 4,
+        "chance": 1
+      },
+      {
+        "source": "mosslit_sentinel",
+        "entityName": "Mosslit_Sentinel",
+        "levelBasis": "village",
+        "minLevel": 75,
+        "maxLevel": null,
+        "qty": 2,
+        "chance": 1
+      },
+      {
+        "source": "void_sentinel",
+        "entityName": "Void_Sentinel",
+        "levelBasis": "village",
+        "minLevel": 75,
+        "maxLevel": null,
+        "qty": 2,
+        "chance": 1
+      },
+      {
+        "source": "arcane_data_core",
+        "entityName": "Arcane_Data_Core",
+        "levelBasis": "village",
+        "minLevel": 75,
+        "maxLevel": null,
+        "qty": 4,
+        "chance": 1
+      },
+      {
+        "source": "aureate_sentinel",
+        "entityName": "Aureate_Sentinel",
+        "levelBasis": "village",
+        "minLevel": 75,
+        "maxLevel": null,
+        "qty": 2,
+        "chance": 1
+      },
+      {
+        "source": "orbital_cipher",
+        "entityName": "Orbital_Cipher",
+        "levelBasis": "village",
+        "minLevel": 75,
+        "maxLevel": null,
+        "qty": 4,
+        "chance": 1
+      },
+      {
+        "source": "triad_sentinel",
+        "entityName": "Triad_Sentinel",
+        "levelBasis": "village",
+        "minLevel": 75,
+        "maxLevel": null,
+        "qty": 4,
+        "chance": 1
+      }
+    ],
+    "provisional": true
+  },
+  {
+    "id": "common_coil",
+    "sources": [
+      {
+        "source": "aqua_sigil_wisp",
+        "entityName": "Aqua_Sigil_Wisp",
+        "levelBasis": "village",
+        "minLevel": 1,
+        "maxLevel": 9,
+        "qty": 1,
+        "chance": 1
+      },
+      {
+        "source": "celestial_orbweaver",
+        "entityName": "Celestial_Orbweaver",
+        "levelBasis": "village",
+        "minLevel": 1,
+        "maxLevel": 9,
+        "qty": 1,
+        "chance": 1
+      },
+      {
+        "source": "celestial_resonance_b",
+        "entityName": "Celestial_Resonance_B",
+        "levelBasis": "village",
+        "minLevel": 1,
+        "maxLevel": 9,
+        "qty": 1,
+        "chance": 1
+      },
+      {
+        "source": "smiling_skybot",
+        "entityName": "Smiling_Skybot",
+        "levelBasis": "village",
+        "minLevel": 1,
+        "maxLevel": 9,
+        "qty": 1,
+        "chance": 1
+      },
+      {
+        "source": "aegis_drone",
+        "entityName": "Aegis_Drone",
+        "levelBasis": "village",
+        "minLevel": 1,
+        "maxLevel": 9,
+        "qty": 1,
+        "chance": 1
+      },
+      {
+        "source": "aethercore_sentinel",
+        "entityName": "Aethercore_Sentinel",
+        "levelBasis": "village",
+        "minLevel": 1,
+        "maxLevel": 9,
+        "qty": 1,
+        "chance": 1
+      },
+      {
+        "source": "orbital_cipher",
+        "entityName": "Orbital_Cipher",
+        "levelBasis": "village",
+        "minLevel": 1,
+        "maxLevel": 9,
+        "qty": 1,
+        "chance": 1
+      }
+    ],
+    "provisional": true
+  },
+  {
+    "id": "rare_coil",
+    "sources": [
+      {
+        "source": "aqua_sigil_wisp",
+        "entityName": "Aqua_Sigil_Wisp",
+        "levelBasis": "village",
+        "minLevel": 10,
+        "maxLevel": 34,
+        "qty": 2,
+        "chance": 1
+      },
+      {
+        "source": "celestial_orbweaver",
+        "entityName": "Celestial_Orbweaver",
+        "levelBasis": "village",
+        "minLevel": 10,
+        "maxLevel": 34,
+        "qty": 2,
+        "chance": 1
+      },
+      {
+        "source": "celestial_resonance_b",
+        "entityName": "Celestial_Resonance_B",
+        "levelBasis": "village",
+        "minLevel": 10,
+        "maxLevel": 34,
+        "qty": 2,
+        "chance": 1
+      },
+      {
+        "source": "smiling_skybot",
+        "entityName": "Smiling_Skybot",
+        "levelBasis": "village",
+        "minLevel": 10,
+        "maxLevel": 34,
+        "qty": 2,
+        "chance": 1
+      },
+      {
+        "source": "aegis_drone",
+        "entityName": "Aegis_Drone",
+        "levelBasis": "village",
+        "minLevel": 10,
+        "maxLevel": 34,
+        "qty": 1,
+        "chance": 1
+      },
+      {
+        "source": "aethercore_sentinel",
+        "entityName": "Aethercore_Sentinel",
+        "levelBasis": "village",
+        "minLevel": 10,
+        "maxLevel": 34,
+        "qty": 1,
+        "chance": 1
+      },
+      {
+        "source": "orbital_cipher",
+        "entityName": "Orbital_Cipher",
+        "levelBasis": "village",
+        "minLevel": 10,
+        "maxLevel": 34,
+        "qty": 1,
+        "chance": 1
+      }
+    ],
+    "provisional": true
+  },
+  {
+    "id": "epic_coil",
+    "sources": [
+      {
+        "source": "aqua_sigil_wisp",
+        "entityName": "Aqua_Sigil_Wisp",
+        "levelBasis": "village",
+        "minLevel": 35,
+        "maxLevel": 74,
+        "qty": 3,
+        "chance": 1
+      },
+      {
+        "source": "celestial_orbweaver",
+        "entityName": "Celestial_Orbweaver",
+        "levelBasis": "village",
+        "minLevel": 35,
+        "maxLevel": 74,
+        "qty": 3,
+        "chance": 1
+      },
+      {
+        "source": "celestial_resonance_b",
+        "entityName": "Celestial_Resonance_B",
+        "levelBasis": "village",
+        "minLevel": 35,
+        "maxLevel": 74,
+        "qty": 3,
+        "chance": 1
+      },
+      {
+        "source": "smiling_skybot",
+        "entityName": "Smiling_Skybot",
+        "levelBasis": "village",
+        "minLevel": 35,
+        "maxLevel": 74,
+        "qty": 3,
+        "chance": 1
+      },
+      {
+        "source": "aegis_drone",
+        "entityName": "Aegis_Drone",
+        "levelBasis": "village",
+        "minLevel": 35,
+        "maxLevel": 74,
+        "qty": 2,
+        "chance": 1
+      },
+      {
+        "source": "aethercore_sentinel",
+        "entityName": "Aethercore_Sentinel",
+        "levelBasis": "village",
+        "minLevel": 35,
+        "maxLevel": 74,
+        "qty": 2,
+        "chance": 1
+      },
+      {
+        "source": "orbital_cipher",
+        "entityName": "Orbital_Cipher",
+        "levelBasis": "village",
+        "minLevel": 35,
+        "maxLevel": 74,
+        "qty": 2,
+        "chance": 1
+      }
+    ],
+    "provisional": true
+  },
+  {
+    "id": "legendary_coil",
+    "sources": [
+      {
+        "source": "aqua_sigil_wisp",
+        "entityName": "Aqua_Sigil_Wisp",
+        "levelBasis": "village",
+        "minLevel": 75,
+        "maxLevel": null,
+        "qty": 4,
+        "chance": 1
+      },
+      {
+        "source": "celestial_orbweaver",
+        "entityName": "Celestial_Orbweaver",
+        "levelBasis": "village",
+        "minLevel": 75,
+        "maxLevel": null,
+        "qty": 4,
+        "chance": 1
+      },
+      {
+        "source": "celestial_resonance_b",
+        "entityName": "Celestial_Resonance_B",
+        "levelBasis": "village",
+        "minLevel": 75,
+        "maxLevel": null,
+        "qty": 4,
+        "chance": 1
+      },
+      {
+        "source": "smiling_skybot",
+        "entityName": "Smiling_Skybot",
+        "levelBasis": "village",
+        "minLevel": 75,
+        "maxLevel": null,
+        "qty": 4,
+        "chance": 1
+      },
+      {
+        "source": "aegis_drone",
+        "entityName": "Aegis_Drone",
+        "levelBasis": "village",
+        "minLevel": 75,
+        "maxLevel": null,
+        "qty": 2,
+        "chance": 1
+      },
+      {
+        "source": "aethercore_sentinel",
+        "entityName": "Aethercore_Sentinel",
+        "levelBasis": "village",
+        "minLevel": 75,
+        "maxLevel": null,
+        "qty": 2,
+        "chance": 1
+      },
+      {
+        "source": "orbital_cipher",
+        "entityName": "Orbital_Cipher",
+        "levelBasis": "village",
+        "minLevel": 75,
+        "maxLevel": null,
+        "qty": 2,
+        "chance": 1
+      }
+    ],
+    "provisional": true
+  },
+  {
+    "id": "common_core",
+    "sources": [
+      {
+        "source": "aqua_sigil_wisp",
+        "entityName": "Aqua_Sigil_Wisp",
+        "levelBasis": "village",
+        "minLevel": 1,
+        "maxLevel": 9,
+        "qty": 1,
+        "chance": 1
+      },
+      {
+        "source": "celestial_prism_orb",
+        "entityName": "Celestial_Prism_Orb",
+        "levelBasis": "village",
+        "minLevel": 1,
+        "maxLevel": 9,
+        "qty": 1,
+        "chance": 1
+      },
+      {
+        "source": "celestial_resonance_b",
+        "entityName": "Celestial_Resonance_B",
+        "levelBasis": "village",
+        "minLevel": 1,
+        "maxLevel": 9,
+        "qty": 1,
+        "chance": 1
+      },
+      {
+        "source": "ember_golem_orb",
+        "entityName": "Ember_Golem_Orb",
+        "levelBasis": "village",
+        "minLevel": 1,
+        "maxLevel": 9,
+        "qty": 1,
+        "chance": 1
+      },
+      {
+        "source": "rose_quartz_arcana",
+        "entityName": "Rose_Quartz_Arcana",
+        "levelBasis": "village",
+        "minLevel": 1,
+        "maxLevel": 9,
+        "qty": 1,
+        "chance": 1
+      },
+      {
+        "source": "void_sentinel",
+        "entityName": "Void_Sentinel",
+        "levelBasis": "village",
+        "minLevel": 1,
+        "maxLevel": 9,
+        "qty": 1,
+        "chance": 1
+      },
+      {
+        "source": "aegis_core",
+        "entityName": "Aegis_Core",
+        "levelBasis": "village",
+        "minLevel": 1,
+        "maxLevel": 9,
+        "qty": 1,
+        "chance": 1
+      },
+      {
+        "source": "arcane_data_core",
+        "entityName": "Arcane_Data_Core",
+        "levelBasis": "village",
+        "minLevel": 1,
+        "maxLevel": 9,
+        "qty": 1,
+        "chance": 1
+      },
+      {
+        "source": "aethercore_sentinel",
+        "entityName": "Aethercore_Sentinel",
+        "levelBasis": "village",
+        "minLevel": 1,
+        "maxLevel": 9,
+        "qty": 1,
+        "chance": 1
+      },
+      {
+        "source": "pulse_sentinel",
+        "entityName": "Pulse_Sentinel",
+        "levelBasis": "village",
+        "minLevel": 1,
+        "maxLevel": 9,
+        "qty": 1,
+        "chance": 1
+      }
+    ],
+    "provisional": true
+  },
+  {
+    "id": "rare_core",
+    "sources": [
+      {
+        "source": "aqua_sigil_wisp",
+        "entityName": "Aqua_Sigil_Wisp",
+        "levelBasis": "village",
+        "minLevel": 10,
+        "maxLevel": 34,
+        "qty": 1,
+        "chance": 1
+      },
+      {
+        "source": "celestial_prism_orb",
+        "entityName": "Celestial_Prism_Orb",
+        "levelBasis": "village",
+        "minLevel": 10,
+        "maxLevel": 34,
+        "qty": 1,
+        "chance": 1
+      },
+      {
+        "source": "celestial_resonance_b",
+        "entityName": "Celestial_Resonance_B",
+        "levelBasis": "village",
+        "minLevel": 10,
+        "maxLevel": 34,
+        "qty": 1,
+        "chance": 1
+      },
+      {
+        "source": "ember_golem_orb",
+        "entityName": "Ember_Golem_Orb",
+        "levelBasis": "village",
+        "minLevel": 10,
+        "maxLevel": 34,
+        "qty": 1,
+        "chance": 1
+      },
+      {
+        "source": "rose_quartz_arcana",
+        "entityName": "Rose_Quartz_Arcana",
+        "levelBasis": "village",
+        "minLevel": 10,
+        "maxLevel": 34,
+        "qty": 2,
+        "chance": 1
+      },
+      {
+        "source": "void_sentinel",
+        "entityName": "Void_Sentinel",
+        "levelBasis": "village",
+        "minLevel": 10,
+        "maxLevel": 34,
+        "qty": 2,
+        "chance": 1
+      },
+      {
+        "source": "aegis_core",
+        "entityName": "Aegis_Core",
+        "levelBasis": "village",
+        "minLevel": 10,
+        "maxLevel": 34,
+        "qty": 1,
+        "chance": 1
+      },
+      {
+        "source": "arcane_data_core",
+        "entityName": "Arcane_Data_Core",
+        "levelBasis": "village",
+        "minLevel": 10,
+        "maxLevel": 34,
+        "qty": 1,
+        "chance": 1
+      },
+      {
+        "source": "aethercore_sentinel",
+        "entityName": "Aethercore_Sentinel",
+        "levelBasis": "village",
+        "minLevel": 10,
+        "maxLevel": 34,
+        "qty": 2,
+        "chance": 1
+      },
+      {
+        "source": "pulse_sentinel",
+        "entityName": "Pulse_Sentinel",
+        "levelBasis": "village",
+        "minLevel": 10,
+        "maxLevel": 34,
+        "qty": 2,
+        "chance": 1
+      }
+    ],
+    "provisional": true
+  },
+  {
+    "id": "epic_core",
+    "sources": [
+      {
+        "source": "aqua_sigil_wisp",
+        "entityName": "Aqua_Sigil_Wisp",
+        "levelBasis": "village",
+        "minLevel": 35,
+        "maxLevel": 74,
+        "qty": 2,
+        "chance": 1
+      },
+      {
+        "source": "celestial_prism_orb",
+        "entityName": "Celestial_Prism_Orb",
+        "levelBasis": "village",
+        "minLevel": 35,
+        "maxLevel": 74,
+        "qty": 2,
+        "chance": 1
+      },
+      {
+        "source": "celestial_resonance_b",
+        "entityName": "Celestial_Resonance_B",
+        "levelBasis": "village",
+        "minLevel": 35,
+        "maxLevel": 74,
+        "qty": 2,
+        "chance": 1
+      },
+      {
+        "source": "ember_golem_orb",
+        "entityName": "Ember_Golem_Orb",
+        "levelBasis": "village",
+        "minLevel": 35,
+        "maxLevel": 74,
+        "qty": 2,
+        "chance": 1
+      },
+      {
+        "source": "rose_quartz_arcana",
+        "entityName": "Rose_Quartz_Arcana",
+        "levelBasis": "village",
+        "minLevel": 35,
+        "maxLevel": 74,
+        "qty": 3,
+        "chance": 1
+      },
+      {
+        "source": "void_sentinel",
+        "entityName": "Void_Sentinel",
+        "levelBasis": "village",
+        "minLevel": 35,
+        "maxLevel": 74,
+        "qty": 3,
+        "chance": 1
+      },
+      {
+        "source": "aegis_core",
+        "entityName": "Aegis_Core",
+        "levelBasis": "village",
+        "minLevel": 35,
+        "maxLevel": 74,
+        "qty": 2,
+        "chance": 1
+      },
+      {
+        "source": "arcane_data_core",
+        "entityName": "Arcane_Data_Core",
+        "levelBasis": "village",
+        "minLevel": 35,
+        "maxLevel": 74,
+        "qty": 2,
+        "chance": 1
+      },
+      {
+        "source": "aethercore_sentinel",
+        "entityName": "Aethercore_Sentinel",
+        "levelBasis": "village",
+        "minLevel": 35,
+        "maxLevel": 74,
+        "qty": 3,
+        "chance": 1
+      },
+      {
+        "source": "pulse_sentinel",
+        "entityName": "Pulse_Sentinel",
+        "levelBasis": "village",
+        "minLevel": 35,
+        "maxLevel": 74,
+        "qty": 3,
+        "chance": 1
+      }
+    ],
+    "provisional": true
+  },
+  {
+    "id": "legendary_core",
+    "sources": [
+      {
+        "source": "aqua_sigil_wisp",
+        "entityName": "Aqua_Sigil_Wisp",
+        "levelBasis": "village",
+        "minLevel": 75,
+        "maxLevel": null,
+        "qty": 2,
+        "chance": 1
+      },
+      {
+        "source": "celestial_prism_orb",
+        "entityName": "Celestial_Prism_Orb",
+        "levelBasis": "village",
+        "minLevel": 75,
+        "maxLevel": null,
+        "qty": 2,
+        "chance": 1
+      },
+      {
+        "source": "celestial_resonance_b",
+        "entityName": "Celestial_Resonance_B",
+        "levelBasis": "village",
+        "minLevel": 75,
+        "maxLevel": null,
+        "qty": 2,
+        "chance": 1
+      },
+      {
+        "source": "ember_golem_orb",
+        "entityName": "Ember_Golem_Orb",
+        "levelBasis": "village",
+        "minLevel": 75,
+        "maxLevel": null,
+        "qty": 2,
+        "chance": 1
+      },
+      {
+        "source": "rose_quartz_arcana",
+        "entityName": "Rose_Quartz_Arcana",
+        "levelBasis": "village",
+        "minLevel": 75,
+        "maxLevel": null,
+        "qty": 4,
+        "chance": 1
+      },
+      {
+        "source": "void_sentinel",
+        "entityName": "Void_Sentinel",
+        "levelBasis": "village",
+        "minLevel": 75,
+        "maxLevel": null,
+        "qty": 4,
+        "chance": 1
+      },
+      {
+        "source": "aegis_core",
+        "entityName": "Aegis_Core",
+        "levelBasis": "village",
+        "minLevel": 75,
+        "maxLevel": null,
+        "qty": 2,
+        "chance": 1
+      },
+      {
+        "source": "arcane_data_core",
+        "entityName": "Arcane_Data_Core",
+        "levelBasis": "village",
+        "minLevel": 75,
+        "maxLevel": null,
+        "qty": 2,
+        "chance": 1
+      },
+      {
+        "source": "aethercore_sentinel",
+        "entityName": "Aethercore_Sentinel",
+        "levelBasis": "village",
+        "minLevel": 75,
+        "maxLevel": null,
+        "qty": 4,
+        "chance": 1
+      },
+      {
+        "source": "pulse_sentinel",
+        "entityName": "Pulse_Sentinel",
+        "levelBasis": "village",
+        "minLevel": 75,
+        "maxLevel": null,
+        "qty": 4,
+        "chance": 1
+      }
+    ],
+    "provisional": true
+  },
+  {
+    "id": "alien_chitin",
+    "sources": [
+      {
+        "source": "alien_larva",
+        "levelBasis": "village",
+        "minLevel": 1,
+        "maxLevel": 14,
+        "qty": 1,
+        "chance": 1
+      },
+      {
+        "source": "alien_larva",
+        "levelBasis": "village",
+        "minLevel": 15,
+        "maxLevel": 29,
+        "qty": 2,
+        "chance": 1
+      },
+      {
+        "source": "alien_larva",
+        "levelBasis": "village",
+        "minLevel": 30,
+        "maxLevel": 49,
+        "qty": 3,
+        "chance": 1
+      },
+      {
+        "source": "alien_larva",
+        "levelBasis": "village",
+        "minLevel": 50,
+        "maxLevel": 74,
+        "qty": 4,
+        "chance": 1
+      },
+      {
+        "source": "alien_larva",
+        "levelBasis": "village",
+        "minLevel": 75,
+        "maxLevel": null,
+        "qty": 5,
+        "chance": 1
+      },
+      {
+        "source": "alien_drone",
+        "levelBasis": "village",
+        "minLevel": 1,
+        "maxLevel": 14,
+        "qty": 1,
+        "chance": 1
+      },
+      {
+        "source": "alien_drone",
+        "levelBasis": "village",
+        "minLevel": 15,
+        "maxLevel": 29,
+        "qty": 2,
+        "chance": 1
+      },
+      {
+        "source": "alien_drone",
+        "levelBasis": "village",
+        "minLevel": 30,
+        "maxLevel": 49,
+        "qty": 3,
+        "chance": 1
+      },
+      {
+        "source": "alien_drone",
+        "levelBasis": "village",
+        "minLevel": 50,
+        "maxLevel": 74,
+        "qty": 4,
+        "chance": 1
+      },
+      {
+        "source": "alien_drone",
+        "levelBasis": "village",
+        "minLevel": 75,
+        "maxLevel": null,
+        "qty": 5,
+        "chance": 1
+      },
+      {
+        "source": "alien_spitter",
+        "levelBasis": "village",
+        "minLevel": 1,
+        "maxLevel": 14,
+        "qty": 2,
+        "chance": 1
+      },
+      {
+        "source": "alien_spitter",
+        "levelBasis": "village",
+        "minLevel": 15,
+        "maxLevel": 29,
+        "qty": 4,
+        "chance": 1
+      },
+      {
+        "source": "alien_spitter",
+        "levelBasis": "village",
+        "minLevel": 30,
+        "maxLevel": 49,
+        "qty": 6,
+        "chance": 1
+      },
+      {
+        "source": "alien_spitter",
+        "levelBasis": "village",
+        "minLevel": 50,
+        "maxLevel": 74,
+        "qty": 8,
+        "chance": 1
+      },
+      {
+        "source": "alien_spitter",
+        "levelBasis": "village",
+        "minLevel": 75,
+        "maxLevel": null,
+        "qty": 10,
+        "chance": 1
+      },
+      {
+        "source": "alien_armored",
+        "levelBasis": "village",
+        "minLevel": 1,
+        "maxLevel": 14,
+        "qty": 3,
+        "chance": 1
+      },
+      {
+        "source": "alien_armored",
+        "levelBasis": "village",
+        "minLevel": 15,
+        "maxLevel": 29,
+        "qty": 6,
+        "chance": 1
+      },
+      {
+        "source": "alien_armored",
+        "levelBasis": "village",
+        "minLevel": 30,
+        "maxLevel": 49,
+        "qty": 9,
+        "chance": 1
+      },
+      {
+        "source": "alien_armored",
+        "levelBasis": "village",
+        "minLevel": 50,
+        "maxLevel": 74,
+        "qty": 12,
+        "chance": 1
+      },
+      {
+        "source": "alien_armored",
+        "levelBasis": "village",
+        "minLevel": 75,
+        "maxLevel": null,
+        "qty": 15,
+        "chance": 1
+      },
+      {
+        "source": "alien_shieldbearer",
+        "levelBasis": "village",
+        "minLevel": 1,
+        "maxLevel": 14,
+        "qty": 2,
+        "chance": 1
+      },
+      {
+        "source": "alien_shieldbearer",
+        "levelBasis": "village",
+        "minLevel": 15,
+        "maxLevel": 29,
+        "qty": 4,
+        "chance": 1
+      },
+      {
+        "source": "alien_shieldbearer",
+        "levelBasis": "village",
+        "minLevel": 30,
+        "maxLevel": 49,
+        "qty": 6,
+        "chance": 1
+      },
+      {
+        "source": "alien_shieldbearer",
+        "levelBasis": "village",
+        "minLevel": 50,
+        "maxLevel": 74,
+        "qty": 8,
+        "chance": 1
+      },
+      {
+        "source": "alien_shieldbearer",
+        "levelBasis": "village",
+        "minLevel": 75,
+        "maxLevel": null,
+        "qty": 10,
+        "chance": 1
+      },
+      {
+        "source": "alien_sapper",
+        "levelBasis": "village",
+        "minLevel": 1,
+        "maxLevel": 14,
+        "qty": 2,
+        "chance": 1
+      },
+      {
+        "source": "alien_sapper",
+        "levelBasis": "village",
+        "minLevel": 15,
+        "maxLevel": 29,
+        "qty": 4,
+        "chance": 1
+      },
+      {
+        "source": "alien_sapper",
+        "levelBasis": "village",
+        "minLevel": 30,
+        "maxLevel": 49,
+        "qty": 6,
+        "chance": 1
+      },
+      {
+        "source": "alien_sapper",
+        "levelBasis": "village",
+        "minLevel": 50,
+        "maxLevel": 74,
+        "qty": 8,
+        "chance": 1
+      },
+      {
+        "source": "alien_sapper",
+        "levelBasis": "village",
+        "minLevel": 75,
+        "maxLevel": null,
+        "qty": 10,
+        "chance": 1
+      },
+      {
+        "source": "alien_seeder",
+        "levelBasis": "village",
+        "minLevel": 1,
+        "maxLevel": 14,
+        "qty": 3,
+        "chance": 1
+      },
+      {
+        "source": "alien_seeder",
+        "levelBasis": "village",
+        "minLevel": 15,
+        "maxLevel": 29,
+        "qty": 6,
+        "chance": 1
+      },
+      {
+        "source": "alien_seeder",
+        "levelBasis": "village",
+        "minLevel": 30,
+        "maxLevel": 49,
+        "qty": 9,
+        "chance": 1
+      },
+      {
+        "source": "alien_seeder",
+        "levelBasis": "village",
+        "minLevel": 50,
+        "maxLevel": 74,
+        "qty": 12,
+        "chance": 1
+      },
+      {
+        "source": "alien_seeder",
+        "levelBasis": "village",
+        "minLevel": 75,
+        "maxLevel": null,
+        "qty": 15,
+        "chance": 1
+      }
+    ],
+    "provisional": true
+  },
+  {
+    "id": "alien_core_fragment",
+    "sources": [
+      {
+        "source": "alien_larva",
+        "levelBasis": "village",
+        "minLevel": 35,
+        "maxLevel": 49,
+        "qty": 1,
+        "chance": 1
+      },
+      {
+        "source": "alien_larva",
+        "levelBasis": "village",
+        "minLevel": 50,
+        "maxLevel": 74,
+        "qty": 2,
+        "chance": 1
+      },
+      {
+        "source": "alien_larva",
+        "levelBasis": "village",
+        "minLevel": 75,
+        "maxLevel": null,
+        "qty": 3,
+        "chance": 1
+      },
+      {
+        "source": "alien_drone",
+        "levelBasis": "village",
+        "minLevel": 35,
+        "maxLevel": 49,
+        "qty": 1,
+        "chance": 1
+      },
+      {
+        "source": "alien_drone",
+        "levelBasis": "village",
+        "minLevel": 50,
+        "maxLevel": 74,
+        "qty": 2,
+        "chance": 1
+      },
+      {
+        "source": "alien_drone",
+        "levelBasis": "village",
+        "minLevel": 75,
+        "maxLevel": null,
+        "qty": 3,
+        "chance": 1
+      },
+      {
+        "source": "alien_spitter",
+        "levelBasis": "village",
+        "minLevel": 35,
+        "maxLevel": 49,
+        "qty": 1,
+        "chance": 1
+      },
+      {
+        "source": "alien_spitter",
+        "levelBasis": "village",
+        "minLevel": 50,
+        "maxLevel": 74,
+        "qty": 2,
+        "chance": 1
+      },
+      {
+        "source": "alien_spitter",
+        "levelBasis": "village",
+        "minLevel": 75,
+        "maxLevel": null,
+        "qty": 3,
+        "chance": 1
+      },
+      {
+        "source": "alien_armored",
+        "levelBasis": "village",
+        "minLevel": 35,
+        "maxLevel": 49,
+        "qty": 1,
+        "chance": 1
+      },
+      {
+        "source": "alien_armored",
+        "levelBasis": "village",
+        "minLevel": 50,
+        "maxLevel": 74,
+        "qty": 2,
+        "chance": 1
+      },
+      {
+        "source": "alien_armored",
+        "levelBasis": "village",
+        "minLevel": 75,
+        "maxLevel": null,
+        "qty": 3,
+        "chance": 1
+      },
+      {
+        "source": "alien_shieldbearer",
+        "levelBasis": "village",
+        "minLevel": 35,
+        "maxLevel": 49,
+        "qty": 1,
+        "chance": 1
+      },
+      {
+        "source": "alien_shieldbearer",
+        "levelBasis": "village",
+        "minLevel": 50,
+        "maxLevel": 74,
+        "qty": 2,
+        "chance": 1
+      },
+      {
+        "source": "alien_shieldbearer",
+        "levelBasis": "village",
+        "minLevel": 75,
+        "maxLevel": null,
+        "qty": 3,
+        "chance": 1
+      },
+      {
+        "source": "alien_sapper",
+        "levelBasis": "village",
+        "minLevel": 35,
+        "maxLevel": 49,
+        "qty": 1,
+        "chance": 1
+      },
+      {
+        "source": "alien_sapper",
+        "levelBasis": "village",
+        "minLevel": 50,
+        "maxLevel": 74,
+        "qty": 2,
+        "chance": 1
+      },
+      {
+        "source": "alien_sapper",
+        "levelBasis": "village",
+        "minLevel": 75,
+        "maxLevel": null,
+        "qty": 3,
+        "chance": 1
+      },
+      {
+        "source": "alien_seeder",
+        "levelBasis": "village",
+        "minLevel": 35,
+        "maxLevel": 49,
+        "qty": 1,
+        "chance": 1
+      },
+      {
+        "source": "alien_seeder",
+        "levelBasis": "village",
+        "minLevel": 50,
+        "maxLevel": 74,
+        "qty": 2,
+        "chance": 1
+      },
+      {
+        "source": "alien_seeder",
+        "levelBasis": "village",
+        "minLevel": 75,
+        "maxLevel": null,
+        "qty": 3,
+        "chance": 1
+      },
+      {
+        "source": "alien_brood_mother",
+        "levelBasis": "village",
+        "minLevel": 35,
+        "maxLevel": 49,
+        "qty": 3,
+        "chance": 1
+      },
+      {
+        "source": "alien_brood_mother",
+        "levelBasis": "village",
+        "minLevel": 50,
+        "maxLevel": 74,
+        "qty": 5,
+        "chance": 1
+      },
+      {
+        "source": "alien_brood_mother",
+        "levelBasis": "village",
+        "minLevel": 75,
+        "maxLevel": null,
+        "qty": 8,
+        "chance": 1
+      },
+      {
+        "source": "alien_armored_colossus",
+        "levelBasis": "village",
+        "minLevel": 35,
+        "maxLevel": 49,
+        "qty": 3,
+        "chance": 1
+      },
+      {
+        "source": "alien_armored_colossus",
+        "levelBasis": "village",
+        "minLevel": 50,
+        "maxLevel": 74,
+        "qty": 5,
+        "chance": 1
+      },
+      {
+        "source": "alien_armored_colossus",
+        "levelBasis": "village",
+        "minLevel": 75,
+        "maxLevel": null,
+        "qty": 8,
+        "chance": 1
+      },
+      {
+        "source": "alien_void_weaver",
+        "levelBasis": "village",
+        "minLevel": 35,
+        "maxLevel": 49,
+        "qty": 3,
+        "chance": 1
+      },
+      {
+        "source": "alien_void_weaver",
+        "levelBasis": "village",
+        "minLevel": 50,
+        "maxLevel": 74,
+        "qty": 5,
+        "chance": 1
+      },
+      {
+        "source": "alien_void_weaver",
+        "levelBasis": "village",
+        "minLevel": 75,
+        "maxLevel": null,
+        "qty": 8,
+        "chance": 1
+      },
+      {
+        "source": "alien_queen",
+        "levelBasis": "village",
+        "minLevel": 35,
+        "maxLevel": 49,
+        "qty": 3,
+        "chance": 1
+      },
+      {
+        "source": "alien_queen",
+        "levelBasis": "village",
+        "minLevel": 50,
+        "maxLevel": 74,
+        "qty": 5,
+        "chance": 1
+      },
+      {
+        "source": "alien_queen",
+        "levelBasis": "village",
+        "minLevel": 75,
+        "maxLevel": null,
+        "qty": 8,
+        "chance": 1
+      }
+    ],
+    "provisional": true
+  }
+]

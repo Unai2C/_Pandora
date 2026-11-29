@@ -1,0 +1,713 @@
+[
+  {
+    "id": "craft_camera",
+    "station": "workbench",
+    "inputs": [
+      {
+        "item": "common_shell",
+        "qty": 2
+      },
+      {
+        "item": "common_circuit",
+        "qty": 1
+      }
+    ],
+    "output": {
+      "item": "camera",
+      "qty": 1
+    },
+    "seconds": 5,
+    "unlock": 1,
+    "provisional": true
+  },
+  {
+    "id": "craft_shovel",
+    "station": "workbench",
+    "inputs": [
+      {
+        "item": "common_shell",
+        "qty": 3
+      },
+      {
+        "item": "common_coil",
+        "qty": 1
+      }
+    ],
+    "output": {
+      "item": "shovel",
+      "qty": 1
+    },
+    "seconds": 5,
+    "unlock": 1,
+    "provisional": true
+  },
+  {
+    "id": "craft_metal_detector",
+    "station": "workbench",
+    "inputs": [
+      {
+        "item": "common_coil",
+        "qty": 3
+      },
+      {
+        "item": "common_circuit",
+        "qty": 2
+      }
+    ],
+    "output": {
+      "item": "metal_detector",
+      "qty": 1
+    },
+    "seconds": 8,
+    "unlock": 5,
+    "provisional": true
+  },
+  {
+    "id": "craft_assembly_hammer",
+    "station": "workbench",
+    "inputs": [
+      {
+        "item": "common_shell",
+        "qty": 4
+      },
+      {
+        "item": "common_core",
+        "qty": 1
+      }
+    ],
+    "output": {
+      "item": "assembly_hammer",
+      "qty": 1
+    },
+    "seconds": 6,
+    "unlock": 5,
+    "provisional": true
+  },
+  {
+    "id": "craft_saw",
+    "station": "workbench",
+    "inputs": [
+      {
+        "item": "rare_shell",
+        "qty": 2
+      },
+      {
+        "item": "common_coil",
+        "qty": 2
+      }
+    ],
+    "output": {
+      "item": "saw",
+      "qty": 1
+    },
+    "seconds": 8,
+    "unlock": 10,
+    "provisional": true
+  },
+  {
+    "id": "craft_repair_wrench",
+    "station": "workbench",
+    "inputs": [
+      {
+        "item": "rare_shell",
+        "qty": 2
+      },
+      {
+        "item": "common_circuit",
+        "qty": 2
+      }
+    ],
+    "output": {
+      "item": "repair_wrench",
+      "qty": 1
+    },
+    "seconds": 8,
+    "unlock": 10,
+    "provisional": true
+  },
+  {
+    "id": "craft_welding_torch",
+    "station": "workbench",
+    "inputs": [
+      {
+        "item": "rare_core",
+        "qty": 1
+      },
+      {
+        "item": "rare_coil",
+        "qty": 2
+      },
+      {
+        "item": "common_shell",
+        "qty": 2
+      }
+    ],
+    "output": {
+      "item": "welding_torch",
+      "qty": 1
+    },
+    "seconds": 10,
+    "unlock": 20,
+    "provisional": true
+  },
+  {
+    "id": "craft_drill",
+    "station": "workbench",
+    "inputs": [
+      {
+        "item": "rare_shell",
+        "qty": 3
+      },
+      {
+        "item": "rare_core",
+        "qty": 1
+      },
+      {
+        "item": "rare_coil",
+        "qty": 2
+      }
+    ],
+    "output": {
+      "item": "drill",
+      "qty": 1
+    },
+    "seconds": 12,
+    "unlock": 20,
+    "provisional": true
+  },
+  {
+    "id": "craft_scanner",
+    "station": "workbench",
+    "inputs": [
+      {
+        "item": "common_circuit",
+        "qty": 3
+      },
+      {
+        "item": "common_core",
+        "qty": 1
+      }
+    ],
+    "output": {
+      "item": "scanner",
+      "qty": 1
+    },
+    "seconds": 8,
+    "unlock": 5,
+    "provisional": true
+  },
+  {
+    "id": "craft_resonance_spear",
+    "station": "workbench",
+    "inputs": [
+      {
+        "item": "rare_shell",
+        "qty": 3
+      },
+      {
+        "item": "common_coil",
+        "qty": 2
+      },
+      {
+        "item": "blue_quartz",
+        "qty": 1
+      },
+      {
+        "item": "alien_chitin",
+        "qty": 2
+      }
+    ],
+    "output": {
+      "item": "resonance_spear",
+      "qty": 1
+    },
+    "seconds": 10,
+    "unlock": 10,
+    "provisional": true
+  },
+  {
+    "id": "craft_pulse_projector",
+    "station": "workbench",
+    "inputs": [
+      {
+        "item": "rare_core",
+        "qty": 2
+      },
+      {
+        "item": "rare_circuit",
+        "qty": 2
+      },
+      {
+        "item": "star_iron",
+        "qty": 2
+      }
+    ],
+    "output": {
+      "item": "pulse_projector",
+      "qty": 1
+    },
+    "seconds": 15,
+    "unlock": 20,
+    "provisional": true
+  },
+  {
+    "id": "craft_runic_sword",
+    "station": "workbench",
+    "inputs": [
+      {
+        "item": "epic_shell",
+        "qty": 3
+      },
+      {
+        "item": "epic_core",
+        "qty": 1
+      },
+      {
+        "item": "ancient_wood",
+        "qty": 2
+      }
+    ],
+    "output": {
+      "item": "runic_sword",
+      "qty": 1
+    },
+    "seconds": 20,
+    "unlock": 35,
+    "provisional": true
+  },
+  {
+    "id": "craft_rune_fire",
+    "station": "workbench",
+    "inputs": [
+      {
+        "item": "common_core",
+        "qty": 1
+      },
+      {
+        "item": "common_circuit",
+        "qty": 2
+      }
+    ],
+    "output": {
+      "item": "rune_fire",
+      "qty": 1
+    },
+    "seconds": 8,
+    "unlock": 1,
+    "provisional": true
+  },
+  {
+    "id": "craft_rune_ice",
+    "station": "workbench",
+    "inputs": [
+      {
+        "item": "common_coil",
+        "qty": 2
+      },
+      {
+        "item": "common_circuit",
+        "qty": 1
+      }
+    ],
+    "output": {
+      "item": "rune_ice",
+      "qty": 1
+    },
+    "seconds": 8,
+    "unlock": 1,
+    "provisional": true
+  },
+  {
+    "id": "craft_rune_lightning",
+    "station": "workbench",
+    "inputs": [
+      {
+        "item": "rare_core",
+        "qty": 1
+      },
+      {
+        "item": "rare_coil",
+        "qty": 2
+      }
+    ],
+    "output": {
+      "item": "rune_lightning",
+      "qty": 1
+    },
+    "seconds": 12,
+    "unlock": 10,
+    "provisional": true
+  },
+  {
+    "id": "craft_rune_healing",
+    "station": "workbench",
+    "inputs": [
+      {
+        "item": "common_core",
+        "qty": 1
+      },
+      {
+        "item": "common_shell",
+        "qty": 2
+      }
+    ],
+    "output": {
+      "item": "rune_healing",
+      "qty": 1
+    },
+    "seconds": 8,
+    "unlock": 1,
+    "provisional": true
+  },
+  {
+    "id": "craft_rune_shield",
+    "station": "workbench",
+    "inputs": [
+      {
+        "item": "rare_shell",
+        "qty": 2
+      },
+      {
+        "item": "common_core",
+        "qty": 2
+      }
+    ],
+    "output": {
+      "item": "rune_shield",
+      "qty": 1
+    },
+    "seconds": 12,
+    "unlock": 10,
+    "provisional": true
+  },
+  {
+    "id": "craft_rune_speed",
+    "station": "workbench",
+    "inputs": [
+      {
+        "item": "common_coil",
+        "qty": 2
+      },
+      {
+        "item": "common_core",
+        "qty": 1
+      }
+    ],
+    "output": {
+      "item": "rune_speed",
+      "qty": 1
+    },
+    "seconds": 8,
+    "unlock": 1,
+    "provisional": true
+  },
+  {
+    "id": "craft_rune_jump",
+    "station": "workbench",
+    "inputs": [
+      {
+        "item": "rare_coil",
+        "qty": 2
+      },
+      {
+        "item": "common_shell",
+        "qty": 2
+      }
+    ],
+    "output": {
+      "item": "rune_jump",
+      "qty": 1
+    },
+    "seconds": 12,
+    "unlock": 10,
+    "provisional": true
+  },
+  {
+    "id": "craft_rune_strength",
+    "station": "workbench",
+    "inputs": [
+      {
+        "item": "common_shell",
+        "qty": 2
+      },
+      {
+        "item": "common_circuit",
+        "qty": 2
+      }
+    ],
+    "output": {
+      "item": "rune_strength",
+      "qty": 1
+    },
+    "seconds": 8,
+    "unlock": 1,
+    "provisional": true
+  },
+  {
+    "id": "craft_rune_attraction",
+    "station": "workbench",
+    "inputs": [
+      {
+        "item": "rare_coil",
+        "qty": 2
+      },
+      {
+        "item": "common_circuit",
+        "qty": 2
+      }
+    ],
+    "output": {
+      "item": "rune_attraction",
+      "qty": 1
+    },
+    "seconds": 12,
+    "unlock": 10,
+    "provisional": true
+  },
+  {
+    "id": "craft_rune_detection",
+    "station": "workbench",
+    "inputs": [
+      {
+        "item": "rare_circuit",
+        "qty": 2
+      },
+      {
+        "item": "common_core",
+        "qty": 2
+      }
+    ],
+    "output": {
+      "item": "rune_detection",
+      "qty": 1
+    },
+    "seconds": 12,
+    "unlock": 10,
+    "provisional": true
+  },
+  {
+    "id": "craft_rune_impact",
+    "station": "workbench",
+    "inputs": [
+      {
+        "item": "epic_core",
+        "qty": 1
+      },
+      {
+        "item": "epic_shell",
+        "qty": 2
+      }
+    ],
+    "output": {
+      "item": "rune_impact",
+      "qty": 1
+    },
+    "seconds": 18,
+    "unlock": 35,
+    "provisional": true
+  },
+  {
+    "id": "salvage_rare_shell",
+    "station": "workbench",
+    "inputs": [
+      {
+        "item": "rare_shell",
+        "qty": 1
+      }
+    ],
+    "output": {
+      "item": "common_shell",
+      "qty": 2
+    },
+    "seconds": 3,
+    "unlock": null,
+    "provisional": true
+  },
+  {
+    "id": "salvage_epic_shell",
+    "station": "workbench",
+    "inputs": [
+      {
+        "item": "epic_shell",
+        "qty": 1
+      }
+    ],
+    "output": {
+      "item": "rare_shell",
+      "qty": 2
+    },
+    "seconds": 3,
+    "unlock": null,
+    "provisional": true
+  },
+  {
+    "id": "salvage_legendary_shell",
+    "station": "workbench",
+    "inputs": [
+      {
+        "item": "legendary_shell",
+        "qty": 1
+      }
+    ],
+    "output": {
+      "item": "epic_shell",
+      "qty": 2
+    },
+    "seconds": 3,
+    "unlock": null,
+    "provisional": true
+  },
+  {
+    "id": "salvage_rare_circuit",
+    "station": "workbench",
+    "inputs": [
+      {
+        "item": "rare_circuit",
+        "qty": 1
+      }
+    ],
+    "output": {
+      "item": "common_circuit",
+      "qty": 2
+    },
+    "seconds": 3,
+    "unlock": null,
+    "provisional": true
+  },
+  {
+    "id": "salvage_epic_circuit",
+    "station": "workbench",
+    "inputs": [
+      {
+        "item": "epic_circuit",
+        "qty": 1
+      }
+    ],
+    "output": {
+      "item": "rare_circuit",
+      "qty": 2
+    },
+    "seconds": 3,
+    "unlock": null,
+    "provisional": true
+  },
+  {
+    "id": "salvage_legendary_circuit",
+    "station": "workbench",
+    "inputs": [
+      {
+        "item": "legendary_circuit",
+        "qty": 1
+      }
+    ],
+    "output": {
+      "item": "epic_circuit",
+      "qty": 2
+    },
+    "seconds": 3,
+    "unlock": null,
+    "provisional": true
+  },
+  {
+    "id": "salvage_rare_coil",
+    "station": "workbench",
+    "inputs": [
+      {
+        "item": "rare_coil",
+        "qty": 1
+      }
+    ],
+    "output": {
+      "item": "common_coil",
+      "qty": 2
+    },
+    "seconds": 3,
+    "unlock": null,
+    "provisional": true
+  },
+  {
+    "id": "salvage_epic_coil",
+    "station": "workbench",
+    "inputs": [
+      {
+        "item": "epic_coil",
+        "qty": 1
+      }
+    ],
+    "output": {
+      "item": "rare_coil",
+      "qty": 2
+    },
+    "seconds": 3,
+    "unlock": null,
+    "provisional": true
+  },
+  {
+    "id": "salvage_legendary_coil",
+    "station": "workbench",
+    "inputs": [
+      {
+        "item": "legendary_coil",
+        "qty": 1
+      }
+    ],
+    "output": {
+      "item": "epic_coil",
+      "qty": 2
+    },
+    "seconds": 3,
+    "unlock": null,
+    "provisional": true
+  },
+  {
+    "id": "salvage_rare_core",
+    "station": "workbench",
+    "inputs": [
+      {
+        "item": "rare_core",
+        "qty": 1
+      }
+    ],
+    "output": {
+      "item": "common_core",
+      "qty": 2
+    },
+    "seconds": 3,
+    "unlock": null,
+    "provisional": true
+  },
+  {
+    "id": "salvage_epic_core",
+    "station": "workbench",
+    "inputs": [
+      {
+        "item": "epic_core",
+        "qty": 1
+      }
+    ],
+    "output": {
+      "item": "rare_core",
+      "qty": 2
+    },
+    "seconds": 3,
+    "unlock": null,
+    "provisional": true
+  },
+  {
+    "id": "salvage_legendary_core",
+    "station": "workbench",
+    "inputs": [
+      {
+        "item": "legendary_core",
+        "qty": 1
+      }
+    ],
+    "output": {
+      "item": "epic_core",
+      "qty": 2
+    },
+    "seconds": 3,
+    "unlock": null,
+    "provisional": true
+  }
+]
