@@ -12,7 +12,7 @@ import { renderStartMenu } from './startMenu'
 import { dismissVillageMilestone, getVillageMilestone } from './villageMilestone'
 import { getRecoveryMessage } from './animatedEffects'
 import { getTutorialCinematic, continueTutorialCinematic } from './tutorialCinematics'
-import { playInteractionSound } from './audio'
+import { isMusicOn, playInteractionSound, toggleMusic } from './audio'
 import { isArrivalScreen, isGoingToGuide, getIntroFade, isIntroTitle, isIntroStarting, startIntroGame, restartIntro, skipTutorial, canSkipTutorial, isInTutorial, finishIntro, getIntroCaption, getTutorialInstruction, getTutorialStage, isIntroActive, isIntroRunning } from './tutorial'
 import { toolUnlocked } from './shared/tutorial'
 import { isVillageGuideOpen, setVillageGuideOpen, subscribeVillageGuide } from './villageGuide'
@@ -21,7 +21,10 @@ import { getAttackStyle, toggleAttackStyle, playPunchAnimation, getAvatarAnimati
 import { UiCanvasInformation, engine } from '@dcl/sdk/ecs'
 import { Color4 } from '@dcl/sdk/math'
 import ReactEcs, { ReactEcsRenderer, UiEntity, Label } from '@dcl/sdk/react-ecs'
-import { getCommunityFeed, getGatherProgress, getHorde, getMessage, getPlayer, getVillage, subscribe, testStartHorde, testVillageLevelUp } from './gameState'
+import { getCommunityFeed, getGatherProgress, getHorde, getMessage, getPlayer, getVillage, subscribe, testEndHorde, testStartHorde, testVillageLevelUp } from './gameState'
+import { getCinematicOverlay } from './cinematicDirector'
+import { renderCinematicFade, renderCinematicOverlay } from './cinematicUI'
+import { playBirdsCinematic, playZoomOutCinematic } from './demoCinematics'
 import { isMobile } from './platform'
 import { TEST_TOOLS } from './shared/testTools'
 import { continueAfterDeath, getDeathScreen } from './playerDeath'
@@ -82,6 +85,18 @@ function menuButton(text: string, action: () => void, width: number, compact: bo
   </UiEntity>
 }
 
+// A TEST MODE button in the column under the hero panel.
+function testButton(label: string, top: number, right: number, width: number, height: number, color: ReturnType<typeof Color4.create>, action: () => void) {
+  return <UiEntity key={label} uiTransform={{ positionType: 'absolute', position: { top, right }, width, height, padding: 1, alignItems: 'center', justifyContent: 'center' }} uiBackground={{ color: HUD_EDGE }} onMouseDown={action}>
+    <UiEntity uiTransform={{ width: '100%', height: '100%', alignItems: 'center', justifyContent: 'center' }} uiBackground={{ color: HUD_INK }}>
+      <Label value={label} fontSize={13} textAlign="middle-center" color={color} uiTransform={{ width: '100%', height: '100%' }} />
+    </UiEntity>
+  </UiEntity>
+}
+const restartIntroButton = () => <UiEntity uiTransform={{ positionType: 'absolute', position: { top: 18, right: 18 }, width: 174, height: 36, alignItems: 'center', justifyContent: 'center' }} uiBackground={{ color: HUD_INK }} onMouseDown={() => { void restartIntro().catch(error => console.error('[Pandora] Restart intro failed:', error)) }}>
+  <Label value="RESTART INTRO" fontSize={14} color={Color4.White()} />
+</UiEntity>
+
 let revision = 0
 subscribe(() => { revision++ })
 subscribeVillageGuide(() => { revision++ })
@@ -107,6 +122,8 @@ export function setupPandoraUI() {
       </UiEntity>
       <UiEntity uiTransform={{ positionType: 'absolute', position: { top: 0, left: 0 }, width: '100%', height: '100%' }} uiBackground={{ color: Color4.create(0,0,0,briefing.fade) }} />
     </UiEntity>
+    // A keyframed cinematic hides the gameplay HUD; Reset stays reachable in TEST MODE.
+    if (getCinematicOverlay().active) return renderCinematicOverlay(screenWidth, screenHeight, TEST_TOOLS ? restartIntroButton() : null)
     if (isArrivalScreen()) {
       const alpha = getIntroFade()
       return <UiEntity uiTransform={{ width: '100%', height: '100%', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }} uiBackground={{ color: Color4.create(0, 0, 0, alpha) }}>
@@ -180,30 +197,22 @@ export function setupPandoraUI() {
     return (
       <UiEntity uiTransform={{ width: '100%', height: '100%' }}>
         {TEST_TOOLS ? <UiEntity uiTransform={{ width: '100%', height: '100%', positionType: 'absolute' }}>
-        <UiEntity uiTransform={{ positionType: 'absolute', position: { top: 18, right: 18 }, width: 174, height: 36, alignItems: 'center', justifyContent: 'center' }} uiBackground={{ color: HUD_INK }} onMouseDown={() => { void restartIntro().catch(error => console.error('[Pandora] Restart intro failed:', error)) }}>
-          <Label value="RESTART INTRO" fontSize={14} color={Color4.White()} />
-        </UiEntity>
+        {restartIntroButton()}
         {canSkipTutorial() && !getTutorialCinematic().active ? <UiEntity uiTransform={{ positionType: 'absolute', position: { top: 18, right: 200 }, width: 174, height: 36, alignItems: 'center', justifyContent: 'center' }} uiBackground={{ color: HUD_INK }} onMouseDown={() => { void skipTutorial().catch(error => console.error('[Pandora] Skip tutorial failed:', error)) }}>
           <Label value="SKIP TUTORIAL" fontSize={14} color={Color4.White()} />
         </UiEntity> : null}
-        <UiEntity uiTransform={{ positionType: 'absolute', position: { top: S(306, 194, 176), right: sidePanelRight }, width: S(210, 210, 170), height: S(36, 36, 26), padding: 1, alignItems: 'center', justifyContent: 'center' }} uiBackground={{ color: HUD_EDGE }} onMouseDown={testVillageLevelUp}>
-          <UiEntity uiTransform={{ width: '100%', height: '100%', alignItems: 'center', justifyContent: 'center' }} uiBackground={{ color: HUD_INK }}>
-            <Label value={'TEST · LEVEL UP VILLAGE'} fontSize={13} textAlign="middle-center" color={Color4.create(1, .88, .6, 1)} uiTransform={{ width: '100%', height: '100%' }} />
-          </UiEntity>
-        </UiEntity>
-        <UiEntity uiTransform={{ positionType: 'absolute', position: { top: S(350, 238, 208), right: sidePanelRight }, width: S(210, 210, 170), height: S(36, 36, 26), padding: 1, alignItems: 'center', justifyContent: 'center' }} uiBackground={{ color: HUD_EDGE }} onMouseDown={() => { playInteractionSound(); testStartHorde() }}>
-          <UiEntity uiTransform={{ width: '100%', height: '100%', alignItems: 'center', justifyContent: 'center' }} uiBackground={{ color: HUD_INK }}>
-            <Label value="TEST · START ZENO HORDE" fontSize={13} textAlign="middle-center" color={Color4.create(1, .7, .6, 1)} uiTransform={{ width: '100%', height: '100%' }} />
-          </UiEntity>
-        </UiEntity>
-        <UiEntity uiTransform={{ positionType: 'absolute', position: { top: S(394, 282, 240), right: sidePanelRight }, width: S(210, 210, 170), height: S(36, 36, 26), padding: 1, alignItems: 'center', justifyContent: 'center' }} uiBackground={{ color: HUD_EDGE }} onMouseDown={() => { playInteractionSound(); testStartHorde(true) }}>
-          <UiEntity uiTransform={{ width: '100%', height: '100%', alignItems: 'center', justifyContent: 'center' }} uiBackground={{ color: HUD_INK }}>
-            <Label value="TEST · ZENO WARLORD" fontSize={13} textAlign="middle-center" color={Color4.create(1, .7, .6, 1)} uiTransform={{ width: '100%', height: '100%' }} />
-          </UiEntity>
-        </UiEntity>
+        {[
+          { label: 'TEST · LEVEL UP VILLAGE', color: Color4.create(1, .88, .6, 1), action: testVillageLevelUp },
+          { label: 'TEST · START ZENO HORDE', color: Color4.create(1, .7, .6, 1), action: () => { playInteractionSound(); testStartHorde() } },
+          { label: 'TEST · ZENO WARLORD', color: Color4.create(1, .7, .6, 1), action: () => { playInteractionSound(); testStartHorde(true) } },
+          { label: 'TEST · END ZENO HORDE', color: Color4.create(1, .7, .6, 1), action: () => { playInteractionSound(); testEndHorde() } },
+          { label: 'TEST · BIRDS CINEMATIC', color: Color4.create(.6, 1, .9, 1), action: () => { playInteractionSound(); playBirdsCinematic() } },
+          { label: 'TEST · PLAYER ZOOM OUT', color: Color4.create(.6, 1, .9, 1), action: () => { playInteractionSound(); playZoomOutCinematic() } },
+          { label: isMusicOn() ? 'MUSIC · ON' : 'MUSIC · OFF', color: isMusicOn() ? Color4.create(.85, .9, 1, 1) : Color4.create(.55, .6, .7, 1), action: () => { playInteractionSound(); toggleMusic() } }
+        ].map((button, index) => testButton(button.label, S(306, 194, 176) + index * S(44, 44, 32), sidePanelRight, S(210, 210, 170), S(36, 36, 26), button.color, button.action))}
         </UiEntity> : null}
         {/* Community feed: what other explorers do, under the hero panel, newest at the bottom, fading out. */}
-        <UiEntity uiTransform={{ positionType: 'absolute', position: { top: S(306, 194, 176) + (TEST_TOOLS ? S(88, 88, 64) : 0), right: sidePanelRight }, width: resourcePanelWidth, flexDirection: 'column', alignItems: 'flex-end' }}>
+        <UiEntity uiTransform={{ positionType: 'absolute', position: { top: S(306, 194, 176) + (TEST_TOOLS ? S(308, 308, 224) : 0), right: sidePanelRight }, width: resourcePanelWidth, flexDirection: 'column', alignItems: 'flex-end' }}>
           {getTutorialStage() < 6 || getTrainingStep() ? null : getCommunityFeed().map((line, index) => <UiEntity key={`feed-${index}-${line.text}`} uiTransform={{ height: S(35, 28, 21), margin: { bottom: 3 }, padding: { left: 8, right: 8 }, alignItems: 'center', maxWidth: '100%' }} uiBackground={{ color: Color4.create(0.02, 0.04, 0.07, 0.72 * line.alpha) }}>
             <Label value={line.text} fontSize={S(19.5, 15, 11.5)} textAlign="middle-right" color={Color4.create(0.86, 0.95, 1, line.alpha)} uiTransform={{ height: '100%' }} />
           </UiEntity>)}
@@ -330,6 +339,7 @@ export function setupPandoraUI() {
             </UiEntity>
           </UiEntity> : null}
         </UiEntity> : null}
+        {renderCinematicFade()}
       </UiEntity>
     )
   })

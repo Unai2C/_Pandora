@@ -66,3 +66,28 @@ test('a started clip drops currentTime after its first frame, so later volume up
  for(let i=0;i<30;i++)h.tick(.016)
  assert.equal(writes,0);assert.equal(music.volume,before)
 })
+
+test('the music button fades the playlist out and back in without restarting it',()=>{
+ const h=harness();h.audio.playGameMusic();h.tick(.8);for(let i=0;i<20;i++)h.tick(.1)
+ const track=[...h.sources.values()].find(v=>v.playing&&v.audioClipUrl.includes('Pangea_')),volume=track.volume
+ assert.equal(h.audio.isMusicOn(),true);h.audio.toggleMusic();assert.equal(h.audio.isMusicOn(),false)
+ for(let i=0;i<30;i++)h.tick(.1)
+ assert.ok(track.volume<.01,'silent');assert.equal(track.playing,true,'still running')
+ h.audio.toggleMusic();for(let i=0;i<30;i++)h.tick(.1)
+ assert.ok(Math.abs(track.volume-volume)<.02,'back to its volume');assert.equal(h.audio.isMusicOn(),true)
+})
+
+test('the Zeno battle music loops while a horde is on, fades the playlist under it, hands back after and obeys the music switch',()=>{
+ const h=harness(),{mp3Seconds}=require('../scripts/audit-audio.cjs'),{HORDE_TRACK}=(()=>{const e={};vm.runInNewContext(ts.transpileModule(fs.readFileSync('src/shared/musicTracks.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText,{exports:e});return e})()
+ assert.ok(fs.existsSync(HORDE_TRACK.src));assert.equal(HORDE_TRACK.seconds,mp3Seconds(HORDE_TRACK.src))
+ h.audio.playGameMusic();for(let i=0;i<20;i++)h.tick(.1)
+ const playlist=[...h.sources.values()].find(v=>v.playing&&v.audioClipUrl.includes('Pangea_')),calm=playlist.volume
+ h.audio.setHordeMusic(true);for(let i=0;i<20;i++)h.tick(.1)
+ const battle=[...h.sources.values()].find(v=>v.audioClipUrl===HORDE_TRACK.src)
+ assert.equal(battle.playing,true);assert.equal(battle.loop,true);assert.ok(battle.volume>.45,'battle at full volume')
+ assert.ok(playlist.volume<.01&&playlist.playing,'playlist silent underneath, still running')
+ h.audio.setHordeMusic(true);assert.equal([...h.sources.values()].filter(v=>v.audioClipUrl===HORDE_TRACK.src).length,1,'no second start')
+ h.audio.toggleMusic();for(let i=0;i<20;i++)h.tick(.1);assert.ok(battle.volume<.01,'music switch silences it');h.audio.toggleMusic()
+ h.audio.setHordeMusic(false);for(let i=0;i<20;i++)h.tick(.1)
+ assert.equal(battle.playing,false);assert.equal(h.audio.isHordeMusicPlaying(),false);assert.ok(Math.abs(playlist.volume-calm)<.02,'playlist back')
+})

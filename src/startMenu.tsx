@@ -1,7 +1,7 @@
 import ReactEcs, { UiEntity, Label } from '@dcl/sdk/react-ecs'
 import { Color4 } from '@dcl/sdk/math'
 import { isIntroControls, getStartLabel, showIntroControls, startIntroGame } from './tutorial'
-import { playInteractionSound } from './audio'
+import { isMusicOn, playInteractionSound, toggleMusic } from './audio'
 import { isMobile } from './platform'
 const image='assets/images/ui-rpg/controls-gameplay.jpg'
 const ink=Color4.create(.015,.03,.05,.94),gold=Color4.create(1,.85,.5,1),white=Color4.White()
@@ -10,10 +10,10 @@ export function renderStartMenu(w:number,h:number){
  // On phones the Explorer's touch controls cover the lower corners, so the menu sits centred in the upper part of the
  // screen (everything above 70% of the height) instead of to the left or low down.
  const mobile=isMobile(),wide=!mobile&&w>=900&&w/h>=1.25,menuCenter=wide?w*.235:w/2
- const menuWidth=mobile?Math.min(360,w*.42,h*.5):Math.min(520,w*(wide?.38:.84),h*.65),titleHeight=menuWidth*.5
+ const menuWidth=mobile?Math.min(360,w*.42,h*.46):Math.min(520,w*(wide?.38:.84),h*.65),titleHeight=menuWidth*.5
  const buttonHeight=mobile?Math.max(34,Math.min(44,h*.075)):Math.max(38,Math.min(56,h*.085)),buttonWidth=mobile?Math.min(240,w*.3):Math.min(300,w-40)
- const menuTop=mobile?Math.max(8,h*.04):Math.max(12,(h-(titleHeight+112+buttonHeight*2))/2)
- const gap=mobile?8:12,captionY=menuTop+titleHeight+8,startY=captionY+(mobile?40:56),controlsY=startY+buttonHeight+gap,hintY=controlsY+buttonHeight+gap
+ const menuTop=mobile?Math.max(8,h*.04):Math.max(12,(h-(titleHeight+112+buttonHeight*3))/2)
+ const gap=mobile?8:12,captionY=menuTop+titleHeight+8,startY=captionY+(mobile?40:56),controlsY=startY+buttonHeight+gap,musicY=controlsY+buttonHeight+gap,hintY=musicY+buttonHeight+gap
  const artWidth=Math.max(w,h*1672/941),artHeight=artWidth*941/1672
  const button=(text:string,y:number,action:()=>void,cx=w/2)=> <UiEntity uiTransform={{positionType:'absolute',position:{left:cx-buttonWidth/2,top:y},width:buttonWidth,height:buttonHeight,justifyContent:'center',alignItems:'center',borderWidth:1,borderColor:gold}} uiBackground={{color:ink}} onMouseDown={()=>{playInteractionSound();action()}}><Label value={text} fontSize={23} textAlign="middle-center" color={gold} uiTransform={{width:'100%',height:'100%'}} /></UiEntity>
  const callout=(id:number,title:string,body:string,x:number,y:number,cw:number,ch:number)=> <UiEntity key={'help-'+id} uiTransform={{positionType:'absolute',position:{left:x*fw,top:y*fh},width:cw*fw,height:ch*fh,padding:10,flexDirection:'column',borderWidth:1,borderColor:gold}} uiBackground={{color:ink}}><Label value={id+' · '+title} fontSize={font+1} textAlign="middle-left" color={gold} uiTransform={{width:'100%',height:font*1.8,flexShrink:0}} /><Label value={body} fontSize={font} textAlign="top-left" textWrap="wrap" color={white} uiTransform={{width:'100%',flexGrow:1}} /></UiEntity>
@@ -39,6 +39,7 @@ export function renderStartMenu(w:number,h:number){
    <Label value="REBUILD NOVATERRA · TOGETHER" fontSize={Math.max(14,Math.min(22,menuWidth/19))} textAlign="middle-center" color={white} uiTransform={{positionType:'absolute',position:{left:menuCenter-menuWidth/2,top:captionY},width:menuWidth,height:32}} />
    {button(getStartLabel(),startY,()=>{void startIntroGame()},menuCenter)}
    {button('CONTROLS',controlsY,()=>showIntroControls(true),menuCenter)}
+   {button(isMusicOn()?'MUSIC · ON':'MUSIC · OFF',musicY,toggleMusic,menuCenter)}
    <Label value="E · START GAME" fontSize={16} textAlign="middle-center" color={gold} uiTransform={{positionType:'absolute',position:{left:menuCenter-menuWidth/2,top:hintY},width:menuWidth,height:24}} />
   </UiEntity>}
  </UiEntity>

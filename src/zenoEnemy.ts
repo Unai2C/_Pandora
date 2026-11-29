@@ -1,6 +1,6 @@
 import { Animator, Billboard, BillboardMode, ColliderLayer, engine, Entity, GltfContainer, InputAction, Material, MeshRenderer, pointerEventsSystem, Transform } from '@dcl/sdk/ecs'
 import { Color4, Quaternion, Vector3 } from '@dcl/sdk/math'
-import { playActionSound } from './audio'
+import { playActionSound, setHordeMusic } from './audio'
 import { attackEnemy, EnemyProgress, getEnemies, getHorde, getPlayer } from './gameState'
 import { spawnImpact } from './impactEffects'
 import { playerAttackRange } from './shared/testEnemy'
@@ -52,6 +52,8 @@ function createSlots() {
 
 export function setupZenoEnemies() {
   engine.addSystem(dt => {
+    // The battle music plays for as long as the horde is on the field, for those who face it.
+    setHordeMusic(getPlayer().tutorialStage >= 6 && getHorde().phase === 'active')
     // An explorer still in the tutorial plays apart from the hordes: no Zeno are shown to them.
     if (getPlayer().tutorialStage < 6) { for (const slot of slots) if (slot.id) release(slot); return }
     if (!created) {

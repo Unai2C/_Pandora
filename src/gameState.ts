@@ -289,6 +289,8 @@ export function scanForAgents() { void room.send('scanRequest', { requested: tru
 
 // Testing control: the next horde (optionally with the Warlord, even for one explorer) lands now (only if someone has finished the tutorial); the server ignores it when TEST_TOOLS is off.
 export function testStartHorde(boss = false) { void room.send('testHordeRequest', { requested: true, boss }).catch(error => console.error('[Pandora] Test horde failed:', error)) }
+// Testing control: the server ends the horde in progress (or calls off the one announced) and answers when there is none.
+export function testEndHorde() { void room.send('testEndHordeRequest', { requested: true }).catch(error => console.error('[Pandora] Test end horde failed:', error)) }
 
 // Temporary shared-village test control; the server performs the real level transition.
 export function testVillageLevelUp() {

@@ -1089,6 +1089,17 @@ export function setupPandoraServer() {
     horde.forceBoss = data.boss
     feedback(context.from, data.boss ? 'Test: the Zeno Warlord is landing now.' : 'Test: a Zeno horde is landing now.')
   })
+  // Testing control: the horde in progress ends through endHorde, the same path a victory takes, with the result banner
+  // but no defence reward (nobody earned it). Zeno still behind the portal go with the rest; a horde only announced (the
+  // warning) is called off and the normal interval starts again. With no horde at all nothing changes.
+  room.onMessage('testEndHordeRequest', (data, context) => {
+    if (!TEST_TOOLS || !data.requested || !context || !validAddress(context.from)) return
+    if (horde.phase === 'idle') { feedback(context.from, 'Test: there is no Zeno horde to end.'); return }
+    const active = horde.phase === 'active', now = Date.now()
+    removeAllZeno(); endHorde(now, HORDE.intervalMs)
+    if (active) { void room.send('hordeResult', { victory: true }); communityEvent('Test: the Zeno horde was ended.') }
+    feedback(context.from, active ? 'Test: the Zeno horde has ended.' : 'Test: the incoming Zeno horde was called off.')
+  })
   // Testing control: use normal progression, persistence and the same synchronised tree timestamp.
   room.onMessage('testVillageLevelUpRequest', async (data, context) => {
     if (!TEST_TOOLS || !data.requested || !context || !validAddress(context.from)) return

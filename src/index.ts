@@ -1,5 +1,7 @@
 import { setupSceneBoundary } from './sceneBoundary'
 import { setupTutorialCinematics } from './tutorialCinematics'
+import { setupCinematicDirector } from './cinematicDirector'
+import { setupHordeCinematic } from './hordeCinematic'
 import { setupAnimatedEffects } from './animatedEffects'
 import { setupTutorialIntro } from './tutorial'
 import { setupAvatarTools } from './avatarTools'
@@ -58,6 +60,8 @@ export async function main() {
   setupVillageMilestoneInput()
   setupTutorialIntro()
   setupTutorialCinematics()
+  setupCinematicDirector()
+  setupHordeCinematic()
   setupPandoraUI()
   setupSceneBoundary()
   engine.addSystem(() => {})

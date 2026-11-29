@@ -13,6 +13,7 @@ export const Messages = {
   treasureRequest: Schemas.Map({ chestId: Schemas.String }),
   waypointVisit: Schemas.Map({ id: Schemas.String }),
   testHordeRequest: Schemas.Map({ requested: Schemas.Boolean, boss: Schemas.Boolean }),
+  testEndHordeRequest: Schemas.Map({ requested: Schemas.Boolean }),
   testVillageLevelUpRequest: Schemas.Map({ requested: Schemas.Boolean }),
   restartIntroRequest: Schemas.Map({ ready: Schemas.Boolean }),
   tutorialBriefingRequest: Schemas.Map({ active: Schemas.Boolean, stage: Schemas.Int }),

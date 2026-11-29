@@ -1,5 +1,5 @@
 import { ACTION_SOUNDS, ActionSound } from './shared/actionSounds'
-import { MUSIC_TRACKS, CELEBRATION_TRACK } from './shared/musicTracks'
+import { MUSIC_TRACKS, CELEBRATION_TRACK, HORDE_TRACK } from './shared/musicTracks'
 import { AudioSource, Entity, Transform, engine } from '@dcl/sdk/ecs'
 import { Vector3 } from '@dcl/sdk/math'
 
@@ -46,7 +46,18 @@ const MUSIC_VOLUME = 0.38, CROSSFADE = 1.5
 let musicSystemReady=false, musicVoices: Entity[] = [], musicRequested=false
 let musicIndex=0, musicElapsed=0, activeMusicVoice=0, crossfade=-1, fadeIn=0
 let celebrationVoice:Entity|undefined, celebrationLeft=0, musicDuck=1
+// The explorer can switch the music (playlist and tree celebration) off and on: it fades out and keeps playing silently, so
+// switching it back on resumes where the playlist is. Interface sounds and narration are not music and stay.
+let musicMuted=false, musicGain=1
+export function isMusicOn() { return !musicMuted }
+export function toggleMusic() { musicMuted=!musicMuted; setupPandoraAudio() }
 let celebrationFade=-1
+// Battle music: while a horde is on the field its track loops and the playlist fades out under it (still running, so it comes
+// back where it was); when the horde ends the two cross back. The music switch silences it like the rest.
+const HORDE_VOLUME = 0.5, HORDE_FADE = 1.5
+let hordeVoice:Entity|undefined, hordeWanted=false, hordeGain=0, hordePlaying=false
+export function setHordeMusic(on:boolean) { if(on===hordeWanted)return; hordeWanted=on; setupPandoraAudio() }
+export function isHordeMusicPlaying() { return hordePlaying }
 function musicSource(entity:Entity,index:number,volume:number) {
  start(entity,{audioClipUrl:MUSIC_TRACKS[index].src,loop:false,volume})
 }
@@ -64,7 +75,7 @@ export function stopGameMusic() {
 export function playTreeCelebration() {
  setupPandoraAudio()
  if(celebrationVoice===undefined)celebrationVoice=createVoice()
- start(celebrationVoice,{audioClipUrl:CELEBRATION_TRACK.src,loop:false,volume:0.8})
+ start(celebrationVoice,{audioClipUrl:CELEBRATION_TRACK.src,loop:false,volume:0.8*musicGain})
  celebrationLeft=CELEBRATION_TRACK.seconds;celebrationFade=-1
 }
 export function fadeTreeCelebration(seconds=2) { celebrationFade=Math.max(.1,seconds);celebrationLeft=Math.min(celebrationLeft,celebrationFade) }
@@ -81,14 +92,22 @@ function setupMusicSystem() {
   settleStarts()
   const wasCelebrating=celebrationLeft>0
   celebrationLeft=Math.max(0,celebrationLeft-Math.max(0,dt))
-  if(celebrationFade>0&&celebrationVoice!==undefined)setVolume(celebrationVoice,.8*Math.min(1,celebrationLeft/celebrationFade))
+  musicGain+=((musicMuted?0:1)-musicGain)*Math.min(1,Math.max(0,dt)*4)
+  if(musicGain<.005)musicGain=musicMuted?0:musicGain
+  if(celebrationLeft>0&&celebrationVoice!==undefined)setVolume(celebrationVoice,.8*(celebrationFade>0?Math.min(1,celebrationLeft/celebrationFade):1)*musicGain)
   if(wasCelebrating&&celebrationLeft===0&&celebrationVoice!==undefined)AudioSource.getMutable(celebrationVoice).playing=false
+  hordeGain=Math.max(0,Math.min(1,hordeGain+(hordeWanted?1:-1)*Math.max(0,dt)/HORDE_FADE))
+  if(hordeWanted&&!hordePlaying){if(hordeVoice===undefined)hordeVoice=createVoice();start(hordeVoice,{audioClipUrl:HORDE_TRACK.src,loop:true,volume:0});hordePlaying=true}
+  if(hordePlaying&&hordeVoice!==undefined){
+   if(!hordeWanted&&hordeGain===0){AudioSource.getMutable(hordeVoice).playing=false;hordePlaying=false}
+   else setVolume(hordeVoice,HORDE_VOLUME*hordeGain*musicGain)
+  }
   if(!musicRequested)return
   const seconds=Math.max(0,dt)
   musicElapsed+=seconds;fadeIn=Math.min(1,fadeIn+seconds/0.8)
   const duckTarget=celebrationLeft>0?0.12:1
   musicDuck+=(duckTarget-musicDuck)*Math.min(1,seconds*(duckTarget<musicDuck?5:1.5))
-  const volume=MUSIC_VOLUME*fadeIn*musicDuck
+  const volume=MUSIC_VOLUME*fadeIn*musicDuck*musicGain*(1-hordeGain)
   const activeVoice=musicVoices[activeMusicVoice]
   let startedCrossfade=false
   if(crossfade<0&&musicElapsed>=MUSIC_TRACKS[musicIndex].seconds-CROSSFADE){

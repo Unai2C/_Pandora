@@ -1065,3 +1065,28 @@ test('acting together: allied strikes hit harder, a shared defence pays more, an
  await back.handlers.get('connectPandora')({ ready: true }, { from: back.address }); await new Promise(r => setTimeout(r, 20))
  assert.equal(back.sends.filter(s => s.type === 'returnSummary').length, 1)
 })
+
+test('END ZENO HORDE ends the active horde once, with pending Zeno, without rewards; it does nothing with no horde', async () => {
+ const h = harness({ tutorialStage: 6 }), server = h.load('src/server/pandoraServer.ts'); server.setupPandoraServer()
+ const rules = server.rules, horde = rules.horde, profile = await rules.loadProfile(h.address), end = () => h.handlers.get('testEndHordeRequest')({ requested: true }, { from: h.address })
+ const results = () => h.sends.filter(s => s.type === 'hordeResult').length
+ // No horde: a message, and nothing about the clock or the result changes.
+ rules.updateHorde(10000, .1, []); const nextAt = horde.nextAt
+ end(); assert.equal(horde.phase, 'idle'); assert.equal(horde.nextAt, nextAt); assert.equal(results(), 0)
+ assert.ok(h.sends.some(s => s.type === 'pandoraFeedback' && /no Zeno horde/.test(s.data.text)))
+ // Only announced: the warning is called off and a full interval starts again.
+ h.tick(160000); rules.updateHorde(170000, .1, []); assert.equal(horde.phase, 'warning')
+ end(); assert.equal(horde.phase, 'idle'); assert.equal(horde.portal, undefined); assert.equal(horde.nextAt, 170000 + 180000); assert.equal(results(), 0)
+ // Active, with Zeno still waiting behind the portal: all of them go, the normal end follows and no reward is given.
+ h.handlers.get('testHordeRequest')({ requested: true }, { from: h.address }); rules.updateHorde(171000, .1, [])
+ assert.equal(horde.phase, 'active'); const enemies = rules.getTestEnemies()
+ assert.ok([...enemies.values()].some(e => e.zeno && e.appearUntil > 171000), 'some Zeno have not stepped out yet')
+ horde.hitters.add(h.address.toLowerCase()); const xp = profile.xp
+ end(); await new Promise(r => setTimeout(r, 20))
+ assert.equal(horde.phase, 'idle'); assert.equal(rules.livingZeno().length, 0); assert.ok(![...enemies.values()].some(e => e.zeno))
+ assert.equal(horde.integrity, 200); assert.equal(horde.hitters.size, 0); assert.ok(horde.nextAt > 171000)
+ assert.equal(results(), 1); assert.equal(profile.xp, xp); assert.ok(!h.sends.some(s => s.type === 'pandoraFeedback' && /Defense reward/.test(s.data.text)))
+ assert.ok(h.sends.some(s => s.type === 'hordeState' && s.data.phase === 'idle' && s.data.remaining === 0))
+ // Ending again, or the next server tick, gives no second result.
+ end(); rules.updateHorde(172000, .1, []); await new Promise(r => setTimeout(r, 20)); assert.equal(results(), 1); assert.equal(horde.phase, 'idle')
+})

@@ -53,3 +53,7 @@ export function updateBirdLoop(bird: BirdLoop, dt: number, scared: boolean) {
  if (bird.timer <= 0) { bird.phase = 'perch'; bird.timer = 8 + random(bird) * 8; play(bird.entity, 'Perch', true, .9 + random(bird) * .2) }
 }
 export function birdLoopPhase(bird: BirdLoop) { return bird.phase }
+// Seconds of flight left in the current lap (0 when it is not flying).
+export function birdLapLeft(bird: BirdLoop) { return bird.phase === 'fly' ? Math.max(0, bird.timer) : 0 }
+// A perched bird takes off on the next frame (a cinematic sends it up); one already moving carries on as it was.
+export function launchBirdLoop(bird: BirdLoop) { if (bird.phase === 'perch') bird.timer = 0 }

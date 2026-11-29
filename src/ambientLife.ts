@@ -3,7 +3,7 @@ import { Animator, engine, Entity, GltfContainer, Transform } from '@dcl/sdk/ecs
 import { Quaternion, Vector3 } from '@dcl/sdk/math'
 import { getVillage, subscribeVillageSnapshots } from './gameState'
 import { HEALING_TREE } from './shared/recovery'
-import { createBirdLoop, updateBirdLoop } from './birdLoop'
+import { BirdLoop, createBirdLoop, updateBirdLoop } from './birdLoop'
 import { whenReady } from './boot'
 
 const FIREFLIES = [[70, 1.1, 100], [92, 1.2, 100], [60, 1.6, 75], [100, 1.2, 70], [45, 1.4, 90], [118, 1.4, 90], [75, 1.7, 45], [95, 1.4, 120]]
@@ -20,6 +20,9 @@ const addModel = (asset: string, position: Vector3, rotation = 0, parent?: Entit
 }
 const play = (entity: Entity, clip: string, loop: boolean, speed = 1) => Animator.createOrReplace(entity, { states: [{ clip, playing: true, loop, speed, shouldReset: true }] })
 const at = ([x, y, z]: number[]) => Vector3.create(x, y, z)
+// The rock-top birds, for the cinematics that film them (empty until the decoration has loaded).
+let ambientBirds: BirdLoop[] = []
+export function getAmbientBirds() { return ambientBirds }
 
 function villageProgress() {
   const { stock, targets } = getVillage(), kinds = ['wood', 'stone', 'fruit', 'coins'] as const
@@ -58,6 +61,7 @@ function buildAmbientLife(altars: Entity[]) {
   // Birds on the rock tops go round the same loop as the ground birds; one that someone walks up to flies off and circles
   // until its rock is free.
   const birds = PERCHES.map((spot, index) => createBirdLoop(at(spot), index * 73, index * 104729 + 13, 6, 4))
+  ambientBirds = birds
 
   let nextCheck = 0
   engine.addSystem(dt => {
